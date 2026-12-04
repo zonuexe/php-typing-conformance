@@ -1,15 +1,16 @@
 status = "Unknown"
-conformance_automated = "Pass"
+conformance_automated = "Fail"
 expected_diagnostic_count = 2
 output = """
 phpdoc_advanced_return_never_returns.php:31: Conformance\\Tests\\PhpdocAdvancedReturnNeverReturns\\claimsNeverButReturns is not expected to return, but it does, either implicitly or explicitly [InvalidReturnType]
-phpdoc_advanced_return_never_returns.php:35: The inferred type '1' does not match the declared return type 'never' for Conformance\\Tests\\PhpdocAdvancedReturnNeverReturns\\claimsNeverButReturns [InvalidReturnStatement]"""
-errors_diff = ""
+phpdoc_advanced_return_never_returns.php:35: The inferred type '1' does not match the declared return type 'never' for Conformance\\Tests\\PhpdocAdvancedReturnNeverReturns\\claimsNeverButReturns [InvalidReturnStatement]
+phpdoc_advanced_return_never_returns.php:38: The declared return type 'int' for Conformance\\Tests\\PhpdocAdvancedReturnNeverReturns\\afterCall is incorrect, got 'never' [InvalidReturnType]"""
+errors_diff = "Line 38: Unexpected errors [\"The declared return type 'int' for Conformance\\\\Tests\\\\PhpdocAdvancedReturnNeverReturns\\\\afterCall is incorrect, got 'never' [InvalidReturnType]\"]"
 notes = ""
 ignore_errors = []
 recognition = "unrecognized"
 enforcement = "partial"
 enforced_lines = "1/2"
 unrecognized_lines = [31]
-false_positive_lines = []
-over_rejected_lines = []
+false_positive_lines = [38]
+over_rejected_lines = [38]

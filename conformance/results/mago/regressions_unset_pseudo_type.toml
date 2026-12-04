@@ -7,12 +7,12 @@ regressions_unset_pseudo_type.php:49: Attempting to call method `format()` on ty
 regressions_unset_pseudo_type.php:51: Cannot find class, interface, enum, or type alias `Conformance\\Tests\\RegressionsUnsetPseudoType\\unset`. [non-existent-class-like]
 regressions_unset_pseudo_type.php:52: Possible argument type mismatch for argument #1 of `date_format`: expected `DateTimeInterface`, but possibly received `DateTime|unknown-ref(Conformance\\Tests\\RegressionsUnsetPseudoType\\unset)`. [possibly-invalid-argument]
 regressions_unset_pseudo_type.php:54: Cannot find class, interface, enum, or type alias `Conformance\\Tests\\RegressionsUnsetPseudoType\\unset`. [non-existent-class-like]
-regressions_unset_pseudo_type.php:55: This condition (type `true`) will always evaluate to true. [redundant-condition]
+regressions_unset_pseudo_type.php:55: This condition (type `true`) will always evaluate to true. [redundant-condition-given-docblock-type]
 regressions_unset_pseudo_type.php:56: Attempting to call method `format()` on type `DateTime|unknown-ref(Conformance\\Tests\\RegressionsUnsetPseudoType\\unset)`, which can be `unknown-ref(Conformance\\Tests\\RegressionsUnsetPseudoType\\unset)`. [invalid-method-access]
 regressions_unset_pseudo_type.php:57: Possible argument type mismatch for argument #1 of `date_format`: expected `DateTimeInterface`, but possibly received `DateTime|unknown-ref(Conformance\\Tests\\RegressionsUnsetPseudoType\\unset)`. [possibly-invalid-argument]"""
 errors_diff = """
 Line 54: Expected silence (quiet probe), got ["Cannot find class, interface, enum, or type alias `Conformance\\\\Tests\\\\RegressionsUnsetPseudoType\\\\unset`. [non-existent-class-like]"]
-Line 55: Expected silence (quiet probe), got ["This condition (type `true`) will always evaluate to true. [redundant-condition]"]
+Line 55: Expected silence (quiet probe), got ["This condition (type `true`) will always evaluate to true. [redundant-condition-given-docblock-type]"]
 Line 56: Expected silence (quiet probe), got ["Attempting to call method `format()` on type `DateTime|unknown-ref(Conformance\\\\Tests\\\\RegressionsUnsetPseudoType\\\\unset)`, which can be `unknown-ref(Conformance\\\\Tests\\\\RegressionsUnsetPseudoType\\\\unset)`. [invalid-method-access]"]
 Line 49: Unexpected errors ["Attempting to call method `format()` on type `DateTime|unknown-ref(Conformance\\\\Tests\\\\RegressionsUnsetPseudoType\\\\unset)`, which can be `unknown-ref(Conformance\\\\Tests\\\\RegressionsUnsetPseudoType\\\\unset)`. [invalid-method-access]"]
 Line 52: Unexpected errors ["Possible argument type mismatch for argument #1 of `date_format`: expected `DateTimeInterface`, but possibly received `DateTime|unknown-ref(Conformance\\\\Tests\\\\RegressionsUnsetPseudoType\\\\unset)`. [possibly-invalid-argument]"]

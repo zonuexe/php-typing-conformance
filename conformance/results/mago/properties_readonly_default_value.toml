@@ -2,17 +2,12 @@ status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 2
 output = """
-properties_readonly_default_value.php:22: Readonly property `Config::$timeout` cannot have a default value. [semantics]
-properties_readonly_default_value.php:32: Readonly property `MismatchedDefault::$limit` cannot have a default value. [semantics]
 properties_readonly_default_value.php:32: Default value for property `Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit` is not assignable to its declared type. [invalid-property-default-value]
-properties_readonly_default_value.php:37: Readonly property `ReinitializedInConstructor::$timeout` cannot have a default value. [semantics]
 properties_readonly_default_value.php:41: Cannot modify a readonly property after initialization. [invalid-property-write]"""
 errors_diff = """
 Line 31: Expected 1 error(s)
 Line 40: Expected 1 error(s)
-Line 22: Unexpected errors ["Readonly property `Config::$timeout` cannot have a default value. [semantics]"]
-Line 32: Unexpected errors ["Readonly property `MismatchedDefault::$limit` cannot have a default value. [semantics]","Default value for property `Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\MismatchedDefault::$limit` is not assignable to its declared type. [invalid-property-default-value]"]
-Line 37: Unexpected errors ["Readonly property `ReinitializedInConstructor::$timeout` cannot have a default value. [semantics]"]
+Line 32: Unexpected errors ["Default value for property `Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\MismatchedDefault::$limit` is not assignable to its declared type. [invalid-property-default-value]"]
 Line 41: Unexpected errors ["Cannot modify a readonly property after initialization. [invalid-property-write]"]"""
 notes = ""
 ignore_errors = []

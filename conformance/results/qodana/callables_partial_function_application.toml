@@ -1,11 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 4
-output = ""
-errors_diff = """
-Line 34: Expected 1 error(s)
-Line 35: Expected 1 error(s)
-Line 39: Expected 1 error(s)
-Line 43: Expected 1 error(s)"""
+output = """
+callables_partial_function_application.php:34: Parameter ''bad'' type is not compatible with declaration when using strict type matching [PhpParamsInspection]
+callables_partial_function_application.php:34: Parameter ''bad'' type is not compatible with declaration [PhpStrictTypeCheckingInspection]
+callables_partial_function_application.php:35: Parameter '$withPrefix(42)' type is not compatible with declaration when using strict type matching [PhpParamsInspection]
+callables_partial_function_application.php:35: Parameter '$withPrefix(42)' type is not compatible with declaration [PhpStrictTypeCheckingInspection]
+callables_partial_function_application.php:39: Parameter ''bad'' type is not compatible with declaration when using strict type matching [PhpParamsInspection]
+callables_partial_function_application.php:39: Parameter ''bad'' type is not compatible with declaration [PhpStrictTypeCheckingInspection]
+callables_partial_function_application.php:43: Parameter '123' type is not compatible with declaration when using strict type matching [PhpParamsInspection]
+callables_partial_function_application.php:43: Parameter '123' type is not compatible with declaration [PhpStrictTypeCheckingInspection]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

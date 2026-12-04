@@ -1,9 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = ""
-errors_diff = """
-Line 39: Expected 1 error(s)
-Line 40: Expected 1 error(s)"""
+output = """
+constants_object_property_mutation.php:39: Property must be of type 'int', 'string' provided [PhpStrictTypeCheckingInspection]
+constants_object_property_mutation.php:40: Cannot write to 'readonly' property outside of declaration scope [PhpReadonlyPropertyWrittenOutsideDeclarationScopeInspection]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

@@ -1,7 +1,8 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = ""
-errors_diff = "Line 37: Expected 1 error(s)"
+output = "regressions_list_or_map_union_rejects_hybrid.php:37: Parameter #1 $values of function Conformance\\Tests\\RegressionsListOrMapUnionRejectsHybrid\\attrs expects array<string, bool|int|string>|list<string>, array{0: 'disabled', href: 'https://example.com'} given. [reported-from-level=5]"
+errors_diff = ""
 notes = ""
 ignore_errors = []
+expected_diagnostic_level = 5

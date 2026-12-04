@@ -1,0 +1,25 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+aliases_function_local.php:23: Cannot find class, interface, enum, or type alias `Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes`. [non-existent-class-like]
+aliases_function_local.php:25: Docblock type `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes)` for parameter `$attributes` is incompatible with native type `array<array-key, mixed>`. [docblock-type-mismatch]
+aliases_function_local.php:28: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\render`: expected `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes)`, but found `array{'language': string('php'), 'wrapLines': true}`. [invalid-argument]
+aliases_function_local.php:29: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\render`: expected `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes)`, but found `array{'language': string('php')}`. [invalid-argument]
+aliases_function_local.php:40: Cannot find class, interface, enum, or type alias `Conformance\\Tests\\AliasesFunctionLocal\\Coordinates`. [non-existent-class-like]
+aliases_function_local.php:42: Docblock type `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\Coordinates)` for parameter `$point` is incompatible with native type `array<array-key, mixed>`. [docblock-type-mismatch]
+aliases_function_local.php:45: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\pin`: expected `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\Coordinates)`, but found `array{'lat': float(35.0), 'lng': float(139.0)}`. [invalid-argument]
+aliases_function_local.php:46: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\pin`: expected `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\Coordinates)`, but found `array{'lat': float(35.0)}`. [invalid-argument]"""
+errors_diff = """
+Line 25: Unexpected errors ["Docblock type `unknown-ref(Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\BlockAttributes)` for parameter `$attributes` is incompatible with native type `array<array-key, mixed>`. [docblock-type-mismatch]"]
+Line 29: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\render`: expected `unknown-ref(Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\BlockAttributes)`, but found `array{'language': string('php')}`. [invalid-argument]"]
+Line 42: Unexpected errors ["Docblock type `unknown-ref(Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\Coordinates)` for parameter `$point` is incompatible with native type `array<array-key, mixed>`. [docblock-type-mismatch]"]
+Line 46: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\pin`: expected `unknown-ref(Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\Coordinates)`, but found `array{'lat': float(35.0)}`. [invalid-argument]"]"""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = [23, 40]
+false_positive_lines = [25, 29, 42, 46]
+over_rejected_lines = [25, 29, 42, 46]

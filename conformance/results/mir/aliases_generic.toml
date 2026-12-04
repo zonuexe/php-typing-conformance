@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+aliases_generic.php:27: UndefinedDocblockClass: Docblock type 'Conformance\\Tests\\AliasesGeneric\\Pair' does not exist [MIR1505]
+aliases_generic.php:35: InvalidArgument: Argument $pair of take() expects 'Conformance\\Tests\\AliasesGeneric\\Pair<string, int>', got 'array{'first': "a", 'second': 1}' [MIR0201]
+aliases_generic.php:38: InvalidArgument: Argument $pair of take() expects 'Conformance\\Tests\\AliasesGeneric\\Pair<string, int>', got 'array{'first': 1, 'second': "a"}' [MIR0201]"""
+errors_diff = "Line 35: Expected valid value to be accepted, got [\"InvalidArgument: Argument $pair of take() expects 'Conformance\\\\Tests\\\\AliasesGeneric\\\\Pair<string, int>', got 'array{'first': \\\"a\\\", 'second': 1}' [MIR0201]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [27]
+false_positive_lines = []
+over_rejected_lines = [35]

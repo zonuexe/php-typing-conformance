@@ -2,15 +2,15 @@ status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 1
 output = """
-phpdoc_advanced_psalm_class_string_map.php:19: Argument type does not match the declared [PhpDocSignatureInspection]
-phpdoc_advanced_psalm_class_string_map.php:19: Undefined class 'class-string-map' [PhpUndefinedClassInspection]
-phpdoc_advanced_psalm_class_string_map.php:19: Undefined class 'T' [PhpUndefinedClassInspection]"""
+phpdoc_advanced_psalm_class_string_map.php:22: Argument type does not match the declared [PhpDocSignatureInspection]
+phpdoc_advanced_psalm_class_string_map.php:22: Undefined class 'class-string-map' [PhpUndefinedClassInspection]
+phpdoc_advanced_psalm_class_string_map.php:22: Undefined class 'T' [PhpUndefinedClassInspection]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "unrecognized"
 enforcement = "none"
 enforced_lines = "0/1"
-unrecognized_lines = [19]
+unrecognized_lines = [22]
 false_positive_lines = []
 over_rejected_lines = []

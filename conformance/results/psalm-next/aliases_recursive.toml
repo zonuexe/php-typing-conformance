@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+aliases_recursive.php:27: Docblock-defined class, interface or enum named Conformance\\Tests\\AliasesRecursive\\Json does not exist [UndefinedDocblockClass]
+aliases_recursive.php:38: Argument 1 of Conformance\\Tests\\AliasesRecursive\\Codec::encode expects array<array-key, Conformance\\Tests\\AliasesRecursive\\Json>|null|scalar, but list{1, list{'a', true}} provided [InvalidArgument]
+aliases_recursive.php:41: Argument 1 of Conformance\\Tests\\AliasesRecursive\\Codec::encode expects array<array-key, Conformance\\Tests\\AliasesRecursive\\Json>|null|scalar, but stdClass provided [InvalidArgument]"""
+errors_diff = "Line 38: Expected valid value to be accepted, got [\"Argument 1 of Conformance\\\\Tests\\\\AliasesRecursive\\\\Codec::encode expects array<array-key, Conformance\\\\Tests\\\\AliasesRecursive\\\\Json>|null|scalar, but list{1, list{'a', true}} provided [InvalidArgument]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [27]
+false_positive_lines = []
+over_rejected_lines = [38]

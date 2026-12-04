@@ -1,0 +1,18 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 3
+output = """
+phpdoc_advanced_phpstan_assert_property_hook.php:41: Argument #1 of function `Conformance\\Tests\\PhpdocAdvancedPhpstanAssertPropertyHook\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]
+phpdoc_advanced_phpstan_assert_property_hook.php:46: Argument #1 of function `Conformance\\Tests\\PhpdocAdvancedPhpstanAssertPropertyHook\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]"""
+errors_diff = """
+Line 45: Expected 1 error(s)
+Line 41: Unexpected errors ["Argument #1 of function `Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanAssertPropertyHook\\\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]"]
+Line 46: Unexpected errors ["Argument #1 of function `Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanAssertPropertyHook\\\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]"]"""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/3"
+unrecognized_lines = []
+false_positive_lines = [41, 46]
+over_rejected_lines = [41, 46]

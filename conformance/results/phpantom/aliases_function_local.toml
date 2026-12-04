@@ -1,0 +1,20 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+aliases_function_local.php:22: Class Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes not found [unknown_class]
+aliases_function_local.php:27: Argument 1 ($attributes) expects Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes, got array{language: 'php', wrapLines: true} [type_mismatch_argument]
+aliases_function_local.php:28: Argument 1 ($attributes) expects Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes, got array{language: 'php'} [type_mismatch_argument]
+aliases_function_local.php:44: Argument 1 ($point) expects Conformance\\Tests\\AliasesFunctionLocal\\Coordinates, got array{lat: 35.0, lng: 139.0} [type_mismatch_argument]
+aliases_function_local.php:45: Argument 1 ($point) expects Conformance\\Tests\\AliasesFunctionLocal\\Coordinates, got array{lat: 35.0} [type_mismatch_argument]"""
+errors_diff = """
+Line 27: Expected valid value to be accepted, got ["Argument 1 ($attributes) expects Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\BlockAttributes, got array{language: 'php', wrapLines: true} [type_mismatch_argument]"]
+Line 44: Expected valid value to be accepted, got ["Argument 1 ($point) expects Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\Coordinates, got array{lat: 35.0, lng: 139.0} [type_mismatch_argument]"]"""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = [22]
+false_positive_lines = []
+over_rejected_lines = [27, 44]

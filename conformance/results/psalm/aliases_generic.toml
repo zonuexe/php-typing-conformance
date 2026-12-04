@@ -1,0 +1,17 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+aliases_generic.php:22: B> array{first: A, second: B} is not a valid type: Invalid string B> array{first: A, second: B} [InvalidDocblock]
+aliases_generic.php:25: Docblock-defined class, interface or enum named Conformance\\Tests\\AliasesGeneric\\Pair does not exist [UndefinedDocblockClass]
+aliases_generic.php:35: Argument 1 of Conformance\\Tests\\AliasesGeneric\\Holder::take expects Conformance\\Tests\\AliasesGeneric\\Pair<string, int>, but array{first: 'a', second: 1} provided [InvalidArgument]
+aliases_generic.php:38: Argument 1 of Conformance\\Tests\\AliasesGeneric\\Holder::take expects Conformance\\Tests\\AliasesGeneric\\Pair<string, int>, but array{first: 1, second: 'a'} provided [InvalidArgument]"""
+errors_diff = "Line 35: Expected valid value to be accepted, got [\"Argument 1 of Conformance\\\\Tests\\\\AliasesGeneric\\\\Holder::take expects Conformance\\\\Tests\\\\AliasesGeneric\\\\Pair<string, int>, but array{first: 'a', second: 1} provided [InvalidArgument]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [22, 25]
+false_positive_lines = []
+over_rejected_lines = [35]

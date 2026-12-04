@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 1
+output = """
+aliases_generic.php:20: PHPDoc tag @phpstan-type Pair has invalid value: Unexpected token "<", expected type at offset 25 on line 2 [phpDoc.parseError]
+aliases_generic.php:27: Method Conformance\\Tests\\AliasesGeneric\\Holder::take() has parameter $pair with no type specified. [missingType.parameter]
+aliases_generic.php:27: PHPDoc tag @param for parameter $pair contains unresolvable type. [parameter.unresolvableType]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "none"
+enforced_lines = "0/1"
+unrecognized_lines = [20, 27]
+false_positive_lines = []
+over_rejected_lines = []

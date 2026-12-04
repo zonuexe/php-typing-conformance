@@ -1,7 +1,7 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "phpdoc_advanced_psalm_class_string_map.php:29: Parameter #1 $map of function Conformance\\Tests\\PhpdocAdvancedPsalmClassStringMap\\acceptsThrowableMap expects class-string-map<T of Throwable, T>, array<string, LogicException> given."
+output = "phpdoc_advanced_psalm_class_string_map.php:32: Parameter #1 $map of function Conformance\\Tests\\PhpdocAdvancedPsalmClassStringMap\\acceptsThrowableMap expects class-string-map<T of Throwable, T>, array<string, LogicException> given."
 errors_diff = ""
 notes = ""
 ignore_errors = []

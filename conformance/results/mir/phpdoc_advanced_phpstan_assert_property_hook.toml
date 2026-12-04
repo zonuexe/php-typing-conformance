@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 3
+output = """
+phpdoc_advanced_phpstan_assert_property_hook.php:40: PossiblyNullArgument: Argument $value of takesString() might be null [MIR0104]
+phpdoc_advanced_phpstan_assert_property_hook.php:45: PossiblyNullArgument: Argument $value of takesString() might be null [MIR0104]"""
+errors_diff = "Line 40: Expected silence (quiet probe), got [\"PossiblyNullArgument: Argument $value of takesString() might be null [MIR0104]\"]"
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/3"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

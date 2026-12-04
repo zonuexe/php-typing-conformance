@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 3
+output = """
+phpdoc_advanced_phpstan_assert_property_hook.php:40: Argument 1 ($value) is $sponsor->sponsorName of type ?string but \\Conformance\\Tests\\PhpdocAdvancedPhpstanAssertPropertyHook\\takesString() takes string defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/phpdoc_advanced_phpstan_assert_property_hook.php:33 (expected type to be non-nullable) [PhanTypeMismatchArgumentNullable]
+phpdoc_advanced_phpstan_assert_property_hook.php:45: Argument 1 ($value) is $sponsor->sponsorName of type ?string but \\Conformance\\Tests\\PhpdocAdvancedPhpstanAssertPropertyHook\\takesString() takes string defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/phpdoc_advanced_phpstan_assert_property_hook.php:33 (expected type to be non-nullable) [PhanTypeMismatchArgumentNullable]"""
+errors_diff = "Line 40: Expected silence (quiet probe), got [\"Argument 1 ($value) is $sponsor->sponsorName of type ?string but \\\\Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanAssertPropertyHook\\\\takesString() takes string defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/phpdoc_advanced_phpstan_assert_property_hook.php:33 (expected type to be non-nullable) [PhanTypeMismatchArgumentNullable]\"]"
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/3"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

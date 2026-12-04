@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_advanced_phpstan_dependent_array.php:49: Parameter #1 $config of function Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\acceptsConfig expects array<K of 'host'|'port', array{host: string, port: int}[K]>, array{host: 8080} given.
+phpdoc_advanced_phpstan_dependent_array.php:50: Parameter #1 $config of function Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\acceptsConfig expects array<K of 'host'|'port', array{host: string, port: int}[K]>, array{port: '8080'} given."""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

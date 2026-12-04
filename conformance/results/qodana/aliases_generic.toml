@@ -1,0 +1,21 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+aliases_generic.php:8: Undefined class 'A' [PhpUndefinedClassInspection]
+aliases_generic.php:8: Undefined class 'B' [PhpUndefinedClassInspection]
+aliases_generic.php:20: Undefined class 'A' [PhpUndefinedClassInspection]
+aliases_generic.php:20: Undefined class 'B' [PhpUndefinedClassInspection]
+aliases_generic.php:35: Parameter '['first' => 'a', 'second' => 1]' type is not compatible with declaration [PhpParamsInspection]
+aliases_generic.php:38: Parameter '['first' => 1, 'second' => 'a']' type is not compatible with declaration [PhpParamsInspection]"""
+errors_diff = """
+Line 35: Expected valid value to be accepted, got ["Parameter '['first' => 'a', 'second' => 1]' type is not compatible with declaration [PhpParamsInspection]"]
+Line 8: Unexpected errors ["Undefined class 'A' [PhpUndefinedClassInspection]","Undefined class 'B' [PhpUndefinedClassInspection]"]"""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [20]
+false_positive_lines = [8]
+over_rejected_lines = [35]

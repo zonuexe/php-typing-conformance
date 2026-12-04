@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+aliases_generic.php:27: Parameter $pair has undeclared type \\Conformance\\Tests\\AliasesGeneric\\Pair<string,int> (Did you mean class \\Conformance\\Tests\\RegressionsStarProjectionUnionTemplate\\Pair) [PhanUndeclaredTypeParameter]
+aliases_generic.php:35: Argument 1 ($pair) is ['first'=>'a','second'=>1] of type array{first:'a',second:1} but \\Conformance\\Tests\\AliasesGeneric\\Holder::take() takes \\Conformance\\Tests\\AliasesGeneric\\Pair<string,int> (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_generic.php:27 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]
+aliases_generic.php:38: Argument 1 ($pair) is ['first'=>1,'second'=>'a'] of type array{first:1,second:'a'} but \\Conformance\\Tests\\AliasesGeneric\\Holder::take() takes \\Conformance\\Tests\\AliasesGeneric\\Pair<string,int> (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_generic.php:27 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]"""
+errors_diff = "Line 35: Expected valid value to be accepted, got [\"Argument 1 ($pair) is ['first'=>'a','second'=>1] of type array{first:'a',second:1} but \\\\Conformance\\\\Tests\\\\AliasesGeneric\\\\Holder::take() takes \\\\Conformance\\\\Tests\\\\AliasesGeneric\\\\Pair<string,int> (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_generic.php:27 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [27]
+false_positive_lines = []
+over_rejected_lines = [35]

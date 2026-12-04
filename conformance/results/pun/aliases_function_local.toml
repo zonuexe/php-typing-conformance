@@ -1,0 +1,19 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+aliases_function_local.php:24: Function Conformance\\Tests\\AliasesFunctionLocal\\render() has parameter $attributes with no value type specified in iterable type array. [missingType.iterableValue]
+aliases_function_local.php:24: PHPDoc tag @param for parameter $attributes with type Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes is incompatible with native type array. [parameter.phpDocType]
+aliases_function_local.php:24: Parameter $attributes of function Conformance\\Tests\\AliasesFunctionLocal\\render() has invalid type Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes. [class.notFound]
+aliases_function_local.php:41: Function Conformance\\Tests\\AliasesFunctionLocal\\pin() has parameter $point with no value type specified in iterable type array. [missingType.iterableValue]
+aliases_function_local.php:41: PHPDoc tag @param for parameter $point with type Conformance\\Tests\\AliasesFunctionLocal\\Coordinates is incompatible with native type array. [parameter.phpDocType]
+aliases_function_local.php:41: Parameter $point of function Conformance\\Tests\\AliasesFunctionLocal\\pin() has invalid type Conformance\\Tests\\AliasesFunctionLocal\\Coordinates. [class.notFound]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "none"
+enforced_lines = "0/2"
+unrecognized_lines = [24, 41]
+false_positive_lines = []
+over_rejected_lines = []

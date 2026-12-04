@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+assertions_property_survives_this_call.php:36: Parameter #1 $value of function Conformance\\Tests\\AssertionsPropertySurvivesThisCall\\takesString expects string, string|null given. [argument.type]
+assertions_property_survives_this_call.php:43: Parameter #1 $value of function Conformance\\Tests\\AssertionsPropertySurvivesThisCall\\takesString expects string, string|null given. [argument.type]"""
+errors_diff = "Line 36: Expected silence (quiet probe), got [\"Parameter #1 $value of function Conformance\\\\Tests\\\\AssertionsPropertySurvivesThisCall\\\\takesString expects string, string|null given. [argument.type]\"]"
+notes = ""
+ignore_errors = []

@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 1
+output = "aliases_recursive.php:41: InvalidArgument: Argument $value of encode() expects 'null|bool|int|float|string|array<int|string, null|bool|int|float|string|array>', got 'stdClass' [MIR0201]"
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

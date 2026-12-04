@@ -1,0 +1,25 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+phpdoc_advanced_phpstan_dependent_array.php:28: Parameter $config has wrong type 'array<'port'|(K:class-string-map as Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\'host'), Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\K>>', should be 'array<array-key, mixed>' [MismatchingDocblockParamType]
+phpdoc_advanced_phpstan_dependent_array.php:28: Docblock class Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\'host' does not exist [UndefinedDocblockClass]
+phpdoc_advanced_phpstan_dependent_array.php:28: Docblock class Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\K does not exist [UndefinedDocblockClass]
+phpdoc_advanced_phpstan_dependent_array.php:28: Docblock class Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\pzoom_indexed_access does not exist [UndefinedDocblockClass]
+phpdoc_advanced_phpstan_dependent_array.php:40: Argument 1 of acceptsConfig expects array<'port'|(K:class-string-map as Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\'host'), Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\K>>, but array{host: 'localhost'} provided [InvalidArgument]
+phpdoc_advanced_phpstan_dependent_array.php:41: Argument 1 of acceptsConfig expects array<'port'|(K:class-string-map as Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\'host'), Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\K>>, but array{port: 8080} provided [InvalidArgument]
+phpdoc_advanced_phpstan_dependent_array.php:42: Argument 1 of acceptsConfig expects array<'port'|(K:class-string-map as Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\'host'), Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\K>>, but array{host: 'localhost', port: 8080} provided [InvalidArgument]
+phpdoc_advanced_phpstan_dependent_array.php:49: Argument 1 of acceptsConfig expects array<'port'|(K:class-string-map as Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\'host'), Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\K>>, but array{host: 8080} provided [InvalidArgument]
+phpdoc_advanced_phpstan_dependent_array.php:50: Argument 1 of acceptsConfig expects array<'port'|(K:class-string-map as Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\'host'), Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\Tests\\PhpdocAdvancedPhpstanDependentArray\\K>>, but array{port: '8080'} provided [InvalidArgument]"""
+errors_diff = """
+Line 40: Expected valid value to be accepted, got ["Argument 1 of acceptsConfig expects array<'port'|(K:class-string-map as Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\'host'), Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\K>>, but array{host: 'localhost'} provided [InvalidArgument]"]
+Line 41: Expected valid value to be accepted, got ["Argument 1 of acceptsConfig expects array<'port'|(K:class-string-map as Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\'host'), Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\K>>, but array{port: 8080} provided [InvalidArgument]"]
+Line 42: Expected valid value to be accepted, got ["Argument 1 of acceptsConfig expects array<'port'|(K:class-string-map as Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\'host'), Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\pzoom_indexed_access<array<array-key, mixed>, Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanDependentArray\\\\K>>, but array{host: 'localhost', port: 8080} provided [InvalidArgument]"]"""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = [28]
+false_positive_lines = []
+over_rejected_lines = [40, 41, 42]

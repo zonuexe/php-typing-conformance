@@ -1,0 +1,17 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 3
+output = """
+phpdoc_advanced_phpstan_assert_property_hook.php:40: Argument 1 of Conformance\\Tests\\PhpdocAdvancedPhpstanAssertPropertyHook\\takesString cannot be null, possibly null value provided [PossiblyNullArgument]
+phpdoc_advanced_phpstan_assert_property_hook.php:42: Cannot resolve types for $sponsor->sponsorName - string does not contain null [TypeDoesNotContainNull]
+phpdoc_advanced_phpstan_assert_property_hook.php:42: Type string for $sponsor->sponsorName is never null [RedundantCondition]
+phpdoc_advanced_phpstan_assert_property_hook.php:45: Argument 1 of Conformance\\Tests\\PhpdocAdvancedPhpstanAssertPropertyHook\\takesString cannot be null, possibly null value provided [PossiblyNullArgument]"""
+errors_diff = "Line 40: Expected silence (quiet probe), got [\"Argument 1 of Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanAssertPropertyHook\\\\takesString cannot be null, possibly null value provided [PossiblyNullArgument]\"]"
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "2/3"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

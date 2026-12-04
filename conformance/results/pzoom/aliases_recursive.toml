@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+aliases_recursive.php:20: Invalid type definition for alias Json [InvalidDocblock]
+aliases_recursive.php:38: Argument 1 of Conformance\\Tests\\AliasesRecursive\\Codec::encode expects array<array-key, array<array-key, Conformance\\Tests\\AliasesRecursive\\Json>|bool|float|int|null|string>|bool|float|int|null|string, but list{1, list{'a', true}} provided [InvalidArgument]
+aliases_recursive.php:41: Argument 1 of Conformance\\Tests\\AliasesRecursive\\Codec::encode expects array<array-key, array<array-key, Conformance\\Tests\\AliasesRecursive\\Json>|bool|float|int|null|string>|bool|float|int|null|string, but stdClass provided [InvalidArgument]"""
+errors_diff = "Line 38: Expected valid value to be accepted, got [\"Argument 1 of Conformance\\\\Tests\\\\AliasesRecursive\\\\Codec::encode expects array<array-key, array<array-key, Conformance\\\\Tests\\\\AliasesRecursive\\\\Json>|bool|float|int|null|string>|bool|float|int|null|string, but list{1, list{'a', true}} provided [InvalidArgument]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [20]
+false_positive_lines = []
+over_rejected_lines = [38]

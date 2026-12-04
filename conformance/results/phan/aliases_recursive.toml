@@ -1,0 +1,21 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+aliases_recursive.php:29: Parameter $value has undeclared type \\Conformance\\Tests\\AliasesRecursive\\Json [PhanUndeclaredTypeParameter]
+aliases_recursive.php:36: Argument 1 ($value) is null of type null but \\Conformance\\Tests\\AliasesRecursive\\Codec::encode() takes \\Conformance\\Tests\\AliasesRecursive\\Json (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_recursive.php:29 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]
+aliases_recursive.php:37: Argument 1 ($value) is 'ok' of type string but \\Conformance\\Tests\\AliasesRecursive\\Codec::encode() takes \\Conformance\\Tests\\AliasesRecursive\\Json (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_recursive.php:29 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]
+aliases_recursive.php:38: Argument 1 ($value) is [1,['a',true]] of type array{0:1,1:array{0:'a',1:true}} but \\Conformance\\Tests\\AliasesRecursive\\Codec::encode() takes \\Conformance\\Tests\\AliasesRecursive\\Json (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_recursive.php:29 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]
+aliases_recursive.php:41: Argument 1 ($value) is new \\stdClass() of type \\stdClass but \\Conformance\\Tests\\AliasesRecursive\\Codec::encode() takes \\Conformance\\Tests\\AliasesRecursive\\Json defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_recursive.php:29 [PhanTypeMismatchArgument]"""
+errors_diff = """
+Line 36: Expected valid value to be accepted, got ["Argument 1 ($value) is null of type null but \\\\Conformance\\\\Tests\\\\AliasesRecursive\\\\Codec::encode() takes \\\\Conformance\\\\Tests\\\\AliasesRecursive\\\\Json (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_recursive.php:29 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]"]
+Line 37: Expected valid value to be accepted, got ["Argument 1 ($value) is 'ok' of type string but \\\\Conformance\\\\Tests\\\\AliasesRecursive\\\\Codec::encode() takes \\\\Conformance\\\\Tests\\\\AliasesRecursive\\\\Json (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_recursive.php:29 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]"]
+Line 38: Expected valid value to be accepted, got ["Argument 1 ($value) is [1,['a',true]] of type array{0:1,1:array{0:'a',1:true}} but \\\\Conformance\\\\Tests\\\\AliasesRecursive\\\\Codec::encode() takes \\\\Conformance\\\\Tests\\\\AliasesRecursive\\\\Json (no real type) defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/aliases_recursive.php:29 (the inferred real argument type has nothing in common with the parameter's phpdoc type) [PhanTypeMismatchArgumentProbablyReal]"]"""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [29]
+false_positive_lines = []
+over_rejected_lines = [36, 37, 38]

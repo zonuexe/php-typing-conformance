@@ -1,7 +1,7 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "phpdoc_advanced_psalm_class_string_map.php:29: InvalidArgument: Argument $map of acceptsThrowableMap() expects 'array<class-string<Throwable>, Throwable> with each value an instance of its key', got 'non-empty-array<class-string<RuntimeException>, LogicException>' [MIR0201]"
+output = "phpdoc_advanced_psalm_class_string_map.php:32: InvalidArgument: Argument $map of acceptsThrowableMap() expects 'array<class-string<Throwable>, Throwable> with each value an instance of its key', got 'non-empty-array<class-string<RuntimeException>, LogicException>' [MIR0201]"
 errors_diff = ""
 notes = ""
 ignore_errors = []

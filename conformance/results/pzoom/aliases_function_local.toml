@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+aliases_function_local.php:28: Argument 1 of render expects array{language: string, wrapLines: bool}, but array{language: 'php'} provided [InvalidArgument]
+aliases_function_local.php:41: Possibly invalid docblock tag [PossiblyInvalidDocblockTag]
+aliases_function_local.php:45: Argument 1 of pin expects array{lat: float, lng: float}, but array{lat: 35} provided [InvalidArgument]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = [41]
+false_positive_lines = []
+over_rejected_lines = []

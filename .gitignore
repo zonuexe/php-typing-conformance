@@ -16,6 +16,22 @@ vendor-bin/php-lsp/bin/
 vendor-bin/phpantom/bin/
 vendor-bin/pun/bin/
 
+# bamarni/composer-bin-plugin writes empty {} composer.json + lock into
+# vendor-bin namespaces that are npm or GitHub binaries, not Composer.
+# Real pins are package.json (npm) or Makefile VERSION (binaries).
+vendor-bin/devsense-php-ls/composer.json
+vendor-bin/devsense-php-ls/composer.lock
+vendor-bin/intelephense/composer.json
+vendor-bin/intelephense/composer.lock
+vendor-bin/phpy/composer.json
+vendor-bin/phpy/composer.lock
+vendor-bin/php-lsp/composer.json
+vendor-bin/php-lsp/composer.lock
+vendor-bin/phpantom/composer.json
+vendor-bin/phpantom/composer.lock
+vendor-bin/pun/composer.json
+vendor-bin/pun/composer.lock
+
 # The report is generated -- from the committed results/<tool>/*.toml -- by
 # `make render-report-html`, and rebuilt in CI on every push to master.
 conformance/results/index.html

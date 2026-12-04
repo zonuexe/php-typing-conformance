@@ -107,7 +107,9 @@
       <path value="$PROJECT_DIR$/vendor-bin/steins/vendor/composer" />
     </include_path>
   </component>
-  <component name="PhpProjectSharedConfiguration" php_language_level="8.5" />
+  <component name="PhpProjectSharedConfiguration" php_language_level="8.6">
+    <option name="suggestChangeDefaultLanguageLevel" value="false" />
+  </component>
   <component name="PhpStan">
     <PhpStan_settings>
       <phpstan_by_interpreter asDefaultInterpreter="true" interpreter_id="ed228e59-4483-46f8-89a8-bfc5f80e44af" timeout="60000" />

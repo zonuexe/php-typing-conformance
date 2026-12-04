@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+enums_debug_info.php:36: The declared return type 'array<array-key, mixed>' for Conformance\\Tests\\EnumsDebugInfo\\BrokenDebugInfo::__debugInfo is incorrect, got ''invalid'' [InvalidReturnType]
+enums_debug_info.php:38: The inferred type ''invalid'' does not match the declared return type 'array<array-key, mixed>' for Conformance\\Tests\\EnumsDebugInfo\\BrokenDebugInfo::__debugInfo [InvalidReturnStatement]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

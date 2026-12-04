@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+constants_object_property_mutation.php:39: Assigning 'bad' of type string to property but \\Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings->timeout is int [PhanTypeMismatchPropertyReal]
+constants_object_property_mutation.php:40: Saw attempt to modify class \\Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings's property $id declared at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/constants_object_property_mutation.php:22 (immutability of properties is enforced at runtime) [PhanTypeModifyImmutableObjectProperty]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

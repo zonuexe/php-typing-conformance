@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+constants_object_property_mutation.php:39: Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$timeout with declared type 'int' cannot be assigned type ''bad'' [InvalidPropertyAssignmentValue]
+constants_object_property_mutation.php:40: Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$id is marked readonly [InaccessibleProperty]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

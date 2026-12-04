@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+properties_readonly_default_value.php:21: Readonly property cannot have a default value. [property.readOnlyDefaultValue]
+properties_readonly_default_value.php:26: Readonly property cannot have a default value. [property.readOnlyDefaultValue]
+properties_readonly_default_value.php:31: Property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit (int) does not accept default value of type string. [property.defaultValue]
+properties_readonly_default_value.php:31: Readonly property cannot have a default value. [property.readOnlyDefaultValue]
+properties_readonly_default_value.php:36: Readonly property cannot have a default value. [property.readOnlyDefaultValue]"""
+errors_diff = """
+Line 40: Expected 1 error(s)
+Line 21: Expected valid value to be accepted, got ["Readonly property cannot have a default value. [property.readOnlyDefaultValue]"]
+Line 26: Expected valid value to be accepted, got ["Readonly property cannot have a default value. [property.readOnlyDefaultValue]"]
+Line 36: Unexpected errors ["Readonly property cannot have a default value. [property.readOnlyDefaultValue]"]"""
+notes = ""
+ignore_errors = []

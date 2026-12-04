@@ -1,0 +1,11 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 4
+output = """
+callables_partial_function_application.php:34: Parameter #1 $value of closure expects int, string given.
+callables_partial_function_application.php:35: Parameter #1 $value of function Conformance\\Tests\\CallablesPartialFunctionApplication\\takesInt expects int, string given.
+callables_partial_function_application.php:39: Parameter #1 $value of closure expects int, string given.
+callables_partial_function_application.php:43: Parameter #1 $prefix of closure expects string, int given."""
+errors_diff = ""
+notes = ""
+ignore_errors = []

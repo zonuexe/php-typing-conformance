@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = "enums_debug_info.php:38: Returning 'invalid' of type string but __debugInfo() is declared to return array [PhanTypeMismatchReturnReal]"
+errors_diff = ""
+notes = ""
+ignore_errors = []

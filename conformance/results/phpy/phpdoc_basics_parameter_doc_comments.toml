@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_basics_parameter_doc_comments.php:39: Argument '1' passed to Conformance\\Tests\\PhpdocBasicsParameterDocComments\\search() is expected to be of type string, int given
+phpdoc_basics_parameter_doc_comments.php:43: Argument '1' passed to query() is expected to be of type string, int given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

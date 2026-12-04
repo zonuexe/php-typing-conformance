@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 5
+output = """
+constants_override_attribute.php:33: Constant Conformance\\Tests\\ConstantsOverrideAttribute\\MissingParentConstant::OTHER has #[\\Override] attribute but does not override any constant.
+constants_override_attribute.php:45: Enum case Conformance\\Tests\\ConstantsOverrideAttribute\\MissingEnumCaseOverride::UNKNOWN has #[\\Override] attribute but does not override any constant."""
+errors_diff = ""
+notes = ""
+ignore_errors = []

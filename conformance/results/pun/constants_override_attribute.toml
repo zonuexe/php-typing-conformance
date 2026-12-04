@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 5
+output = """
+constants_override_attribute.php:27: Attribute class Override does not have the class constant target. [attribute.target]
+constants_override_attribute.php:33: Attribute class Override does not have the class constant target. [attribute.target]
+constants_override_attribute.php:39: Attribute class Override does not have the class constant target. [attribute.target]
+constants_override_attribute.php:45: Attribute class Override does not have the class constant target. [attribute.target]"""
+errors_diff = """
+Line 27: Unexpected errors ["Attribute class Override does not have the class constant target. [attribute.target]"]
+Line 39: Unexpected errors ["Attribute class Override does not have the class constant target. [attribute.target]"]"""
+notes = ""
+ignore_errors = []

@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = "enums_debug_info.php:36: Method \"__debugInfo\" is missing docblock return type: string [docblock_missing_return_type]"
+errors_diff = ""
+notes = ""
+ignore_errors = []

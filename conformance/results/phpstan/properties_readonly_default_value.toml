@@ -1,0 +1,10 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+properties_readonly_default_value.php:31: Property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit (int) does not accept default value of type string. [reported-from-level=3]
+properties_readonly_default_value.php:40: Readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\ReinitializedInConstructor::$timeout is already assigned. [reported-from-level=3]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+expected_diagnostic_level = 3

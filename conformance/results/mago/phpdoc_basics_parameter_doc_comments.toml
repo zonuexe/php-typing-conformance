@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+phpdoc_basics_parameter_doc_comments.php:40: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocBasicsParameterDocComments\\search`: expected `string`, but found `int(123)`. [invalid-argument]
+phpdoc_basics_parameter_doc_comments.php:44: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocBasicsParameterDocComments\\SearchClient::query`: expected `string`, but found `int(123)`. [invalid-argument]"""
+errors_diff = """
+Line 39: Expected 1 error(s)
+Line 43: Expected 1 error(s)
+Line 40: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocBasicsParameterDocComments\\\\search`: expected `string`, but found `int(123)`. [invalid-argument]"]
+Line 44: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocBasicsParameterDocComments\\\\SearchClient::query`: expected `string`, but found `int(123)`. [invalid-argument]"]"""
+notes = ""
+ignore_errors = []

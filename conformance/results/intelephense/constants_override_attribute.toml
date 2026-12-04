@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 5
+output = """
+constants_override_attribute.php:27: Attribute "Override" has invalid target. [P1087]
+constants_override_attribute.php:33: Attribute "Override" has invalid target. [P1087]
+constants_override_attribute.php:39: Attribute "Override" has invalid target. [P1087]
+constants_override_attribute.php:45: Attribute "Override" has invalid target. [P1087]"""
+errors_diff = """
+Line 27: Unexpected errors ["Attribute \\"Override\\" has invalid target. [P1087]"]
+Line 39: Unexpected errors ["Attribute \\"Override\\" has invalid target. [P1087]"]"""
+notes = ""
+ignore_errors = []

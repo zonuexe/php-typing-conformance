@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+properties_readonly_default_value.php:31: $this->limit with declared type 'int' cannot be assigned type ''ten'' [InvalidPropertyAssignmentValue]
+properties_readonly_default_value.php:40: Conformance\\Tests\\PropertiesReadonlyDefaultValue\\ReinitializedInConstructor::$timeout is readonly and already initialised by its default [InaccessibleProperty]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

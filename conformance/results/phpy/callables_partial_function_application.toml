@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 4
+output = """
+callables_partial_function_application.php:32: Construct partial function application is supported since PHP 8.6
+callables_partial_function_application.php:34: Argument '1' passed to callable() is expected to be of type int, string given
+callables_partial_function_application.php:35: Argument '1' passed to Conformance\\Tests\\CallablesPartialFunctionApplication\\takesInt() is expected to be of type int, string given
+callables_partial_function_application.php:39: Argument '1' passed to callable() is expected to be of type int, string given
+callables_partial_function_application.php:41: Construct partial function application is supported since PHP 8.6
+callables_partial_function_application.php:43: Argument '1' passed to callable() is expected to be of type string, int given"""
+errors_diff = """
+Line 32: Unexpected errors ["Construct partial function application is supported since PHP 8.6"]
+Line 41: Unexpected errors ["Construct partial function application is supported since PHP 8.6"]"""
+notes = ""
+ignore_errors = []

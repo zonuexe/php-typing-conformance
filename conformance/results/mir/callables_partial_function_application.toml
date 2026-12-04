@@ -1,0 +1,11 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 4
+output = """
+callables_partial_function_application.php:34: InvalidArgument: Argument $value of {closure}() expects 'int', got '"bad"' [MIR0201]
+callables_partial_function_application.php:35: InvalidArgument: Argument $value of takesInt() expects 'int', got 'string' [MIR0201]
+callables_partial_function_application.php:39: InvalidArgument: Argument $value of {closure}() expects 'int', got '"bad"' [MIR0201]
+callables_partial_function_application.php:43: InvalidArgument: Argument $prefix of {closure}() expects 'string', got '123' [MIR0201]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

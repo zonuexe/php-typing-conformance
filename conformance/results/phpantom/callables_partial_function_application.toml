@@ -1,0 +1,11 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 4
+output = """
+callables_partial_function_application.php:34: Argument 1 ($value) expects int, got 'bad' [type_mismatch_argument]
+callables_partial_function_application.php:35: Argument 1 ($value) expects int, got string [type_mismatch_argument]
+callables_partial_function_application.php:39: Argument 1 ($value) expects int, got 'bad' [type_mismatch_argument]
+callables_partial_function_application.php:43: Argument 1 ($prefix) expects string, got 123 [type_mismatch_argument]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

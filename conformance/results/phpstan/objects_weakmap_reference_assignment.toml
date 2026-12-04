@@ -1,0 +1,8 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 1
+output = "objects_weakmap_reference_assignment.php:23: WeakMap<stdClass, int> does not accept string. [reported-from-level=3]"
+errors_diff = ""
+notes = ""
+ignore_errors = []
+expected_diagnostic_level = 3

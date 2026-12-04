@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_basics_parameter_doc_comments.php:39: Argument 1 of search expects string, but 123 provided [InvalidArgument]
+phpdoc_basics_parameter_doc_comments.php:43: Argument 1 of Conformance\\Tests\\PhpdocBasicsParameterDocComments\\SearchClient::query expects string, but 123 provided [InvalidArgument]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

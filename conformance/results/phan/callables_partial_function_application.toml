@@ -1,0 +1,12 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 4
+output = "callables_partial_function_application.php:32: Fallback parser diagnostic error: ')' expected. (at column 32) [PhanSyntaxError]"
+errors_diff = """
+Line 34: Expected 1 error(s)
+Line 35: Expected 1 error(s)
+Line 39: Expected 1 error(s)
+Line 43: Expected 1 error(s)
+Line 32: Unexpected errors ["Fallback parser diagnostic error: ')' expected. (at column 32) [PhanSyntaxError]"]"""
+notes = ""
+ignore_errors = []

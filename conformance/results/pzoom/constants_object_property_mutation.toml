@@ -1,0 +1,10 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+constants_object_property_mutation.php:37: Cannot assign to property $timeout on mixed type [MixedPropertyAssignment]
+constants_object_property_mutation.php:39: Property Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$timeout expects int, got 'bad' [InvalidPropertyAssignmentValue]
+constants_object_property_mutation.php:40: Cannot assign to property $id on mixed type [MixedPropertyAssignment]"""
+errors_diff = "Line 37: Expected valid value to be accepted, got [\"Cannot assign to property $timeout on mixed type [MixedPropertyAssignment]\"]"
+notes = ""
+ignore_errors = []

@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_basics_parameter_doc_comments.php:39: argument 123 to search() cannot become string $query — proven TypeError (strict mode) [type.argument-mismatch]
+phpdoc_basics_parameter_doc_comments.php:43: argument 123 to SearchClient::query() cannot become string $query — proven TypeError (strict mode) [type.argument-mismatch]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_basics_parameter_doc_comments.php:39: Parameter #1 $query of function Conformance\\Tests\\PhpdocBasicsParameterDocComments\\search expects string, int given.
+phpdoc_basics_parameter_doc_comments.php:43: Parameter #1 $query of method Conformance\\Tests\\PhpdocBasicsParameterDocComments\\SearchClient::query() expects string, int given."""
+errors_diff = ""
+notes = ""
+ignore_errors = []

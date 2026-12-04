@@ -1,0 +1,10 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+enums_debug_info.php:26: Enums cannot define __debugInfo [InvalidEnumMethod]
+enums_debug_info.php:36: Enums cannot define __debugInfo [InvalidEnumMethod]
+enums_debug_info.php:38: The type 'invalid' does not match the declared return type array<array-key, mixed> [InvalidReturnStatement]"""
+errors_diff = "Line 26: Expected valid value to be accepted, got [\"Enums cannot define __debugInfo [InvalidEnumMethod]\"]"
+notes = ""
+ignore_errors = []

@@ -1,0 +1,27 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 4
+output = """
+callables_partial_function_application.php:32: Unable to determine the type that $withPrefix is being assigned to [MixedAssignment]
+callables_partial_function_application.php:33: Argument 1 of takesString cannot be mixed, expecting string [MixedArgument]
+callables_partial_function_application.php:33: Cannot call function on mixed [MixedFunctionCall]
+callables_partial_function_application.php:34: Cannot call function on mixed [MixedFunctionCall]
+callables_partial_function_application.php:35: Argument 1 of takesInt cannot be mixed, expecting int [MixedArgument]
+callables_partial_function_application.php:35: Cannot call function on mixed [MixedFunctionCall]
+callables_partial_function_application.php:37: Unable to determine the type that $withSuffix is being assigned to [MixedAssignment]
+callables_partial_function_application.php:38: Argument 1 of takesString cannot be mixed, expecting string [MixedArgument]
+callables_partial_function_application.php:38: Cannot call function on mixed [MixedFunctionCall]
+callables_partial_function_application.php:39: Cannot call function on mixed [MixedFunctionCall]
+callables_partial_function_application.php:41: Unable to determine the type that $withNamed is being assigned to [MixedAssignment]
+callables_partial_function_application.php:42: Argument 1 of takesString cannot be mixed, expecting string [MixedArgument]
+callables_partial_function_application.php:42: Cannot call function on mixed [MixedFunctionCall]
+callables_partial_function_application.php:43: Cannot call function on mixed [MixedFunctionCall]"""
+errors_diff = """
+Line 33: Expected valid value to be accepted, got ["Argument 1 of takesString cannot be mixed, expecting string [MixedArgument]","Cannot call function on mixed [MixedFunctionCall]"]
+Line 38: Expected valid value to be accepted, got ["Argument 1 of takesString cannot be mixed, expecting string [MixedArgument]","Cannot call function on mixed [MixedFunctionCall]"]
+Line 42: Expected valid value to be accepted, got ["Argument 1 of takesString cannot be mixed, expecting string [MixedArgument]","Cannot call function on mixed [MixedFunctionCall]"]
+Line 32: Unexpected errors ["Unable to determine the type that $withPrefix is being assigned to [MixedAssignment]"]
+Line 37: Unexpected errors ["Unable to determine the type that $withSuffix is being assigned to [MixedAssignment]"]
+Line 41: Unexpected errors ["Unable to determine the type that $withNamed is being assigned to [MixedAssignment]"]"""
+notes = ""
+ignore_errors = []

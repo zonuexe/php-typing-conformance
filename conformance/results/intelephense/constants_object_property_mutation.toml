@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+constants_object_property_mutation.php:39: Expected type 'int'. Found 'string'. [P1006]
+constants_object_property_mutation.php:40: Cannot modify property Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$id from global scope. [P1056]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

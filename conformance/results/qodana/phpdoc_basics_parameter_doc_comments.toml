@@ -1,0 +1,11 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_basics_parameter_doc_comments.php:39: Parameter '123' type is not compatible with declaration when using strict type matching [PhpParamsInspection]
+phpdoc_basics_parameter_doc_comments.php:39: Parameter '123' type is not compatible with declaration [PhpStrictTypeCheckingInspection]
+phpdoc_basics_parameter_doc_comments.php:43: Parameter '123' type is not compatible with declaration when using strict type matching [PhpParamsInspection]
+phpdoc_basics_parameter_doc_comments.php:43: Parameter '123' type is not compatible with declaration [PhpStrictTypeCheckingInspection]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

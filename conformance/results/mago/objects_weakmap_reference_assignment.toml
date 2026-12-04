@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = "objects_weakmap_reference_assignment.php:24: Invalid value type for `ArrayAccess` assignment: expected `int`, got `string('nope')`. [invalid-array-access-assignment-value]"
+errors_diff = """
+Line 23: Expected 1 error(s)
+Line 24: Unexpected errors ["Invalid value type for `ArrayAccess` assignment: expected `int`, got `string('nope')`. [invalid-array-access-assignment-value]"]"""
+notes = ""
+ignore_errors = []

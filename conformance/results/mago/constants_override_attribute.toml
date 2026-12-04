@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 5
+output = """
+constants_override_attribute.php:28: Attribute `Override` cannot be used on a class constant. [invalid-attribute-target]
+constants_override_attribute.php:34: Attribute `Override` cannot be used on a class constant. [invalid-attribute-target]
+constants_override_attribute.php:40: Attribute `Override` cannot be used on a class constant. [invalid-attribute-target]
+constants_override_attribute.php:46: Attribute `Override` cannot be used on a class constant. [invalid-attribute-target]"""
+errors_diff = """
+Line 28: Expected valid value to be accepted, got ["Attribute `Override` cannot be used on a class constant. [invalid-attribute-target]"]
+Line 40: Expected valid value to be accepted, got ["Attribute `Override` cannot be used on a class constant. [invalid-attribute-target]"]"""
+notes = ""
+ignore_errors = []

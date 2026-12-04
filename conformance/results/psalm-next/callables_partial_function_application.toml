@@ -1,0 +1,11 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 4
+output = """
+callables_partial_function_application.php:34: Argument 1 expects int, but 'bad' provided [InvalidArgument]
+callables_partial_function_application.php:35: Argument 1 of Conformance\\Tests\\CallablesPartialFunctionApplication\\takesInt expects int, but string provided [InvalidArgument]
+callables_partial_function_application.php:39: Argument 1 expects int, but 'bad' provided [InvalidArgument]
+callables_partial_function_application.php:43: Argument 1 expects string, but 123 provided [InvalidArgument]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

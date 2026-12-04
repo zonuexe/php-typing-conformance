@@ -1,0 +1,14 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+properties_readonly_default_value.php:21: Readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\Config::$timeout cannot have a default [InvalidPropertyAssignment]
+properties_readonly_default_value.php:31: Readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit cannot have a default [InvalidPropertyAssignment]
+properties_readonly_default_value.php:31: $this->limit with declared type 'int' cannot be assigned type ''ten'' [InvalidPropertyAssignmentValue]
+properties_readonly_default_value.php:36: Readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\ReinitializedInConstructor::$timeout cannot have a default [InvalidPropertyAssignment]"""
+errors_diff = """
+Line 40: Expected 1 error(s)
+Line 21: Expected valid value to be accepted, got ["Readonly property Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\Config::$timeout cannot have a default [InvalidPropertyAssignment]"]
+Line 36: Unexpected errors ["Readonly property Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\ReinitializedInConstructor::$timeout cannot have a default [InvalidPropertyAssignment]"]"""
+notes = ""
+ignore_errors = []

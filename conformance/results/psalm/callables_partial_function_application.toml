@@ -1,0 +1,12 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 4
+output = "callables_partial_function_application.php:1: Uncaught AssertionError: assert(!$this->isPartialFunctionApplication()) in /Users/megurine/repo/php/php-typing-conformance/vendor-bin/psalm/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php:49 [Crash]"
+errors_diff = """
+Line 34: Expected 1 error(s)
+Line 35: Expected 1 error(s)
+Line 39: Expected 1 error(s)
+Line 43: Expected 1 error(s)
+Line 1: Unexpected errors ["Uncaught AssertionError: assert(!$this->isPartialFunctionApplication()) in /Users/megurine/repo/php/php-typing-conformance/vendor-bin/psalm/vendor/nikic/php-parser/lib/PhpParser/Node/Expr/CallLike.php:49 [Crash]"]"""
+notes = ""
+ignore_errors = []

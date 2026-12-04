@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+constants_object_property_mutation.php:39: Cannot implicitly convert 'string' to 'int'
+constants_object_property_mutation.php:40: Cannot modify readonly property Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$id"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

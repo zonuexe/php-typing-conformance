@@ -1,0 +1,10 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 5
+output = "constants_override_attribute.php:28: The type \"'child'\" for Conformance\\Tests\\ConstantsOverrideAttribute\\ValidConstantOverride::CODE does not satisfy the type \"'base'\" inherited from Conformance\\Tests\\ConstantsOverrideAttribute\\HasCode::CODE [InvalidClassConstantType]"
+errors_diff = """
+Line 28: Expected valid value to be accepted, got ["The type \\"'child'\\" for Conformance\\\\Tests\\\\ConstantsOverrideAttribute\\\\ValidConstantOverride::CODE does not satisfy the type \\"'base'\\" inherited from Conformance\\\\Tests\\\\ConstantsOverrideAttribute\\\\HasCode::CODE [InvalidClassConstantType]"]
+Lines 33, 34: Expected error (tag missing)
+Lines 45, 46: Expected error (tag enum_missing)"""
+notes = ""
+ignore_errors = []

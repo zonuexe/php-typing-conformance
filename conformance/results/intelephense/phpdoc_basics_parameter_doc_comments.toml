@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_basics_parameter_doc_comments.php:39: Expected type 'string'. Found '123'. [P1006]
+phpdoc_basics_parameter_doc_comments.php:43: Expected type 'string'. Found '123'. [P1006]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

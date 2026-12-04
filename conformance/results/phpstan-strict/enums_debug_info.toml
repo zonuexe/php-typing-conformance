@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = "enums_debug_info.php:38: Method Conformance\\Tests\\EnumsDebugInfo\\BrokenDebugInfo::__debugInfo() should return array<mixed, mixed> but returns string."
+errors_diff = ""
+notes = ""
+ignore_errors = []

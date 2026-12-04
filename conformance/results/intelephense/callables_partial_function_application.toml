@@ -1,0 +1,19 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 4
+output = """
+callables_partial_function_application.php:32: Unexpected '?'. [P1001]
+callables_partial_function_application.php:32: Unexpected ')'. [P1001]
+callables_partial_function_application.php:37: Unexpected ')'. [P1001]
+callables_partial_function_application.php:41: Unexpected '?'. [P1001]
+callables_partial_function_application.php:41: Unexpected ')'. [P1001]"""
+errors_diff = """
+Line 34: Expected 1 error(s)
+Line 35: Expected 1 error(s)
+Line 39: Expected 1 error(s)
+Line 43: Expected 1 error(s)
+Line 32: Unexpected errors ["Unexpected '?'. [P1001]","Unexpected ')'. [P1001]"]
+Line 37: Unexpected errors ["Unexpected ')'. [P1001]"]
+Line 41: Unexpected errors ["Unexpected '?'. [P1001]","Unexpected ')'. [P1001]"]"""
+notes = ""
+ignore_errors = []

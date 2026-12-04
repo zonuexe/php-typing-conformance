@@ -1,0 +1,23 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 4
+output = """
+callables_partial_function_application.php:32: Undefined variable "$withPrefix" [undefined_variable]
+callables_partial_function_application.php:33: Undefined variable "$withPrefix" [undefined_variable]
+callables_partial_function_application.php:34: Undefined variable "$withPrefix" [undefined_variable]
+callables_partial_function_application.php:35: Undefined variable "$withPrefix" [undefined_variable]
+callables_partial_function_application.php:37: Undefined variable "$withSuffix" [undefined_variable]
+callables_partial_function_application.php:38: Undefined variable "$withSuffix" [undefined_variable]
+callables_partial_function_application.php:39: Undefined variable "$withSuffix" [undefined_variable]
+callables_partial_function_application.php:41: Undefined variable "$withNamed" [undefined_variable]
+callables_partial_function_application.php:42: Undefined variable "$withNamed" [undefined_variable]
+callables_partial_function_application.php:43: Undefined variable "$withNamed" [undefined_variable]"""
+errors_diff = """
+Line 33: Expected valid value to be accepted, got ["Undefined variable \\"$withPrefix\\" [undefined_variable]"]
+Line 38: Expected valid value to be accepted, got ["Undefined variable \\"$withSuffix\\" [undefined_variable]"]
+Line 42: Expected valid value to be accepted, got ["Undefined variable \\"$withNamed\\" [undefined_variable]"]
+Line 32: Unexpected errors ["Undefined variable \\"$withPrefix\\" [undefined_variable]"]
+Line 37: Unexpected errors ["Undefined variable \\"$withSuffix\\" [undefined_variable]"]
+Line 41: Unexpected errors ["Undefined variable \\"$withNamed\\" [undefined_variable]"]"""
+notes = ""
+ignore_errors = []

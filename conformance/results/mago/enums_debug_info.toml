@@ -1,0 +1,14 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 2
+output = """
+enums_debug_info.php:27: Enum `Suit` cannot contain magic method `__debugInfo`. [semantics]
+enums_debug_info.php:37: Enum `BrokenDebugInfo` cannot contain magic method `__debugInfo`. [semantics]
+enums_debug_info.php:39: Invalid return type for function `Conformance\\Tests\\EnumsDebugInfo\\BrokenDebugInfo::__debugInfo`: expected `array<array-key, mixed>`, but found `string('invalid')`. [invalid-return-statement]"""
+errors_diff = """
+Lines 36, 38: Expected error (tag return)
+Line 27: Unexpected errors ["Enum `Suit` cannot contain magic method `__debugInfo`. [semantics]"]
+Line 37: Unexpected errors ["Enum `BrokenDebugInfo` cannot contain magic method `__debugInfo`. [semantics]"]
+Line 39: Unexpected errors ["Invalid return type for function `Conformance\\\\Tests\\\\EnumsDebugInfo\\\\BrokenDebugInfo::__debugInfo`: expected `array<array-key, mixed>`, but found `string('invalid')`. [invalid-return-statement]"]"""
+notes = ""
+ignore_errors = []

@@ -1,7 +1,9 @@
 status = "Unknown"
-conformance_automated = "Pass"
+conformance_automated = "Fail"
 expected_diagnostic_count = 4
-output = "directives_nodiscard_return.php:41: Return value of \\Conformance\\Tests\\DirectivesNodiscardReturn\\mintId() with #[\\NoDiscard] attribute is discarded - use (void) cast to suppress this warning [PhanNoDiscardReturnValueIgnored]"
-errors_diff = ""
+output = "directives_nodiscard_return.php:43: Fallback parser diagnostic error: Unexpected 'Unknown' (at column 1) [PhanSyntaxError]"
+errors_diff = """
+Line 41: Expected 1 error(s)
+Line 43: Expected silence (quiet probe), got ["Fallback parser diagnostic error: Unexpected 'Unknown' (at column 1) [PhanSyntaxError]"]"""
 notes = ""
 ignore_errors = []

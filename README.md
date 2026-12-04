@@ -74,7 +74,7 @@ GITHUB_TOKEN=$(gh auth token) make update-tools
 The corpus uses current PHP syntax, so the language version each tool reads is
 stated rather than inherited. Both `composer.json` files require `php-64bit`
 and pin `config.platform.php` to the **first release of the newest PHP line** —
-`8.5.0` today. The `.0` is deliberate: the platform version is a floor, so the
+`8.6.0` today. The `.0` is deliberate: the platform version is a floor, so the
 suite resolves against what the whole line guarantees instead of against
 whichever patch release happens to be installed on the machine that ran it.
 

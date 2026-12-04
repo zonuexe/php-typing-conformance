@@ -91,7 +91,7 @@ final class MirChecker implements Checker
         // Info severity carries real findings here, not just `@trace`
         // (MIR0221); see the class docblock. IGNORED_CODES drops the noise.
         $command = sprintf(
-            '%s --no-progress --no-cache --php-version 8.5 --show-info %s 2>&1',
+            '%s --no-progress --no-cache --php-version 8.6 --show-info %s 2>&1',
             escapeshellarg($this->binaryPath),
             implode(' ', $paths),
         );

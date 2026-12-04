@@ -110,7 +110,7 @@ final class PhpStormProbeRunner
     }
 
     /**
-     * Copy a source tree into a scratch project, pinned to PHP 8.5 like every
+     * Copy a source tree into a scratch project, pinned to PHP 8.6 like every
      * other workspace in this suite, and launch a headless PhpStorm serving
      * MCP for it. Whatever instance the previous session left is stopped
      * first.
@@ -141,7 +141,7 @@ final class PhpStormProbeRunner
             file_put_contents($project . '/.idea/php.xml', <<<'XML'
                 <?xml version="1.0" encoding="UTF-8"?>
                 <project version="4">
-                  <component name="PhpProjectSharedConfiguration" php_language_level="8.5" />
+                  <component name="PhpProjectSharedConfiguration" php_language_level="8.6" />
                 </project>
 
                 XML);

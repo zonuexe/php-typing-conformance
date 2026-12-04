@@ -251,27 +251,29 @@ The adapter unsets the agent-detection variables PHPStan reads (`AI_AGENT`,
 `[identifier=…]` to every raw-format message, which would store a different
 format from the one CI produces and look like a version change.
 
-### The Analysis Target Is Pinned To PHP 8.5
+### The Analysis Target Is Pinned To PHP 8.6
 
-The corpus uses PHP 8.4+ syntax (property hooks, asymmetric visibility), so
-every analyzer has to be told which language version it is reading. Left to
+The corpus uses PHP 8.4+ syntax (property hooks, asymmetric visibility, and 8.6
+features such as partial function application and readonly property defaults),
+so every analyzer has to be told which language version it is reading. Left to
 their defaults the tools disagree, and a tool that targets an older version
 reports parse noise instead of the type behavior under test.
 
-`composer.json` (root and `conformance/`) requires `php-64bit: ^8.5` and pins
-`config.platform.php` to `8.5.0`; each analyzer that exposes a knob is set to
-8.5 explicitly:
+`composer.json` (root and `conformance/`) requires `php-64bit: ^8.6` and pins
+`config.platform.php` to `8.6.0`; each analyzer that exposes a knob is set to
+8.6 (or to the highest version it accepts when it cannot reach 8.6):
 
 | Tool | Where |
 | --- | --- |
-| PHPStan | `phpVersion: 80500` in both `.neon` files |
-| Psalm, pzoom | `phpVersion="8.5"` in `conformance/psalm.xml` |
-| Phan | `--target-php-version 8.5` |
-| Mago | `--php-version 8.5` (global flag, before `analyze`) |
-| mir | `--php-version 8.5` |
-| Pun | `[php] version = "8.5"` in `conformance/pun.toml` |
-| Intelephense | `environment.phpVersion` in `intelephense-client.mjs` |
-| Qodana | `php.version: 8.5` in `qodana.yaml`, and the IDE's own PHP language level |
+| PHPStan | `phpVersion: 80600` in both `.neon` files |
+| Psalm 7 (`psalm-next`) | `phpVersion="8.6"` in `conformance/psalm-next.xml` |
+| Psalm 6, pzoom | `phpVersion="8.5"` in `conformance/psalm.xml` (Psalm 6 maxes out at 8.5) |
+| Phan | `--target-php-version 8.5` (highest explicit target Phan accepts) |
+| Mago | `--php-version 8.6` (global flag, before `analyze`) |
+| mir | `--php-version 8.6` |
+| Pun | `[php] version = "8.6"` in `conformance/pun.toml` |
+| Intelephense | `environment.phpVersion` (`8.6.0`) in `intelephense-client.mjs` |
+| Qodana | `php.version: 8.6` in `qodana.yaml`, and the IDE's own PHP language level |
 
 NoVerify (only `--php7`), phpy and Steins expose nothing to set. Steins accepts
 any unknown flag silently, so do not "set" a version there and assume it took.

@@ -19,7 +19,7 @@ use RuntimeException;
  *
  * `pun analyse` resolves `root()` from the current working directory and loads
  * `pun.toml` there (or via `--config`), so each invocation runs with the
- * conformance workspace as cwd and pins `conformance/pun.toml` (PHP 8.5,
+ * conformance workspace as cwd and pins `conformance/pun.toml` (PHP 8.6,
  * `preset = "max"`, `bleeding-edge = true`).
  *
  * Invoked per test case (`[...$testCase->supportPaths, $testCase->path]`) rather

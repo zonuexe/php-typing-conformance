@@ -43,7 +43,7 @@ final class LspServerCatalog
                 initializationOptions: ['clearCache' => true],
                 settings: [
                     'intelephense' => [
-                        'environment' => ['phpVersion' => '8.5.0'],
+                        'environment' => ['phpVersion' => '8.6.0'],
                         'files' => ['associations' => ['*.php'], 'maxSize' => 5000000],
                         'diagnostics' => ['enable' => true, 'run' => 'onType'],
                     ],

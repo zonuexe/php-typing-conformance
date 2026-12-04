@@ -91,19 +91,21 @@ applied* from *not supported*.
 
 The corpus uses PHP 8.4+ syntax, so a tool reading it as an older version reports
 parse noise instead of the type verdict under test. Every knob that exists is set
-to 8.5 — see [the README](../README.md) for the policy and
+to 8.6 (or to the highest version the tool accepts when it cannot reach 8.6) —
+see [the README](../README.md) for the policy and
 [AGENTS.md](../AGENTS.md) for the maintenance rules.
 
 | Tool | Knob | Where it is set |
 | --- | --- | --- |
-| PHPStan | `phpVersion: 80500` | `conformance/phpstan.dist.neon`, `conformance/phpstan-no-strict.neon` |
-| Psalm | `phpVersion="8.5"` | `conformance/psalm.xml` |
+| PHPStan | `phpVersion: 80600` | `conformance/phpstan.dist.neon`, `conformance/phpstan-no-strict.neon` |
+| Psalm 7 (`psalm-next`) | `phpVersion="8.6"` | `conformance/psalm-next.xml` |
+| Psalm 6 | `phpVersion="8.5"` | `conformance/psalm.xml` (Psalm 6 maxes out at 8.5) |
 | pzoom | same attribute | reads Psalm's config |
-| Phan | `--target-php-version 8.5` | `PhanChecker` |
-| Mago | `--php-version 8.5` | `MagoChecker` (global flag, before `analyze`) |
-| mir | `--php-version 8.5` | `MirChecker` |
-| Pun | `[php] version = "8.5"` | `conformance/pun.toml` |
-| Intelephense | `environment.phpVersion` | `intelephense-client.mjs`, over LSP |
+| Phan | `--target-php-version 8.5` | `PhanChecker` (highest explicit target Phan accepts) |
+| Mago | `--php-version 8.6` | `MagoChecker` (global flag, before `analyze`) |
+| mir | `--php-version 8.6` | `MirChecker` |
+| Pun | `[php] version = "8.6"` | `conformance/pun.toml` |
+| Intelephense | `environment.phpVersion` (`8.6.0`) | `intelephense-client.mjs`, over LSP |
 | NoVerify | — | only `--php7`, a boolean |
 | phpy | — | no option |
 | Steins | — | no option (and unknown flags are ignored) |

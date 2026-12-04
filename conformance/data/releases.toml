@@ -30,12 +30,12 @@ version = "6.0.11"
 date = "2026-10-15"
 
 [psalm]
-version = "7.21.0"
-date = "2026-11-25"
+version = "7.27.0"
+date = "2026-12-04"
 
 [phpstan]
-version = "2.3.7"
-date = "2026-11-19"
+version = "2.4.0"
+date = "2026-12-04"
 
 [intelephense]
 version = "1.18.5"
@@ -50,16 +50,16 @@ version = "0.5.5"
 date = "2025-04-22"
 
 [qodana]
-version = "263.7307.352"
-date = "2026-11-24"
+version = "263.8311.189"
+date = "2026-12-04"
 
 [mago]
-version = "1.61.0"
-date = "2026-11-21"
+version = "1.63.2"
+date = "2026-12-04"
 
 [phpy]
-version = "1.0.19566"
-date = "2026-11-23"
+version = "1.0.19595"
+date = "2026-12-01"
 
 [phpantom]
 version = "1.1.0"
@@ -78,14 +78,14 @@ version = "0.1.8"
 date = "2026-09-21"
 
 [pun]
-version = "0.4.3"
-date = "2026-11-25"
+version = "0.4.7"
+date = "2026-12-01"
 
 # Language servers.
 
 [devsense-php-ls]
-version = "1.0.19567"
-date = "2026-11-23"
+version = "1.0.19595"
+date = "2026-12-01"
 
 [php-lsp]
 version = "0.33.0"

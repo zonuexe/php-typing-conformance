@@ -154,7 +154,7 @@ final class SummaryReport
             }
 
             $toolColumns[] = [
-                'name' => $tool,
+                'name' => $this->toolLabel($tool),
                 // psalm-next is a different binary, so the header names 7.x
                 // under the 6.x version. phpstan-strict is the same binary
                 // and adds nothing.
@@ -352,9 +352,9 @@ final class SummaryReport
                 $status = htmlspecialchars($display) . $suffix;
                 if ($pzoomDiffers) {
                     $extra = [
-                        'summary' => 'pzoom (Psalm port)',
+                        'summary' => 'Pzoom (Psalm port)',
                         'output' => trim((string) ($this->loadResult($resultsRoot, 'pzoom', $testCase->name)['output'] ?? '')),
-                        'emptyMessage' => 'No diagnostics from pzoom.',
+                        'emptyMessage' => 'No diagnostics from Pzoom.',
                     ];
                 }
             }
@@ -991,14 +991,29 @@ final class SummaryReport
 
     /**
      * What the report prints for a tool name. Runner directories stay
-     * `psalm-next`; the screen says `psalm 7`.
+     * `psalm-next`; the screen says `Psalm 7`.
      */
     private function toolLabel(string $tool): string
     {
         return match ($tool) {
-            'psalm-next' => 'psalm 7',
-            default => $tool,
+            'phpstan-strict' => 'PHPStan (strict)',
+            'psalm-next' => 'Psalm 7',
+            default => $this->analyzers->find($tool)?->name() ?? $tool,
         };
+    }
+
+    /**
+     * Display name for a language-server or probe column.
+     */
+    private function lspToolLabel(string $tool): string
+    {
+        if ($tool === 'phpstorm') {
+            return 'PhpStorm';
+        }
+
+        return $this->languageServers->find($tool)?->name()
+            ?? $this->analyzers->find($tool)?->name()
+            ?? $tool;
     }
 
     /**
@@ -1161,6 +1176,26 @@ final class SummaryReport
         'type-hierarchy' => 'Type hierarchy',
     ];
 
+    /** Row labels of the framework probes table, keyed by probe id. */
+    private const FRAMEWORK_PROBE_LABELS = [
+        'env-hover' => 'env() hover',
+        'env-definition' => 'env() definition',
+        'env-completion' => 'env() completion',
+        'env-diagnostic' => 'env() diagnostic',
+        'config-hover' => 'config() hover',
+        'config-diagnostic' => 'config() diagnostic',
+        'route-hover' => 'route() hover',
+        'route-definition' => 'route() definition',
+        'route-diagnostic' => 'route() diagnostic',
+        'route-blade-hover' => 'route() hover (Blade)',
+        'view-hover' => 'view() hover',
+        'view-diagnostic' => 'view() diagnostic',
+        'trans-hover' => '__() / trans() hover',
+        'trans-dotted-hover' => '__() dotted key hover',
+        'trans-replace-hover' => '__() with replacements',
+        'trans-diagnostic' => '__() diagnostic',
+    ];
+
     /**
      * The measured half of the language-server story: what each launchable
      * server's initialize handshake advertised and how it answered the
@@ -1192,14 +1227,14 @@ final class SummaryReport
             $results,
             static fn (array $data): bool => isset($data[$key]) || ($data['interface'] ?? '') !== 'mcp',
         );
-        $headers = static function (array $subset): array {
+        $headers = function (array $subset): array {
             $tools = [];
             foreach ($subset as $tool => $data) {
                 // "Psalm 6.16.1@f1f5de..." carries the commit for provenance; the
                 // column header wants the human half, the title keeps it whole.
                 $version = (string) ($data['version'] ?? self::UNKNOWN_VERSION);
                 $short = explode('@', $version, 2)[0];
-                $tools[] = ['name' => $tool, 'version' => $short, 'versionFull' => $version, 'mcp' => ($data['interface'] ?? '') === 'mcp'];
+                $tools[] = ['name' => $this->lspToolLabel($tool), 'version' => $short, 'versionFull' => $version, 'mcp' => ($data['interface'] ?? '') === 'mcp'];
             }
 
             return $tools;
@@ -1245,9 +1280,9 @@ final class SummaryReport
             $navCorpus = (string) ($first['navigation_corpus'] ?? '');
             foreach ($navResults as $tool => $data) {
                 if (($data['navigation_stale'] ?? false) === true) {
-                    $navFailures[$tool] = 'not re-measured this run; rows kept from the last run that had the corpus checkout';
+                    $navFailures[$this->lspToolLabel($tool)] = 'not re-measured this run; rows kept from the last run that had the corpus checkout';
                 } elseif (isset($data['navigation_failure'])) {
-                    $navFailures[$tool] = (string) $data['navigation_failure'];
+                    $navFailures[$this->lspToolLabel($tool)] = (string) $data['navigation_failure'];
                 }
             }
             foreach (array_keys($first['navigation']) as $symbolId) {
@@ -1280,7 +1315,7 @@ final class SummaryReport
         }
         foreach (array_keys($frameworkIds) as $id) {
             $cells = [];
-            $label = $id;
+            $label = self::FRAMEWORK_PROBE_LABELS[$id] ?? $id;
             foreach ($frameworkResults as $data) {
                 $row = $data['framework'][$id] ?? [];
                 if ($label === $id && ($row['feature'] ?? '') !== '') {

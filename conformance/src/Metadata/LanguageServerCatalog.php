@@ -49,11 +49,21 @@ final class LanguageServerCatalog
         'serenata' => Serenata::class,
     ];
 
+    /** @var array<string, LanguageServerMetadata> */
+    private readonly array $byTool;
+
     /**
      * @param list<LanguageServerMetadata> $servers
      */
     public function __construct(private readonly array $servers)
     {
+        $byTool = [];
+
+        foreach ($servers as $server) {
+            $byTool[$server->tool] = $server;
+        }
+
+        $this->byTool = $byTool;
     }
 
     /**
@@ -80,5 +90,10 @@ final class LanguageServerCatalog
     public function all(): array
     {
         return $this->servers;
+    }
+
+    public function find(string $tool): ?LanguageServerMetadata
+    {
+        return $this->byTool[$tool] ?? null;
     }
 }

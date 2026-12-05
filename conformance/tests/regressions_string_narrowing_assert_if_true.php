@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsStringNarrowingAssertIfTrue;
 
 /**
- * Custom @assert-if-true predicate narrowing a string to a string subtype.
+ * `@assert-if-true` narrowing to string subtype
  *
  * A user-defined boolean predicate annotated to narrow its argument to `non-empty-string`
  * should let a following call that requires `non-empty-string` type-check. Analyzers

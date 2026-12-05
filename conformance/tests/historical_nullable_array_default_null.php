@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\HistoricalNullableArrayDefaultNull;
 
 /**
- * Historical compatibility for legacy nullable-via-default patterns.
+ * Legacy implicit nullable parameter (`= null`)
  *
  * References:
  * - python-typing historical/deprecated groups inspiration

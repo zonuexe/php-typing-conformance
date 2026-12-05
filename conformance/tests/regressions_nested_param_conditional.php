@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsNestedParamConditional;
 
 /**
- * Nested `($key is Model ? … : ($key is Arrayable ? …))` must narrow `$key`
- * in the inner condition to the else of the outer one.
+ * Nested conditional narrowing in else-arm
  *
+ * Nested `($key is Model ? … : ($key is Arrayable ? …))` must narrow `$key` in the inner condition to the else of the outer one.
  * `find(?User)`: the outer `is Model` takes the `User` arm (`User|null`). The
  * inner `is Arrayable` only sees what remains (`null`), which is not
  * `Arrayable`, so `static` (the collection) is not in the result. PHPStan

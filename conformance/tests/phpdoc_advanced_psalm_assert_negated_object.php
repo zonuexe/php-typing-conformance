@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedPsalmAssertNegatedObject;
 
 /**
- * Negated object assertion `@psalm-assert !SomeObjectType $bar`.
+ * Negated `@psalm-assert !SomeObjectType`
  *
  * Starting from `Widget|Gadget`, after the call only `Gadget` remains, so
  * `instanceof Widget` is dead. Tools that parse `!Widget` as an unknown type

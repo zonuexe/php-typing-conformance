@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\NativeTypesStrSplitLength;
 
 /**
- * `str_split()` / `mb_str_split()` length must be `positive-int`.
+ * `str_split()` / `mb_str_split()` `positive-int` length
  *
  * The interesting call is `str_split($s, -1)`: tools that model the stub
  * reject a non-positive length. Return non-emptiness is not probed here —

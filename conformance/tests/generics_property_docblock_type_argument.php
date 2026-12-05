@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\GenericsPropertyDocblockTypeArgument;
 
 /**
- * `@var Box<int>` on a property whose native type is `Box` keeps `T`.
+ * `@var Box<int>` keeps `T` on native `Box` property
  *
  * Native `Box` has no type argument, so a tool that lets the native type
  * win types `$container->box->value` as `mixed`. `generics_class_string_property_new`

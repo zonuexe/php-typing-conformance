@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PropertiesPromotedParamMismatch;
 
 /**
- * Promoted property constructor parameter compatibility checks.
+ * Promoted property parameter compatibility
  *
  * References:
  * - PHP constructor property promotion

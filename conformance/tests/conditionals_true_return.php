@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\ConditionalsTrueReturn;
 
 /**
- * Conditional return type driven by a boolean parameter (`is true`).
+ * Conditional return on `bool` parameter (`is true`)
  *
  * The PHPStan 1.6 form: a flag chooses between the two sides of the
  * native union. Tools that expand the condition accept the matching

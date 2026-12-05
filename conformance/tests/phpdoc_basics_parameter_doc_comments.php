@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocBasicsParameterDocComments;
 
 /**
- * PHP 8.6 allows DocComments directly on function and method parameters.
+ * PHP 8.6 DocComments on parameters
  *
  * Analyzers must parse parameter-level DocComments without errors while still
  * checking the parameter's native type.

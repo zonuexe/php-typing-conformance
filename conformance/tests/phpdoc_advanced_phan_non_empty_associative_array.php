@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedPhanNonEmptyAssociativeArray;
 
 /**
- * `non-empty-associative-array` is a Phan-only array refinement.
+ * `non-empty-associative-array`
  *
  * It combines two Phan refinements: the array must be non-empty and must not be
  * a list. Phan models both; other analyzers do not recognize the keyword and

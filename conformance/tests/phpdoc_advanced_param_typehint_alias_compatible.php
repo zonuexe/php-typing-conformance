@@ -7,7 +7,7 @@ namespace Conformance\Tests\PhpdocAdvancedParamTypehintAliasCompatible;
 use Conformance\Tests\PhpdocAdvancedParamTypehintAliasCompatible\Domain\Item as AliasItem;
 
 /**
- * Imported aliases should remain compatible with canonical PHPDoc names.
+ * Imported aliases vs canonical PHPDoc names
  *
  * References:
  * - NoVerify funcParamTypeMissMatch patch series (April 2025)

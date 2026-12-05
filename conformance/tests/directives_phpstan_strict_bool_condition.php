@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\DirectivesPhpstanStrictBoolCondition;
 
 /**
- * PHPStan strict-rules opt-in detection for boolean conditions.
+ * PHPStan strict-rules boolean condition checks
  *
  * References:
  * - PHPStan strict-rules boolean conditions

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsVariableClassStaticProperty;
 
 /**
- * `$class::$prop` when `$class` is a class-string, not a bare class name.
+ * `$class::$prop` on `class-string`
  *
  * `Holder::$count` is a public int. Through `class-string<Holder>` the same
  * read should be int, a string write should be rejected, and the private

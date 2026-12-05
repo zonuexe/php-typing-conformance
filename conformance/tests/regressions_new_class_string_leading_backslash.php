@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsNewClassStringLeadingBackslash;
 
 /**
- * `new $c` when `$c` is a class string with a leading backslash.
+ * `new $c` with leading backslash in `class-string`
  *
  * `"\\DateTimeImmutable"` and `"DateTimeImmutable"` name the same class. A
  * lookup that keeps the slash misses the constructor and skips

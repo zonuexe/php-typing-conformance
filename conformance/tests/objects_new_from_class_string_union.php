@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\ObjectsNewFromClassStringUnion;
 
 /**
- * `new $class()` when `$class` is a union of known class names.
+ * `new $class()` on union of class names
  *
  * `generics_class_string_property_new` covers a `class-string<T>` property;
  * `objects_class_constant_on_instance` covers a single class name taken from

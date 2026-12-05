@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\ConstantsOverrideAttribute;
 
 /**
- * PHP 8.6 lets `#[\Override]` mark class constants and enum cases.
+ * PHP 8.6 `#[\Override]` on class constants and enum cases
  *
  * A matching parent or interface constant is accepted. A class constant or enum
  * case marked `#[\Override]` without a parent/interface counterpart is a

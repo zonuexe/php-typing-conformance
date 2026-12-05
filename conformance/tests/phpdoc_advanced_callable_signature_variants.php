@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedCallableSignatureVariants;
 
 /**
- * Optional, by-reference, variadic, and Closure callable signatures.
+ * Callable signature variants (optional, by-ref, variadic)
  *
  * The baseline `callable(int): string` case is `callables_docblock_signature`.
  * This file asks whether the extra parameter forms parse and then constrain

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedPsalmPublicPropertiesOf;
 
 /**
- * `public-properties-of<T>` is a Psalm visibility-filtered utility type.
+ * `public-properties-of<T>`
  *
  * Sibling of `properties-of<T>` that only expands *public* non-static
  * properties. Psalm also documents `protected-properties-of` and

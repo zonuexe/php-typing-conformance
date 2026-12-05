@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\ObjectsImplicitStringable;
 
 /**
- * An interface that declares `__toString()` satisfies `\Stringable`.
+ * Interface with `__toString()` satisfies `\Stringable`
  *
  * `phpdoc_advanced_psalm_stringable_object` measures the PHPDoc spelling
  * `stringable-object`. This file asks the native question: a parameter typed

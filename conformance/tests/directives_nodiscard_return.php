@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Conformance\Tests\DirectivesNodiscardReturn;
 
 /**
- * PHP 8.5 `#[\NoDiscard]`: discarding the return value is a warning, and
- * `(void)` is the documented opt-out at one call site.
+ * PHP 8.5 `#[\NoDiscard]` and `(void)` opt-out
  *
+ * PHP 8.5 `#[\NoDiscard]`: discarding the return value is a warning, and `(void)` is the documented opt-out at one call site.
  * A discarded call of an otherwise identical function *without* the attribute
  * is the control: a diagnostic there means the reaction is generic unused-return
  * lint, not the attribute. Assignment, `echo`, and `(void)` must stay silent.

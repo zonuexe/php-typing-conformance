@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\AssertionsTemplatedAssert;
 
 /**
- * `@psalm-assert T $actual` with a template taken from another argument.
+ * Templated `@psalm-assert` across arguments
  *
  * After `assertSame(1, $value)`, `$value` is `int` (the template pinned by
  * the first argument), so `takesInt` is valid and `takesString` is not.

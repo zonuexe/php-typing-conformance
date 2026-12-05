@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedPsalmAssertGeneric;
 
 /**
- * Generic assertion form `@psalm-assert array<int, string> $foo`.
+ * Generic `@psalm-assert array<int, string>`
  *
  * After the call, values are `string`, so an `is_int` check on an element is
  * dead. Tools that parse the tag as a plain `array` (or ignore it) leave the

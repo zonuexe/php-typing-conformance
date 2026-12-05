@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsReversedLiteralListParam;
 
 /**
- * A reversed-key array literal passed to a `list{...}` parameter.
+ * Reversed-key literal passed to `list{...}`
  *
  * `[1 => 'x', 0 => 'y']` is not a list at runtime — `array_is_list()` returns false
  * because the keys appear out of order. Passing it where a `list{string, string}` is

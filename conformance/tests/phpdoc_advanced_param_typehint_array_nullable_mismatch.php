@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedParamTypehintArrayNullableMismatch;
 
 /**
- * PHPDoc `@param` omitting null when the native array type is already nullable.
+ * `@param` omitting `null` on nullable `array`
  *
  * Array form of `phpdoc_advanced_param_typehint_nullable_mismatch.php`:
  * `@param list<int> $items` with `?array $items` is a documentation subset,

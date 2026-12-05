@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\AliasesDeclarationOrder;
 
 /**
- * Nested local type aliases, including reverse declaration order.
+ * Nested local type aliases and declaration order
  *
  * `aliases_local_type` expands a single alias. This file asks whether an
  * alias may mention another alias, and whether the mentioned name has to

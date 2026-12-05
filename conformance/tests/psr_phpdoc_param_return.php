@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PsrPhpdocParamReturn;
 
 /**
- * FIG proposed PHPDoc: `@param` / `@return` as the baseline type contract.
+ * FIG proposed PHPDoc: `@param` / `@return` contract
  *
  * The proposed PHPDoc standard treats `@param` and `@return` as the primary
  * documentation of callable types. Static analyzers in the PHP ecosystem

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PropertiesOverrideAttribute;
 
 /**
- * PHP 8.5 lets `#[\Override]` mark a property that replaces a parent property.
+ * PHP 8.5 `#[\Override]` on properties
  *
  * A matching parent property is silent. A property with no parent counterpart
  * is a fatal (`has #[\Override] attribute, but no matching parent property

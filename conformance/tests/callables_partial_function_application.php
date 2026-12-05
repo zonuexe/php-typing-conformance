@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\CallablesPartialFunctionApplication;
 
 /**
- * PHP 8.6 partial function application with `?` and `...` placeholders.
+ * PHP 8.6 partial function application
  *
  * A partial call with `?` or `...` (positional or named) evaluates to a
  * `Closure` accepting the remaining arguments and returning the target's return

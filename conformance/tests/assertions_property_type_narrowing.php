@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\AssertionsPropertyTypeNarrowing;
 
 /**
- * Type checks narrow object properties the way they narrow locals.
+ * Type checks narrow object properties
  *
  * After `is_string($this->name)`, `$this->name` is `string` for the rest of
  * the branch. A tool that only narrows variables still sees `string|null` on

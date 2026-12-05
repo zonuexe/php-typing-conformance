@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Conformance\Tests\ObjectsWeakmapReferenceAssignment;
 
 /**
- * PHP 8.6 allows reference assignment on a `WeakMap` even when the key is not
- * yet present.
+ * PHP 8.6 `WeakMap` reference assignment
  *
+ * PHP 8.6 allows reference assignment on a `WeakMap` even when the key is not yet present.
  * References:
  * - https://www.php.net/manual/en/migration86.new-features.php
  */

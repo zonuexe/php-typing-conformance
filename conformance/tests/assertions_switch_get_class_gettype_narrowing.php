@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\AssertionsSwitchGetClassGettypeNarrowing;
 
 /**
- * Narrowing the subject of `switch (get_class($x))` and `switch (gettype($x))`.
+ * `switch (get_class($x))` / `switch (gettype($x))` narrowing
  *
  * A `case Foo::class:` branch of `switch (get_class($x))` is only entered
  * when `$x` is exactly a Foo, and a `case 'integer':` branch of

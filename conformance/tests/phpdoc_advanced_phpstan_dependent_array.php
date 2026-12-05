@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedPhpstanDependentArray;
 
 /**
- * Templates declared by array keys: `array<K of …, Config[K]>`.
+ * Key-dependent array (`array<K of …, Config[K]>`)
  *
  * PHPStan 2.4.0 lets a template be introduced in the key of an array type, so
  * the value type can be that key's offset in a shape. `class-string-map` is

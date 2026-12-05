@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\ConstantsObjectPropertyMutation;
 
 /**
- * PHP 8.6 allows mutating properties of objects stored in constants.
+ * PHP 8.6 property mutation on constant objects
  *
  * Direct writes such as `CONFIG->prop = $val` or `Holder::DEFAULTS->prop =
  * $val` are valid when the property is writable and the assigned value matches

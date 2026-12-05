@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Conformance\Tests\ObjectsCloneWithProperties;
 
 /**
- * PHP 8.5 `clone($object, array $withProperties)` copies an object and writes
- * the given properties on the copy.
+ * PHP 8.5 `clone($object, $withProperties)`
  *
+ * PHP 8.5 `clone($object, array $withProperties)` copies an object and writes the given properties on the copy.
  * The result is the same class as the original. Literal keys must name an
  * accessible property, and each value must match that property's type. The
  * unary `clone $object` form is the control: a diagnostic there means the

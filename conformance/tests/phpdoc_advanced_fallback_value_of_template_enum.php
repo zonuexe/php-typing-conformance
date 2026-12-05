@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedFallbackValueOfTemplateEnum;
 
 /**
- * `value-of<T>` over a template parameter bound to a backed enum
+ * `value-of<T>` on template backed enum
  *
  * The generic spelling of `->value`: the function takes `T of Suit` and
  * declares `value-of<T>` as its return, so the backing-scalar projection is

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\AliasesGeneric;
 
 /**
- * Generic local type aliases: `@phpstan-type Pair<A, B> array{first: A, second: B}`.
+ * Generic local type aliases (`@phpstan-type Pair<A, B>`)
  *
  * PHPStan 2.4.0 lets a local alias take type parameters, so `Pair<string, int>`
  * is the shape with those arguments substituted. An analyzer that treats `Pair`

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedPsalmAssertObject;
 
 /**
- * Object-type assertion form `@psalm-assert SomeObjectType $foo`.
+ * Object `@psalm-assert SomeObjectType`
  *
  * Any class name is a valid assertion. After the call, `$value` is `Widget`,
  * so a string check is dead. Tools that ignore the tag leave `mixed`.

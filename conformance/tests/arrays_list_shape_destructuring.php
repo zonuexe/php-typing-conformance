@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\ArraysListShapeDestructuring;
 
 /**
- * List shape support for positional destructuring and indexed access.
+ * List shape destructuring and indexing
  *
  * References:
  * - Psalm list shape syntax

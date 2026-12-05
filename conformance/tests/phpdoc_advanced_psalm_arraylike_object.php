@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedPsalmArraylikeObject;
 
 /**
- * `arraylike-object<string, int>` is a Psalm-only object refinement.
+ * `arraylike-object<K, V>`
  *
  * It matches an object implementing ArrayAccess, Countable and Traversable
  * (e.g. ArrayObject). Psalm models it structurally — ArrayAccess makes the

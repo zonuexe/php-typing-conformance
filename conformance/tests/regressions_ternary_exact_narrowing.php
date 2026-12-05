@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsTernaryExactNarrowing;
 
 /**
- * `$b === false` on a ternary must not leak its arm-narrowing out of the `if`.
+ * Ternary arm narrowing does not leak past `if`
  *
  * `$b = !$a ? $n : 0` then `if ($b === false)` proves `$a` is false *inside*
  * that branch (the `: 0` arm is never false). After the `if`, `$a` is still

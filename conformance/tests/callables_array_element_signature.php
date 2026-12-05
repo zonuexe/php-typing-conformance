@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Conformance\Tests\CallablesArrayElementSignature;
 
 /**
- * Callable signatures stored as array values keep their parameter and return
- * types when invoked through the array.
+ * Callable signatures in array values
  *
+ * Callable signatures stored as array values keep their parameter and return types when invoked through the array.
  * Source: vimeo/psalm#11239 (6.3.0).
  *
  * References:

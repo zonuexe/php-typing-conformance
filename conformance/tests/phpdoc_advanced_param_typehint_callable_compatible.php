@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedParamTypehintCallableCompatible;
 
 /**
- * Callable PHPDoc signatures should be compatible with callable typehints.
+ * Callable PHPDoc signatures vs `callable` typehint
  *
  * References:
  * - NoVerify funcParamTypeMissMatch patch series (April 2025)

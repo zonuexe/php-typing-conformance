@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace PhpdocAdvancedPhpstanInternalLib;
 
 /**
- * Cross-tool handling of unprefixed `@internal` as PHPStan 2.1.13+ bleeding
- * edge reads it: usages outside the declaration's *top* namespace are
- * reported. Psalm's `@psalm-internal` names the allowed namespace explicitly
- * and is measured separately.
+ * Unprefixed `@internal` (top-namespace visibility)
+ *
+ * Cross-tool handling of unprefixed `@internal` as PHPStan 2.1.13+ bleeding edge reads it:
+ * usages outside the declaration's *top* namespace are reported. Psalm's `@psalm-internal` names the allowed namespace explicitly and is measured separately.
  *
  * The class lives in a dedicated top-level namespace so an in-suite caller
  * can sit outside it. `Conformance\Tests\…` would share the `Conformance`

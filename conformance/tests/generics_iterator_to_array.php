@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\GenericsIteratorToArray;
 
 /**
- * `iterator_to_array()` keeps the iterator's key and value types.
+ * `iterator_to_array()` preserves key and value types
  *
  * `iterator_to_array($it)` on an `Iterator<int, int>` is `array<int, int>`;
  * with `preserve_keys: false` the values become a `list`. Passing the result

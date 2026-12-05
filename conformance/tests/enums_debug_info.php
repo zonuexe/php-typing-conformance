@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\EnumsDebugInfo;
 
 /**
- * PHP 8.6 allows enums to define the `__debugInfo()` magic method.
+ * PHP 8.6 `__debugInfo()` on enums
  *
  * Previously declaring `__debugInfo()` on an enum was a fatal error. In PHP
  * 8.6 it is permitted and must still satisfy the `array` return type.

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\GenericsInstanceofKeepsTypeArgument;
 
 /**
- * `instanceof` on a generic intersection keeps the type argument.
+ * `instanceof` keeps type arguments on intersections
  *
  * After `$value instanceof Box` on `Container<string>&Box`, `$value` is
  * still a `Box` whose `T` is `string`. A tool that keeps `Box` but drops

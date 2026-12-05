@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\AssertionsPropertySurvivesThisCall;
 
 /**
- * Narrowed property types survive `$this` calls that cannot write them.
+ * Narrowed property survives read-only `$this` call
  *
  * After `is_string($this->name)`, `$this->name` is `string`. PHPStan 2.4.0
  * keeps that across a private call whose body does not assign the property.

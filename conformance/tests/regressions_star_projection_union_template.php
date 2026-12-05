@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsStarProjectionUnionTemplate;
 
 /**
- * A star projection in one union arm must not unbind T in the others.
+ * Star projection in union arm keeps `T` bound
  *
  * PHPStan writes `Pair<T, *>` (and Laravel packages write `Relation<T, *, *>`)
  * when only some type arguments matter. The weaker honest reading is to treat

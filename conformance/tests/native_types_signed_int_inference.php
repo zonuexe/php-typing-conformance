@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\NativeTypesSignedIntInference;
 
 /**
- * Arithmetic with known signs infers `positive-int` / `negative-int`.
+ * Signed arithmetic infers `positive-int` / `negative-int`
  *
  * Native `int` parameters would accept every result, so the receivers are
  * the PHPDoc refinements. `10 + 5` satisfies `positive-int`; `10 + (-15)`

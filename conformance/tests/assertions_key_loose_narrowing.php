@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\AssertionsKeyLooseNarrowing;
 
 /**
- * Loose comparison against a non-numeric string literal narrows a key union.
+ * Loose `==` against string literal narrows key union
  *
  * After `$key == 'foo'` on `'foo'|'bar'|int`, `$key` is `'foo'`. The E probe
  * is a value the original union admits (`'bar'`) that the narrowed type

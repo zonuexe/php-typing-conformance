@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedParamTypehintNullableMismatch;
 
 /**
- * PHPDoc `@param` omitting null when the native type is already nullable.
+ * `@param` omitting `null` on nullable parameter
  *
  * Type checkers do not require PHPDoc to be an exact replica of the native
  * type. `int $arg` versus `@param string $arg` is a contradiction and is

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Conformance\Tests\AssertionsArrayKeyExistsKeyNarrowing;
 
 /**
- * `array_key_exists($key, $map)` narrows `$key` to the keys `$map` is known
- * to have, not only the offset access after the check.
+ * `array_key_exists()` key narrowing
  *
+ * `array_key_exists($key, $map)` narrows `$key` to the keys `$map` is known to have, not only the offset access after the check.
  * A `int|string` key that is known to exist in `array<string, int>` is a
  * `string`. Passing it to a `string` sink is silent after the guard and
  * rejected without it. The same intersection applies to a literal map

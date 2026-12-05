@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedLeadingBackslashKeyword;
 
 /**
- * A leading backslash on a PHPDoc keyword is not a fully-qualified name.
+ * Leading backslash on PHPDoc keyword
  *
  * A slashed int keyword looks like a slashed DateTime, but int is a language
  * keyword, not a class in the root namespace. Native PHP rejects that form

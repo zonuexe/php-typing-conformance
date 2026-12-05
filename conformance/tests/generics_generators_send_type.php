@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\GenericsGeneratorsSendType;
 
 /**
- * `Generator` TSend, and foreach over a generator that requires `send()`.
+ * `Generator` `TSend` and `foreach` requirement
  *
  * `phpdoc_advanced_generator_generic` measures TValue;
  * `generics_generator_get_return` measures TReturn. This file measures

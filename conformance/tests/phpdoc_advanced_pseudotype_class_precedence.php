@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedPseudotypeClassPrecedence;
 
 /**
- * A same-named class takes precedence over the `integer` pseudo-type keyword.
+ * Class name shadows `integer` pseudo-type
  *
  * When a class named `Integer` is in scope, `@param Integer` should resolve to
  * that class, not to the `int` keyword. Analyzers with this fallback reject a

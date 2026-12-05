@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsClassStringNegativeNarrowing;
 
 /**
- * Negative-branch narrowing via a class-string identity comparison.
+ * Negative narrowing via `class-string` identity check
  *
  * After `if ($x::class === A::class) { throw; }`, the fall-through has excluded A (which is
  * final), so `$x` is `B` and `return $x` satisfies the `: B` return type. Analyzers diverge

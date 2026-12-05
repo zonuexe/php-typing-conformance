@@ -7,7 +7,7 @@ namespace Conformance\Tests\PhpdocAdvancedClosureSignatureReturnUnion;
 use Closure;
 
 /**
- * How `: int|string` binds on a `Closure(...)` PHPDoc signature.
+ * `: int|string` precedence on `Closure(...)` PHPDoc
  *
  * PHPStan treats an unparenthesized callable return union as splitting after
  * the first member — `callable(): string|float` is `(callable(): string)|float`.

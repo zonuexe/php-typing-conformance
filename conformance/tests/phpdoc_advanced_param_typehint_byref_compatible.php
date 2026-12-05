@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocAdvancedParamTypehintByrefCompatible;
 
 /**
- * By-reference parameters should match even if PHPDoc omits the reference marker.
+ * By-reference `@param` omitting `&`
  *
  * References:
  * - NoVerify funcParamTypeMissMatch patch series (April 2025)

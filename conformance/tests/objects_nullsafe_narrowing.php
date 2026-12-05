@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\ObjectsNullsafeNarrowing;
 
 /**
- * A successful nullsafe access narrows the receiver to non-null.
+ * Nullsafe access narrows receiver to non-null
  *
  * After `if ($user?->name !== null)`, `$user` is `User`, so honour is
  * silence on the guarded read. The unguarded `$user->name` is the reference

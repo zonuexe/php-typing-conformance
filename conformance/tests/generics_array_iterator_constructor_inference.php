@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\GenericsArrayIteratorConstructorInference;
 
 /**
- * `ArrayIterator`'s template is inferred from its constructor argument.
+ * `ArrayIterator` template inference from constructor
  *
  * `new ArrayIterator([1, 2, 3])` is `ArrayIterator<int, int>` with no
  * annotation at the call site. `current()` and `key()` return null at an

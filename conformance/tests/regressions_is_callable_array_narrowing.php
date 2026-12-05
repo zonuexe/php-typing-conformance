@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Conformance\Tests\RegressionsIsCallableArrayNarrowing;
 
 /**
- * `is_callable()` must refine an `array` arm of `array|callable` to something
- * that can actually be invoked.
+ * `is_callable()` narrowing on `array|callable`
  *
+ * `is_callable()` must refine an `array` arm of `array|callable` to something that can actually be invoked.
  * Mago 1.49 left the array arm as `array<array-key, mixed>` after the guard.
  * Three ways of consuming the narrowed value then disagreed, three lines apart:
  * a direct call, a first-class callable, and `Closure::fromCallable()`. The

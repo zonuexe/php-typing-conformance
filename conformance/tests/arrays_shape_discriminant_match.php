@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\ArraysShapeDiscriminantMatch;
 
 /**
- * Discriminated union of array shapes, narrowed through `match`
+ * Discriminated array-shape union in `match`
  *
  * A tagged union in PHPDoc: two array shapes sharing a literal-typed `type`
  * key, each carrying a key the other lacks. Matching on the discriminant is

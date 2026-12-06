@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 3
+output = "directives_mago_ignore.php:23: Invalid argument type for argument #1 of `Conformance\\Tests\\DirectivesMagoIgnore\\takesInt`: expected `int`, but found `string('unsuppressed')`. [invalid-argument]"
+errors_diff = """
+Line 22: Expected 1 error(s)
+Line 23: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\DirectivesMagoIgnore\\\\takesInt`: expected `int`, but found `string('unsuppressed')`. [invalid-argument]"]"""
+notes = ""
+ignore_errors = []

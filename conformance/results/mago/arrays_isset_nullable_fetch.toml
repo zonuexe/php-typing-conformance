@@ -1,9 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 3
 output = """
-arrays_isset_nullable_fetch.php:31: Redundant `===` comparison: left-hand side is never identical to right-hand side. [redundant-condition-given-docblock-type]
-arrays_isset_nullable_fetch.php:31: Redundant ternary operator: condition is always falsy. [docblock-type-contradiction]"""
-errors_diff = "Line 31: Unexpected errors [\"Redundant `===` comparison: left-hand side is never identical to right-hand side. [redundant-condition-given-docblock-type]\",\"Redundant ternary operator: condition is always falsy. [docblock-type-contradiction]\"]"
+arrays_isset_nullable_fetch.php:30: Redundant `===` comparison: left-hand side is never identical to right-hand side. [redundant-condition-given-docblock-type]
+arrays_isset_nullable_fetch.php:30: Redundant ternary operator: condition is always falsy. [docblock-type-contradiction]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

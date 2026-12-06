@@ -97,7 +97,7 @@ final class MagoChecker implements Checker
                 continue;
             }
 
-            $lineNumber = (int) (($primary['span']['start']['line'] ?? -1) + 1);
+            $lineNumber = (int) ($primary['span']['start']['line'] ?? -1);
             $message = trim((string) ($issue['message'] ?? ''));
             $code = trim((string) ($issue['code'] ?? ''));
 

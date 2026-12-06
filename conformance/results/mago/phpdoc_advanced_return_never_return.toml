@@ -1,17 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-phpdoc_advanced_return_never_return.php:34: Invalid return type for function `Conformance\\Tests\\PhpdocAdvancedReturnNeverReturn\\claimsNeverButReturns`: expected `never`, but found `int(1)`. [invalid-return-statement]
-phpdoc_advanced_return_never_return.php:41: Unreachable code detected. [unevaluated-code]"""
-errors_diff = """
-Line 34: Unexpected errors ["Invalid return type for function `Conformance\\\\Tests\\\\PhpdocAdvancedReturnNeverReturn\\\\claimsNeverButReturns`: expected `never`, but found `int(1)`. [invalid-return-statement]"]
-Line 41: Unexpected errors ["Unreachable code detected. [unevaluated-code]"]"""
+phpdoc_advanced_return_never_return.php:33: Invalid return type for function `Conformance\\Tests\\PhpdocAdvancedReturnNeverReturn\\claimsNeverButReturns`: expected `never`, but found `int(1)`. [invalid-return-statement]
+phpdoc_advanced_return_never_return.php:40: Unreachable code detected. [unevaluated-code]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "none"
-enforced_lines = "0/2"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
-false_positive_lines = [34, 41]
-over_rejected_lines = [34]
+false_positive_lines = []
+over_rejected_lines = []

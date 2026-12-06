@@ -2,17 +2,15 @@ status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 2
 output = """
-phpdoc_advanced_phpstan_new_object_type_constant_map.php:47: Ambiguous instantiation: the expression used with `new` can resolve to multiple different classes. [ambiguous-instantiation-target]
-phpdoc_advanced_phpstan_new_object_type_constant_map.php:56: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedPhpstanNewObjectTypeConstantMap\\takesMutable`: expected `DateTime`, but found `DateTimeImmutable`. [invalid-argument]
-phpdoc_advanced_phpstan_new_object_type_constant_map.php:57: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedPhpstanNewObjectTypeConstantMap\\takesImmutable`: expected `DateTimeImmutable`, but found `DateTime`. [invalid-argument]"""
-errors_diff = """
-Line 47: Unexpected errors ["Ambiguous instantiation: the expression used with `new` can resolve to multiple different classes. [ambiguous-instantiation-target]"]
-Line 57: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanNewObjectTypeConstantMap\\\\takesImmutable`: expected `DateTimeImmutable`, but found `DateTime`. [invalid-argument]"]"""
+phpdoc_advanced_phpstan_new_object_type_constant_map.php:46: Ambiguous instantiation: the expression used with `new` can resolve to multiple different classes. [ambiguous-instantiation-target]
+phpdoc_advanced_phpstan_new_object_type_constant_map.php:55: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedPhpstanNewObjectTypeConstantMap\\takesMutable`: expected `DateTime`, but found `DateTimeImmutable`. [invalid-argument]
+phpdoc_advanced_phpstan_new_object_type_constant_map.php:56: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedPhpstanNewObjectTypeConstantMap\\takesImmutable`: expected `DateTimeImmutable`, but found `DateTime`. [invalid-argument]"""
+errors_diff = "Line 46: Expected valid value to be accepted, got [\"Ambiguous instantiation: the expression used with `new` can resolve to multiple different classes. [ambiguous-instantiation-target]\"]"
 notes = "The blocker here is the global constant, not `new<>`: `DATETIME_CLASSES` is unresolvable in type position (`unknown-ref`), so `key-of<>` and the offset never resolve and the return type stays open. Mago does resolve `new<>` when the class-string reaches it through a template (phpdoc_advanced_phpstan_new_object_type)."
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "1/2"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
-false_positive_lines = [47, 57]
-over_rejected_lines = [57]
+false_positive_lines = []
+over_rejected_lines = []

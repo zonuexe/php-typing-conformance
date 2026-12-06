@@ -1,15 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-phpdoc_advanced_object_shape_variants.php:56: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedObjectShapeVariants\\takesOptionalObjectShape`: expected `object{bar?: string, foo: int}`, but found `Conformance\\Tests\\PhpdocAdvancedObjectShapeVariants\\WrongFooType`. [invalid-argument]
-phpdoc_advanced_object_shape_variants.php:57: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedObjectShapeVariants\\takesWritableObjectShape`: expected `stdClass&object{foo: int}`, but found `stdClass&object{foo: string('wrong')}`. [invalid-argument]"""
-errors_diff = "Line 57: Unexpected errors [\"Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedObjectShapeVariants\\\\takesWritableObjectShape`: expected `stdClass&object{foo: int}`, but found `stdClass&object{foo: string('wrong')}`. [invalid-argument]\"]"
+phpdoc_advanced_object_shape_variants.php:55: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedObjectShapeVariants\\takesOptionalObjectShape`: expected `object{bar?: string, foo: int}`, but found `Conformance\\Tests\\PhpdocAdvancedObjectShapeVariants\\WrongFooType`. [invalid-argument]
+phpdoc_advanced_object_shape_variants.php:56: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedObjectShapeVariants\\takesWritableObjectShape`: expected `stdClass&object{foo: int}`, but found `stdClass&object{foo: string('wrong')}`. [invalid-argument]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "1/2"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
-false_positive_lines = [57]
-over_rejected_lines = [57]
+false_positive_lines = []
+over_rejected_lines = []

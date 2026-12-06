@@ -1,17 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-debug_phpstan_assert_type.php:25: Function `PHPStan\\Testing\\assertType` could not be found. [non-existent-function]
-debug_phpstan_assert_type.php:28: Function `PHPStan\\Testing\\assertType` could not be found. [non-existent-function]"""
-errors_diff = """
-Line 25: Unexpected errors ["Function `PHPStan\\\\Testing\\\\assertType` could not be found. [non-existent-function]"]
-Line 28: Unexpected errors ["Function `PHPStan\\\\Testing\\\\assertType` could not be found. [non-existent-function]"]"""
+debug_phpstan_assert_type.php:24: Function `PHPStan\\Testing\\assertType` could not be found. [non-existent-function]
+debug_phpstan_assert_type.php:27: Function `PHPStan\\Testing\\assertType` could not be found. [non-existent-function]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
 enforcement = "none"
 enforced_lines = "0/1"
 unrecognized_lines = []
-false_positive_lines = [25, 28]
+false_positive_lines = []
 over_rejected_lines = []

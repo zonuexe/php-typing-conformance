@@ -1,11 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 6
 output = """
-regressions_keyless_tuple_is_list.php:23: Redundant type assertion: `$t` is already `array{0: int, 1: string}`. [redundant-condition-given-docblock-type]
-regressions_keyless_tuple_is_list.php:23: This condition (type `true`) will always evaluate to true. [redundant-condition-given-docblock-type]"""
-errors_diff = """
-Line 22: Expected 1 error(s)
-Line 23: Unexpected errors ["Redundant type assertion: `$t` is already `array{0: int, 1: string}`. [redundant-condition-given-docblock-type]","This condition (type `true`) will always evaluate to true. [redundant-condition-given-docblock-type]"]"""
+regressions_keyless_tuple_is_list.php:22: Redundant type assertion: `$t` is already `array{0: int, 1: string}`. [redundant-condition-given-docblock-type]
+regressions_keyless_tuple_is_list.php:22: This condition (type `true`) will always evaluate to true. [redundant-condition-given-docblock-type]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

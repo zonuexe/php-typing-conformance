@@ -1,15 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-phpdoc_advanced_fallback_constant_offset_template_key.php:58: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackConstantOffsetTemplateKey\\takesString`: expected `string`, but found `int(1)`. [invalid-argument]
-phpdoc_advanced_fallback_constant_offset_template_key.php:59: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackConstantOffsetTemplateKey\\takesInt`: expected `int`, but found `string('two')`. [invalid-argument]"""
-errors_diff = "Line 59: Unexpected errors [\"Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackConstantOffsetTemplateKey\\\\takesInt`: expected `int`, but found `string('two')`. [invalid-argument]\"]"
+phpdoc_advanced_fallback_constant_offset_template_key.php:57: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackConstantOffsetTemplateKey\\takesString`: expected `string`, but found `int(1)`. [invalid-argument]
+phpdoc_advanced_fallback_constant_offset_template_key.php:58: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackConstantOffsetTemplateKey\\takesInt`: expected `int`, but found `string('two')`. [invalid-argument]"""
+errors_diff = ""
 notes = "Same blocker as the `new<>` constant-map row: `ID_TABLE` is unresolvable in type position, so neither the bound nor the offset ever gets an operand."
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "1/2"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
-false_positive_lines = [59]
-over_rejected_lines = [59]
+false_positive_lines = []
+over_rejected_lines = []

@@ -1,9 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 5
-output = "regressions_string_narrowing_assert_if_true.php:44: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\RegressionsStringNarrowingAssertIfTrue\\takesNonEmpty`: expected `non-empty-string`, but possibly received `string`. [possibly-invalid-argument]"
-errors_diff = """
-Line 43: Expected 1 error(s)
-Line 44: Unexpected errors ["Possible argument type mismatch for argument #1 of `Conformance\\\\Tests\\\\RegressionsStringNarrowingAssertIfTrue\\\\takesNonEmpty`: expected `non-empty-string`, but possibly received `string`. [possibly-invalid-argument]"]"""
+output = "regressions_string_narrowing_assert_if_true.php:43: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\RegressionsStringNarrowingAssertIfTrue\\takesNonEmpty`: expected `non-empty-string`, but possibly received `string`. [possibly-invalid-argument]"
+errors_diff = ""
 notes = ""
 ignore_errors = []

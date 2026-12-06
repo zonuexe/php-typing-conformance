@@ -47,8 +47,9 @@ apply to every adapter:
    (`conformance/fixtures/`, `_`-prefixed companions); they are passed to the
    tool so cross-file symbols resolve, and every diagnostic that does not land in
    the primary file is dropped.
-2. **Lines are normalized to 1-based.** LSP and Mago report 0-based lines; the
-   adapter adds one.
+2. **Lines are normalized to 1-based.** LSP servers report 0-based lines; the
+   adapter adds one. (Mago's `--reporting-format json` already reports 1-based
+   lines.)
 3. **Noise that is not a type verdict is dropped explicitly**, by code where the
    tool provides one, and never silently — each exclusion is justified in the
    adapter's docblock.

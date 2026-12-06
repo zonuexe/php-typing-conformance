@@ -1,9 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "generics_template_box.php:39: Invalid argument type for argument #1 of `Conformance\\Tests\\GenericsTemplateBox\\takesIntBox`: expected `Conformance\\Tests\\GenericsTemplateBox\\Box<int>`, but found `Conformance\\Tests\\GenericsTemplateBox\\Box<string>`. [invalid-argument]"
-errors_diff = """
-Line 38: Expected 1 error(s)
-Line 39: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\GenericsTemplateBox\\\\takesIntBox`: expected `Conformance\\\\Tests\\\\GenericsTemplateBox\\\\Box<int>`, but found `Conformance\\\\Tests\\\\GenericsTemplateBox\\\\Box<string>`. [invalid-argument]"]"""
+output = "generics_template_box.php:38: Invalid argument type for argument #1 of `Conformance\\Tests\\GenericsTemplateBox\\takesIntBox`: expected `Conformance\\Tests\\GenericsTemplateBox\\Box<int>`, but found `Conformance\\Tests\\GenericsTemplateBox\\Box<string>`. [invalid-argument]"
+errors_diff = ""
 notes = ""
 ignore_errors = []

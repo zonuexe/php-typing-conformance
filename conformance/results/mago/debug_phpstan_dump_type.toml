@@ -1,13 +1,13 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "debug_phpstan_dump_type.php:25: Function `PHPStan\\dumpType` could not be found. [non-existent-function]"
-errors_diff = "Line 25: Unexpected errors [\"Function `PHPStan\\\\dumpType` could not be found. [non-existent-function]\"]"
+output = "debug_phpstan_dump_type.php:24: Function `PHPStan\\dumpType` could not be found. [non-existent-function]"
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
 enforcement = "none"
 enforced_lines = "0/1"
 unrecognized_lines = []
-false_positive_lines = [25]
+false_positive_lines = []
 over_rejected_lines = []

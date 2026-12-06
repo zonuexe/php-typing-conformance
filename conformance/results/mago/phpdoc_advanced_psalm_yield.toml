@@ -1,16 +1,16 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 6
 output = """
-phpdoc_advanced_psalm_yield.php:69: Impossible type assertion: `$data` of type `string` can never be `int`. [impossible-type-comparison]
-phpdoc_advanced_psalm_yield.php:69: Redundant ternary operator: condition is always falsy. [impossible-condition]
-phpdoc_advanced_psalm_yield.php:70: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedPsalmYield\\takesInt`: expected `int`, but found `string`. [invalid-argument]"""
-errors_diff = "Line 70: Unexpected errors [\"Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedPsalmYield\\\\takesInt`: expected `int`, but found `string`. [invalid-argument]\"]"
+phpdoc_advanced_psalm_yield.php:68: Impossible type assertion: `$data` of type `string` can never be `int`. [impossible-type-comparison]
+phpdoc_advanced_psalm_yield.php:68: Redundant ternary operator: condition is always falsy. [impossible-condition]
+phpdoc_advanced_psalm_yield.php:69: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedPsalmYield\\takesInt`: expected `int`, but found `string`. [invalid-argument]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "1/2"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
-false_positive_lines = [70]
-over_rejected_lines = [70]
+false_positive_lines = []
+over_rejected_lines = []

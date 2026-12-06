@@ -2,19 +2,15 @@ status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 4
 output = """
-callables_partial_function_application.php:35: Invalid argument type for argument #1 of `Closure`: expected `int`, but found `string('bad')`. [invalid-argument]
-callables_partial_function_application.php:36: Invalid argument type for argument #1 of `Conformance\\Tests\\CallablesPartialFunctionApplication\\takesInt`: expected `int`, but found `string`. [invalid-argument]
-callables_partial_function_application.php:38: Too few arguments provided for function `Conformance\\Tests\\CallablesPartialFunctionApplication\\formatPair`. [too-few-arguments]
+callables_partial_function_application.php:34: Invalid argument type for argument #1 of `Closure`: expected `int`, but found `string('bad')`. [invalid-argument]
+callables_partial_function_application.php:35: Invalid argument type for argument #1 of `Conformance\\Tests\\CallablesPartialFunctionApplication\\takesInt`: expected `int`, but found `string`. [invalid-argument]
+callables_partial_function_application.php:37: Too few arguments provided for function `Conformance\\Tests\\CallablesPartialFunctionApplication\\formatPair`. [too-few-arguments]
+callables_partial_function_application.php:38: Invalid argument type for argument #2 of `Closure`: expected `int`, but found `string('.')`. [invalid-argument]
+callables_partial_function_application.php:39: Invalid argument type for argument #1 of `Closure`: expected `int`, but found `string('bad')`. [invalid-argument]
 callables_partial_function_application.php:39: Invalid argument type for argument #2 of `Closure`: expected `int`, but found `string('.')`. [invalid-argument]
-callables_partial_function_application.php:40: Invalid argument type for argument #1 of `Closure`: expected `int`, but found `string('bad')`. [invalid-argument]
-callables_partial_function_application.php:40: Invalid argument type for argument #2 of `Closure`: expected `int`, but found `string('.')`. [invalid-argument]
-callables_partial_function_application.php:44: Invalid argument type for argument #1 of `Closure`: expected `string`, but found `int(123)`. [invalid-argument]"""
+callables_partial_function_application.php:43: Invalid argument type for argument #1 of `Closure`: expected `string`, but found `int(123)`. [invalid-argument]"""
 errors_diff = """
-Line 34: Expected 1 error(s)
-Line 43: Expected 1 error(s)
-Line 38: Expected valid value to be accepted, got ["Too few arguments provided for function `Conformance\\\\Tests\\\\CallablesPartialFunctionApplication\\\\formatPair`. [too-few-arguments]"]
-Line 36: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\CallablesPartialFunctionApplication\\\\takesInt`: expected `int`, but found `string`. [invalid-argument]"]
-Line 40: Unexpected errors ["Invalid argument type for argument #1 of `Closure`: expected `int`, but found `string('bad')`. [invalid-argument]","Invalid argument type for argument #2 of `Closure`: expected `int`, but found `string('.')`. [invalid-argument]"]
-Line 44: Unexpected errors ["Invalid argument type for argument #1 of `Closure`: expected `string`, but found `int(123)`. [invalid-argument]"]"""
+Line 38: Expected valid value to be accepted, got ["Invalid argument type for argument #2 of `Closure`: expected `int`, but found `string('.')`. [invalid-argument]"]
+Line 37: Unexpected errors ["Too few arguments provided for function `Conformance\\\\Tests\\\\CallablesPartialFunctionApplication\\\\formatPair`. [too-few-arguments]"]"""
 notes = ""
 ignore_errors = []

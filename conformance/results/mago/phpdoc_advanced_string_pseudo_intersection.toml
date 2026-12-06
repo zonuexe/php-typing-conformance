@@ -1,15 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-phpdoc_advanced_string_pseudo_intersection.php:45: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedStringPseudoIntersection\\acceptsIntersection`: expected `lowercase-non-empty-string`, but found `string('')`. [invalid-argument]
-phpdoc_advanced_string_pseudo_intersection.php:46: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedStringPseudoIntersection\\acceptsIntersection`: expected `lowercase-non-empty-string`, but found `string('ABC')`. [invalid-argument]"""
-errors_diff = "Line 46: Unexpected errors [\"Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedStringPseudoIntersection\\\\acceptsIntersection`: expected `lowercase-non-empty-string`, but found `string('ABC')`. [invalid-argument]\"]"
+phpdoc_advanced_string_pseudo_intersection.php:44: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedStringPseudoIntersection\\acceptsIntersection`: expected `lowercase-non-empty-string`, but found `string('')`. [invalid-argument]
+phpdoc_advanced_string_pseudo_intersection.php:45: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedStringPseudoIntersection\\acceptsIntersection`: expected `lowercase-non-empty-string`, but found `string('ABC')`. [invalid-argument]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "1/2"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
-false_positive_lines = [46]
-over_rejected_lines = [46]
+false_positive_lines = []
+over_rejected_lines = []

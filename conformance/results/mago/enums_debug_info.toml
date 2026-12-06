@@ -1,9 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = "enums_debug_info.php:39: Invalid return type for function `Conformance\\Tests\\EnumsDebugInfo\\BrokenDebugInfo::__debugInfo`: expected `array<array-key, mixed>`, but found `string('invalid')`. [invalid-return-statement]"
-errors_diff = """
-Lines 36, 38: Expected error (tag return)
-Line 39: Unexpected errors ["Invalid return type for function `Conformance\\\\Tests\\\\EnumsDebugInfo\\\\BrokenDebugInfo::__debugInfo`: expected `array<array-key, mixed>`, but found `string('invalid')`. [invalid-return-statement]"]"""
+output = "enums_debug_info.php:38: Invalid return type for function `Conformance\\Tests\\EnumsDebugInfo\\BrokenDebugInfo::__debugInfo`: expected `array<array-key, mixed>`, but found `string('invalid')`. [invalid-return-statement]"
+errors_diff = ""
 notes = ""
 ignore_errors = []

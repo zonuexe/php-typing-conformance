@@ -2,14 +2,14 @@ status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 1
 output = """
-phpdoc_advanced_psalm_class_string_map.php:23: Unexpected token in PHPDoc type [invalid-docblock]
-phpdoc_advanced_psalm_class_string_map.php:23: Failed to parse function-like docblock comment. [malformed-docblock-comment]"""
+phpdoc_advanced_psalm_class_string_map.php:22: Unexpected token in PHPDoc type [invalid-docblock]
+phpdoc_advanced_psalm_class_string_map.php:22: Failed to parse function-like docblock comment. [malformed-docblock-comment]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "unrecognized"
 enforcement = "none"
 enforced_lines = "0/1"
-unrecognized_lines = [23]
+unrecognized_lines = [22]
 false_positive_lines = []
 over_rejected_lines = []

@@ -1,15 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-phpdoc_advanced_vendor_prefixed_assert_equality_psalm.php:46: Impossible type assertion: `$value` of type `int` can never be `string`. [impossible-type-comparison]
-phpdoc_advanced_vendor_prefixed_assert_equality_psalm.php:46: Redundant ternary operator: condition is always falsy. [impossible-condition]"""
-errors_diff = "Line 46: Unexpected errors [\"Impossible type assertion: `$value` of type `int` can never be `string`. [impossible-type-comparison]\",\"Redundant ternary operator: condition is always falsy. [impossible-condition]\"]"
+phpdoc_advanced_vendor_prefixed_assert_equality_psalm.php:45: Impossible type assertion: `$value` of type `int` can never be `string`. [impossible-type-comparison]
+phpdoc_advanced_vendor_prefixed_assert_equality_psalm.php:45: Redundant ternary operator: condition is always falsy. [impossible-condition]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "1/2"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
-false_positive_lines = [46]
+false_positive_lines = []
 over_rejected_lines = []

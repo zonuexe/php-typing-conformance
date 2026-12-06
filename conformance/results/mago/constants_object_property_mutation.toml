@@ -1,11 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-constants_object_property_mutation.php:40: Invalid type for property `$timeout`: expected `int`, but got `string('bad')`. [invalid-property-assignment-value]
-constants_object_property_mutation.php:41: Cannot initialize readonly property `Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$id` from the global scope. [invalid-property-write]"""
-errors_diff = """
-Line 39: Expected 1 error(s)
-Line 41: Unexpected errors ["Cannot initialize readonly property `Conformance\\\\Tests\\\\ConstantsObjectPropertyMutation\\\\Settings::$id` from the global scope. [invalid-property-write]"]"""
+constants_object_property_mutation.php:39: Invalid type for property `$timeout`: expected `int`, but got `string('bad')`. [invalid-property-assignment-value]
+constants_object_property_mutation.php:40: Cannot initialize readonly property `Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$id` from the global scope. [invalid-property-write]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

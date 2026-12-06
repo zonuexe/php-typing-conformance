@@ -1,11 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
 output = """
-assertions_assert_non_empty_list.php:33: Invalid array key type: `int(0)` is not a valid key for this array. [mismatched-array-index]
-assertions_assert_non_empty_list.php:33: Invalid return type for function `Conformance\\Tests\\AssertionsAssertNonEmptyList\\rejectsEmptyBranch`: expected `int`, but found `null`. [invalid-return-statement]"""
-errors_diff = """
-Line 32: Expected 1 error(s)
-Line 33: Unexpected errors ["Invalid array key type: `int(0)` is not a valid key for this array. [mismatched-array-index]","Invalid return type for function `Conformance\\\\Tests\\\\AssertionsAssertNonEmptyList\\\\rejectsEmptyBranch`: expected `int`, but found `null`. [invalid-return-statement]"]"""
+assertions_assert_non_empty_list.php:32: Invalid array key type: `int(0)` is not a valid key for this array. [mismatched-array-index]
+assertions_assert_non_empty_list.php:32: Invalid return type for function `Conformance\\Tests\\AssertionsAssertNonEmptyList\\rejectsEmptyBranch`: expected `int`, but found `null`. [invalid-return-statement]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

@@ -1,9 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "properties_readonly_assignment.php:24: Cannot initialize readonly property `Conformance\\Tests\\PropertiesReadonlyAssignment\\ReadonlyBox::$value` from the global scope. [invalid-property-write]"
-errors_diff = """
-Line 23: Expected 1 error(s)
-Line 24: Unexpected errors ["Cannot initialize readonly property `Conformance\\\\Tests\\\\PropertiesReadonlyAssignment\\\\ReadonlyBox::$value` from the global scope. [invalid-property-write]"]"""
+output = "properties_readonly_assignment.php:23: Cannot initialize readonly property `Conformance\\Tests\\PropertiesReadonlyAssignment\\ReadonlyBox::$value` from the global scope. [invalid-property-write]"
+errors_diff = ""
 notes = ""
 ignore_errors = []

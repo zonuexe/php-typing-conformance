@@ -1,13 +1,13 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "phpdoc_advanced_phpstan_not_deprecated.php:44: Call to deprecated method: `Conformance\\Tests\\PhpdocAdvancedPhpstanNotDeprecated\\Base::run`. [deprecated-method]"
-errors_diff = "Line 44: Unexpected errors [\"Call to deprecated method: `Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanNotDeprecated\\\\Base::run`. [deprecated-method]\"]"
+output = "phpdoc_advanced_phpstan_not_deprecated.php:43: Call to deprecated method: `Conformance\\Tests\\PhpdocAdvancedPhpstanNotDeprecated\\Base::run`. [deprecated-method]"
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
 enforcement = "no-probes"
 enforced_lines = "0/0"
 unrecognized_lines = []
-false_positive_lines = [44]
+false_positive_lines = []
 over_rejected_lines = []

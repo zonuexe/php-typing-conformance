@@ -1,17 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-phpdoc_advanced_fallback_callable_string.php:46: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackCallableString\\acceptsCallableString`: expected `callable-string`, but possibly received `string('definitely_not_a_function')`. [possibly-invalid-argument]
-phpdoc_advanced_fallback_callable_string.php:49: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackCallableString\\acceptsCallableString`: expected `callable-string`, but possibly received `class-string('stdClass')`. [possibly-invalid-argument]"""
-errors_diff = """
-Line 46: Unexpected errors ["Possible argument type mismatch for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackCallableString\\\\acceptsCallableString`: expected `callable-string`, but possibly received `string('definitely_not_a_function')`. [possibly-invalid-argument]"]
-Line 49: Unexpected errors ["Possible argument type mismatch for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackCallableString\\\\acceptsCallableString`: expected `callable-string`, but possibly received `class-string('stdClass')`. [possibly-invalid-argument]"]"""
+phpdoc_advanced_fallback_callable_string.php:45: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackCallableString\\acceptsCallableString`: expected `callable-string`, but possibly received `string('definitely_not_a_function')`. [possibly-invalid-argument]
+phpdoc_advanced_fallback_callable_string.php:48: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackCallableString\\acceptsCallableString`: expected `callable-string`, but possibly received `class-string('stdClass')`. [possibly-invalid-argument]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "none"
-enforced_lines = "0/2"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
-false_positive_lines = [46, 49]
+false_positive_lines = []
 over_rejected_lines = []

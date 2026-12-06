@@ -1,9 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = "objects_static_return_mismatch.php:24: Invalid return type for function `Conformance\\Tests\\ObjectsStaticReturnMismatch\\BrokenBuilder::rebuild`: expected `Conformance\\Tests\\ObjectsStaticReturnMismatch\\BrokenBuilder`, but found `Conformance\\Tests\\ObjectsStaticReturnMismatch\\Builder`. [invalid-return-statement]"
-errors_diff = """
-Lines 21, 23: Expected error (tag static_return)
-Line 24: Unexpected errors ["Invalid return type for function `Conformance\\\\Tests\\\\ObjectsStaticReturnMismatch\\\\BrokenBuilder::rebuild`: expected `Conformance\\\\Tests\\\\ObjectsStaticReturnMismatch\\\\BrokenBuilder`, but found `Conformance\\\\Tests\\\\ObjectsStaticReturnMismatch\\\\Builder`. [invalid-return-statement]"]"""
+output = "objects_static_return_mismatch.php:23: Invalid return type for function `Conformance\\Tests\\ObjectsStaticReturnMismatch\\BrokenBuilder::rebuild`: expected `Conformance\\Tests\\ObjectsStaticReturnMismatch\\BrokenBuilder`, but found `Conformance\\Tests\\ObjectsStaticReturnMismatch\\Builder`. [invalid-return-statement]"
+errors_diff = ""
 notes = ""
 ignore_errors = []

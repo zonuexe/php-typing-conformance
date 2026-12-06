@@ -1,21 +1,18 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 6
 output = """
-arrays_unsealed_shape_typed_remainder.php:52: Invalid argument type for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\takesString`: expected `string`, but found `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo`. [invalid-argument]
-arrays_unsealed_shape_typed_remainder.php:67: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}`, but possibly received `array{'age': int(36), 'extra': string('nope'), 'name': string('Ada')}`. [possibly-invalid-argument]
-arrays_unsealed_shape_typed_remainder.php:70: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}`, but possibly received `array{'name': string('Ada')}`. [possibly-invalid-argument]
-arrays_unsealed_shape_typed_remainder.php:71: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}`, but possibly received `array{'extra': Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo}`. [possibly-invalid-argument]
-arrays_unsealed_shape_typed_remainder.php:72: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}`, but possibly received `array{'age': int(36), 'name': int(1)}`. [possibly-invalid-argument]"""
-errors_diff = """
-Line 52: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\ArraysUnsealedShapeTypedRemainder\\\\takesString`: expected `string`, but found `Conformance\\\\Tests\\\\ArraysUnsealedShapeTypedRemainder\\\\Foo`. [invalid-argument]"]
-Line 67: Unexpected errors ["Possible argument type mismatch for argument #1 of `Conformance\\\\Tests\\\\ArraysUnsealedShapeTypedRemainder\\\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\\\Tests\\\\ArraysUnsealedShapeTypedRemainder\\\\Foo>}`, but possibly received `array{'age': int(36), 'extra': string('nope'), 'name': string('Ada')}`. [possibly-invalid-argument]"]
-Line 72: Unexpected errors ["Possible argument type mismatch for argument #1 of `Conformance\\\\Tests\\\\ArraysUnsealedShapeTypedRemainder\\\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\\\Tests\\\\ArraysUnsealedShapeTypedRemainder\\\\Foo>}`, but possibly received `array{'age': int(36), 'name': int(1)}`. [possibly-invalid-argument]"]"""
+arrays_unsealed_shape_typed_remainder.php:51: Invalid argument type for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\takesString`: expected `string`, but found `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo`. [invalid-argument]
+arrays_unsealed_shape_typed_remainder.php:66: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}`, but possibly received `array{'age': int(36), 'extra': string('nope'), 'name': string('Ada')}`. [possibly-invalid-argument]
+arrays_unsealed_shape_typed_remainder.php:69: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}`, but possibly received `array{'name': string('Ada')}`. [possibly-invalid-argument]
+arrays_unsealed_shape_typed_remainder.php:70: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}`, but possibly received `array{'extra': Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo}`. [possibly-invalid-argument]
+arrays_unsealed_shape_typed_remainder.php:71: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow`: expected `array{'age': int, 'name': string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}`, but possibly received `array{'age': int(36), 'name': int(1)}`. [possibly-invalid-argument]"""
+errors_diff = ""
 notes = "Parses `...<Foo>` as `...<Foo, mixed>`: the single type is the extra *key* type, values are mixed. Extra string keys carrying Foo values are then rejected, and the resulting shape is reported as incompatible with native `array`. PHPStan's reading is the opposite (`...<array-key, Foo>`)."
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "3/6"
+enforcement = "enforced"
+enforced_lines = "6/6"
 unrecognized_lines = []
-false_positive_lines = [52, 67, 72]
-over_rejected_lines = [52]
+false_positive_lines = []
+over_rejected_lines = []

@@ -1,9 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "assertions_null_guard.php:39: Attempting to call a method on `null`. [method-access-on-null]"
-errors_diff = """
-Line 38: Expected 1 error(s)
-Line 39: Unexpected errors ["Attempting to call a method on `null`. [method-access-on-null]"]"""
+output = "assertions_null_guard.php:38: Attempting to call a method on `null`. [method-access-on-null]"
+errors_diff = ""
 notes = ""
 ignore_errors = []

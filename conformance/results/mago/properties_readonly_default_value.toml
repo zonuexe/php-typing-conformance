@@ -1,13 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-properties_readonly_default_value.php:32: Default value for property `Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit` is not assignable to its declared type. [invalid-property-default-value]
-properties_readonly_default_value.php:41: Cannot modify a readonly property after initialization. [invalid-property-write]"""
-errors_diff = """
-Line 31: Expected 1 error(s)
-Line 40: Expected 1 error(s)
-Line 32: Unexpected errors ["Default value for property `Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\MismatchedDefault::$limit` is not assignable to its declared type. [invalid-property-default-value]"]
-Line 41: Unexpected errors ["Cannot modify a readonly property after initialization. [invalid-property-write]"]"""
+properties_readonly_default_value.php:31: Default value for property `Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit` is not assignable to its declared type. [invalid-property-default-value]
+properties_readonly_default_value.php:40: Cannot modify a readonly property after initialization. [invalid-property-write]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

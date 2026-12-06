@@ -1,18 +1,16 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 5
 output = """
-phpdoc_advanced_fallback_non_empty_scalar.php:57: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackNonEmptyScalar\\acceptsNonEmptyScalar`: expected `float|negative-int|positive-int|true|truthy-string`, but found `string('')`. [invalid-argument]
-phpdoc_advanced_fallback_non_empty_scalar.php:58: Argument #1 of function `Conformance\\Tests\\PhpdocAdvancedFallbackNonEmptyScalar\\acceptsNonEmptyScalar` is `false`, but parameter type `float|negative-int|positive-int|true|truthy-string` does not accept it. [false-argument]
-phpdoc_advanced_fallback_non_empty_scalar.php:61: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackNonEmptyScalar\\acceptsNonEmptyScalar`: expected `float|negative-int|positive-int|true|truthy-string`, but possibly received `string('0')`. [possibly-invalid-argument]"""
-errors_diff = """
-Line 58: Unexpected errors ["Argument #1 of function `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackNonEmptyScalar\\\\acceptsNonEmptyScalar` is `false`, but parameter type `float|negative-int|positive-int|true|truthy-string` does not accept it. [false-argument]"]
-Line 61: Unexpected errors ["Possible argument type mismatch for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackNonEmptyScalar\\\\acceptsNonEmptyScalar`: expected `float|negative-int|positive-int|true|truthy-string`, but possibly received `string('0')`. [possibly-invalid-argument]"]"""
+phpdoc_advanced_fallback_non_empty_scalar.php:56: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackNonEmptyScalar\\acceptsNonEmptyScalar`: expected `float|negative-int|positive-int|true|truthy-string`, but found `string('')`. [invalid-argument]
+phpdoc_advanced_fallback_non_empty_scalar.php:57: Argument #1 of function `Conformance\\Tests\\PhpdocAdvancedFallbackNonEmptyScalar\\acceptsNonEmptyScalar` is `false`, but parameter type `float|negative-int|positive-int|true|truthy-string` does not accept it. [false-argument]
+phpdoc_advanced_fallback_non_empty_scalar.php:60: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackNonEmptyScalar\\acceptsNonEmptyScalar`: expected `float|negative-int|positive-int|true|truthy-string`, but possibly received `string('0')`. [possibly-invalid-argument]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
 enforcement = "partial"
-enforced_lines = "1/5"
+enforced_lines = "3/5"
 unrecognized_lines = []
-false_positive_lines = [58, 61]
-over_rejected_lines = [58]
+false_positive_lines = []
+over_rejected_lines = []

@@ -2,11 +2,8 @@ status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 2
 output = """
-assertions_property_survives_this_call.php:37: Argument #1 of function `Conformance\\Tests\\AssertionsPropertySurvivesThisCall\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]
-assertions_property_survives_this_call.php:44: Argument #1 of function `Conformance\\Tests\\AssertionsPropertySurvivesThisCall\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]"""
-errors_diff = """
-Line 43: Expected 1 error(s)
-Line 37: Unexpected errors ["Argument #1 of function `Conformance\\\\Tests\\\\AssertionsPropertySurvivesThisCall\\\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]"]
-Line 44: Unexpected errors ["Argument #1 of function `Conformance\\\\Tests\\\\AssertionsPropertySurvivesThisCall\\\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]"]"""
+assertions_property_survives_this_call.php:36: Argument #1 of function `Conformance\\Tests\\AssertionsPropertySurvivesThisCall\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]
+assertions_property_survives_this_call.php:43: Argument #1 of function `Conformance\\Tests\\AssertionsPropertySurvivesThisCall\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]"""
+errors_diff = "Line 36: Expected silence (quiet probe), got [\"Argument #1 of function `Conformance\\\\Tests\\\\AssertionsPropertySurvivesThisCall\\\\takesString` is possibly `null`, but parameter type `string` does not accept it. [possibly-null-argument]\"]"
 notes = ""
 ignore_errors = []

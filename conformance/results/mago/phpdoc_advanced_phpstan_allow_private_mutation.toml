@@ -1,17 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 4
 output = """
-phpdoc_advanced_phpstan_allow_private_mutation.php:29: Cannot modify a readonly property. [invalid-property-write]
-phpdoc_advanced_phpstan_allow_private_mutation.php:35: Cannot initialize readonly property `Conformance\\Tests\\PhpdocAdvancedPhpstanAllowPrivateMutation\\Counter::$value` from the global scope. [invalid-property-write]"""
-errors_diff = """
-Line 29: Unexpected errors ["Cannot modify a readonly property. [invalid-property-write]"]
-Line 35: Unexpected errors ["Cannot initialize readonly property `Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanAllowPrivateMutation\\\\Counter::$value` from the global scope. [invalid-property-write]"]"""
+phpdoc_advanced_phpstan_allow_private_mutation.php:28: Cannot modify a readonly property. [invalid-property-write]
+phpdoc_advanced_phpstan_allow_private_mutation.php:34: Cannot initialize readonly property `Conformance\\Tests\\PhpdocAdvancedPhpstanAllowPrivateMutation\\Counter::$value` from the global scope. [invalid-property-write]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "none"
-enforced_lines = "0/1"
+enforcement = "enforced"
+enforced_lines = "1/1"
 unrecognized_lines = []
-false_positive_lines = [29, 35]
+false_positive_lines = []
 over_rejected_lines = []

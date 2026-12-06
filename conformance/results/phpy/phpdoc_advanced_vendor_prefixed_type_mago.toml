@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_type_mago.php:23: Use of unknown class: 'Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\UserRow'
+phpdoc_advanced_vendor_prefixed_type_mago.php:33: Argument '1' passed to save() is expected to be of type Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\UserRow, array given
+phpdoc_advanced_vendor_prefixed_type_mago.php:36: Argument '1' passed to save() is expected to be of type Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\UserRow, array given"""
+errors_diff = "Line 33: Expected valid value to be accepted, got [\"Argument '1' passed to save() is expected to be of type Conformance\\\\Tests\\\\PhpdocAdvancedVendorPrefixedTypeMago\\\\UserRow, array given\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [23]
+false_positive_lines = []
+over_rejected_lines = []

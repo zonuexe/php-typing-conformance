@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = """
+directives_mago_ignore.php:22: argument "unsuppressed" to takesInt() cannot become int $value — proven TypeError (strict mode) [type.argument-mismatch]
+directives_mago_ignore.php:25: argument "suppressed" to takesInt() cannot become int $value — proven TypeError (strict mode) [type.argument-mismatch]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

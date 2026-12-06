@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = """
+directives_mago_expect.php:23: Parameter ''suppressed'' type is not compatible with declaration when using strict type matching [PhpParamsInspection]
+directives_mago_expect.php:23: Parameter ''suppressed'' type is not compatible with declaration [PhpStrictTypeCheckingInspection]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

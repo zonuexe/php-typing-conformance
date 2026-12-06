@@ -1,10 +1,12 @@
 status = "Unknown"
-conformance_automated = "Pass"
+conformance_automated = "Fail"
 expected_diagnostic_count = 1
 output = """
+phpdoc_advanced_psalm_assert_this_property.php:35: Detected tainted HTML [TaintedHtml]
+phpdoc_advanced_psalm_assert_this_property.php:35: Detected tainted text with possible quotes [TaintedTextWithQuotes]
 phpdoc_advanced_psalm_assert_this_property.php:37: Exception does not contain null [TypeDoesNotContainNull]
 phpdoc_advanced_psalm_assert_this_property.php:37: Type Exception for $result->exception is never null [RedundantCondition]"""
-errors_diff = ""
+errors_diff = "Line 35: Expected valid value to be accepted, got [\"Detected tainted HTML [TaintedHtml]\",\"Detected tainted text with possible quotes [TaintedTextWithQuotes]\"]"
 notes = ""
 ignore_errors = []
 recognition = "recognized"

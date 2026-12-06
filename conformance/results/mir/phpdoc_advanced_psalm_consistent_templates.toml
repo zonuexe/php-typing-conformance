@@ -1,13 +1,13 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 6
-output = ""
+output = "phpdoc_advanced_psalm_consistent_templates.php:62: InvalidExtendClass: Class Conformance\\Tests\\PhpdocAdvancedPsalmConsistentTemplates\\PinnedChild extends Conformance\\Tests\\PhpdocAdvancedPsalmConsistentTemplates\\Container, which has consistent templates, so it must declare the same template parameters and pass them through unchanged [MIR0704]"
 errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "none"
-enforced_lines = "0/2"
+enforcement = "partial"
+enforced_lines = "1/2"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

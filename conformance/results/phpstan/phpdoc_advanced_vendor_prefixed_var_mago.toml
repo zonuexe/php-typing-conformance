@@ -1,0 +1,17 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_var_mago.php:24: Property Conformance\\Tests\\PhpdocAdvancedVendorPrefixedVarMago\\Holder::$value has no type specified. [reported-from-level=6]
+phpdoc_advanced_vendor_prefixed_var_mago.php:35: Parameter #1 $value of function Conformance\\Tests\\PhpdocAdvancedVendorPrefixedVarMago\\takesInt expects int, mixed given. [reported-from-level=10]
+phpdoc_advanced_vendor_prefixed_var_mago.php:38: Parameter #1 $value of function Conformance\\Tests\\PhpdocAdvancedVendorPrefixedVarMago\\takesString expects string, mixed given. [reported-from-level=10]"""
+errors_diff = "Line 35: Expected valid value to be accepted, got [\"Parameter #1 $value of function Conformance\\\\Tests\\\\PhpdocAdvancedVendorPrefixedVarMago\\\\takesInt expects int, mixed given. [reported-from-level=10]\"]"
+notes = ""
+ignore_errors = []
+expected_diagnostic_level = 10
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [24]
+false_positive_lines = []
+over_rejected_lines = [35]

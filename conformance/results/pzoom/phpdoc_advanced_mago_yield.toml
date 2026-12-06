@@ -1,0 +1,17 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 6
+output = """
+phpdoc_advanced_mago_yield.php:61: Unable to determine the type that $data is being assigned to [MixedAssignment]
+phpdoc_advanced_mago_yield.php:65: Argument 1 of takesString cannot be Conformance\\Tests\\PhpdocAdvancedMagoYield\\Promise<string>|mixed, expecting string [MixedArgument]
+phpdoc_advanced_mago_yield.php:65: Argument 1 of takesString expects string, but possibly different type Conformance\\Tests\\PhpdocAdvancedMagoYield\\Promise<string>|mixed provided [PossiblyInvalidArgument]
+phpdoc_advanced_mago_yield.php:70: Argument 1 of takesInt expects int, but string provided [InvalidArgument]"""
+errors_diff = "Line 65: Expected valid value to be accepted, got [\"Argument 1 of takesString cannot be Conformance\\\\Tests\\\\PhpdocAdvancedMagoYield\\\\Promise<string>|mixed, expecting string [MixedArgument]\",\"Argument 1 of takesString expects string, but possibly different type Conformance\\\\Tests\\\\PhpdocAdvancedMagoYield\\\\Promise<string>|mixed provided [PossiblyInvalidArgument]\"]"
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

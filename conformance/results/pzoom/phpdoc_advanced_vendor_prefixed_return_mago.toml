@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_return_mago.php:18: Function Conformance\\Tests\\PhpdocAdvancedVendorPrefixedReturnMago\\returnsInt does not have a return type [MissingReturnType]
+phpdoc_advanced_vendor_prefixed_return_mago.php:31: Argument 1 of takesInt cannot be mixed, expecting int [MixedArgument]
+phpdoc_advanced_vendor_prefixed_return_mago.php:34: Argument 1 of takesString cannot be mixed, expecting string [MixedArgument]"""
+errors_diff = "Line 31: Expected valid value to be accepted, got [\"Argument 1 of takesInt cannot be mixed, expecting int [MixedArgument]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [18]
+false_positive_lines = []
+over_rejected_lines = []

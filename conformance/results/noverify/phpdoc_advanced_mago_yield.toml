@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 6
+output = """
+phpdoc_advanced_mago_yield.php:36: Class or interface named \\Conformance\\Tests\\PhpdocAdvancedMagoYield\\TValue does not exist [undefinedClass]
+phpdoc_advanced_mago_yield.php:65: not null safety call in function Conformance\\Tests\\PhpdocAdvancedMagoYield\\takesString signature of param value [notNullSafetyFunctionArgumentVariable]
+phpdoc_advanced_mago_yield.php:70: not null safety call in function Conformance\\Tests\\PhpdocAdvancedMagoYield\\takesInt signature of param value [notNullSafetyFunctionArgumentVariable]"""
+errors_diff = "Line 65: Expected valid value to be accepted, got [\"not null safety call in function Conformance\\\\Tests\\\\PhpdocAdvancedMagoYield\\\\takesString signature of param value [notNullSafetyFunctionArgumentVariable]\"]"
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

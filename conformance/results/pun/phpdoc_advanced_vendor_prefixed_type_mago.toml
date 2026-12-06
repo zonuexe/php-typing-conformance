@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_type_mago.php:25: Parameter $row of method Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\Repository::save() has invalid type Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\UserRow. [class.notFound]
+phpdoc_advanced_vendor_prefixed_type_mago.php:33: Parameter #1 $row of method Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\Repository::save() expects Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\UserRow, array<string, int|string> given. [argument.type]
+phpdoc_advanced_vendor_prefixed_type_mago.php:36: Parameter #1 $row of method Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\Repository::save() expects Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypeMago\\UserRow, array<string, int> given. [argument.type]"""
+errors_diff = "Line 33: Expected valid value to be accepted, got [\"Parameter #1 $row of method Conformance\\\\Tests\\\\PhpdocAdvancedVendorPrefixedTypeMago\\\\Repository::save() expects Conformance\\\\Tests\\\\PhpdocAdvancedVendorPrefixedTypeMago\\\\UserRow, array<string, int|string> given. [argument.type]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [25]
+false_positive_lines = []
+over_rejected_lines = [33]

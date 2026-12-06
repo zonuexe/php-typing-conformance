@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_return_mago.php:18: Function Conformance\\Tests\\PhpdocAdvancedVendorPrefixedReturnMago\\returnsInt() has no return type specified.
+phpdoc_advanced_vendor_prefixed_return_mago.php:31: Parameter #1 $value of function Conformance\\Tests\\PhpdocAdvancedVendorPrefixedReturnMago\\takesInt expects int, mixed given.
+phpdoc_advanced_vendor_prefixed_return_mago.php:34: Parameter #1 $value of function Conformance\\Tests\\PhpdocAdvancedVendorPrefixedReturnMago\\takesString expects string, mixed given."""
+errors_diff = "Line 31: Expected valid value to be accepted, got [\"Parameter #1 $value of function Conformance\\\\Tests\\\\PhpdocAdvancedVendorPrefixedReturnMago\\\\takesInt expects int, mixed given.\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [18]
+false_positive_lines = []
+over_rejected_lines = [31]

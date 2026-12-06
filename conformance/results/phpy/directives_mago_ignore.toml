@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = """
+directives_mago_ignore.php:22: Argument '1' passed to Conformance\\Tests\\DirectivesMagoIgnore\\takesInt() is expected to be of type int, string given
+directives_mago_ignore.php:25: Argument '1' passed to Conformance\\Tests\\DirectivesMagoIgnore\\takesInt() is expected to be of type int, string given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_var_mago.php:24: Property Conformance\\Tests\\PhpdocAdvancedVendorPrefixedVarMago\\Holder::$value does not have a declared type [MissingPropertyType]
+phpdoc_advanced_vendor_prefixed_var_mago.php:35: Argument 1 of takesInt cannot be mixed, expecting int [MixedArgument]
+phpdoc_advanced_vendor_prefixed_var_mago.php:38: Argument 1 of takesString cannot be mixed, expecting string [MixedArgument]"""
+errors_diff = "Line 35: Expected valid value to be accepted, got [\"Argument 1 of takesInt cannot be mixed, expecting int [MixedArgument]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [24]
+false_positive_lines = []
+over_rejected_lines = []

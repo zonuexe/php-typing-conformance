@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 6
+output = """
+phpdoc_advanced_mago_yield.php:61: MixedAssignment: Variable $data is assigned a mixed type [MIR1201]
+phpdoc_advanced_mago_yield.php:65: MixedArgument: Argument $value of takesString() is mixed [MIR1200]
+phpdoc_advanced_mago_yield.php:70: MixedArgument: Argument $value of takesInt() is mixed [MIR1200]"""
+errors_diff = "Line 65: Expected valid value to be accepted, got [\"MixedArgument: Argument $value of takesString() is mixed [MIR1200]\"]"
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

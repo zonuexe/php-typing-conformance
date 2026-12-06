@@ -1,10 +1,14 @@
 status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 5
-output = "constants_override_attribute.php:28: The type \"'child'\" for Conformance\\Tests\\ConstantsOverrideAttribute\\ValidConstantOverride::CODE does not satisfy the type \"'base'\" inherited from Conformance\\Tests\\ConstantsOverrideAttribute\\HasCode::CODE [InvalidClassConstantType]"
+output = """
+constants_override_attribute.php:22: Class constant "Conformance\\Tests\\ConstantsOverrideAttribute\\HasCode::FLAG" should have a declared type. [MissingClassConstType]
+constants_override_attribute.php:27: Attribute Override cannot be used on a class constant [InvalidAttribute]
+constants_override_attribute.php:33: Attribute Override cannot be used on a class constant [InvalidAttribute]
+constants_override_attribute.php:39: Attribute Override cannot be used on a class constant [InvalidAttribute]
+constants_override_attribute.php:45: Attribute Override cannot be used on a class constant [InvalidAttribute]"""
 errors_diff = """
-Line 28: Expected valid value to be accepted, got ["The type \\"'child'\\" for Conformance\\\\Tests\\\\ConstantsOverrideAttribute\\\\ValidConstantOverride::CODE does not satisfy the type \\"'base'\\" inherited from Conformance\\\\Tests\\\\ConstantsOverrideAttribute\\\\HasCode::CODE [InvalidClassConstantType]"]
-Lines 33, 34: Expected error (tag missing)
-Lines 45, 46: Expected error (tag enum_missing)"""
+Line 27: Unexpected errors ["Attribute Override cannot be used on a class constant [InvalidAttribute]"]
+Line 39: Unexpected errors ["Attribute Override cannot be used on a class constant [InvalidAttribute]"]"""
 notes = ""
 ignore_errors = []

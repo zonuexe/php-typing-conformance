@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = """
+directives_mago_ignore.php:22: Expected type 'int'. Found ''unsuppressed''. [P1006]
+directives_mago_ignore.php:25: Expected type 'int'. Found ''suppressed''. [P1006]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

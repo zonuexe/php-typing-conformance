@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_return_mago.php:18: returnsInt() has no return type — no native return type and no `@return` [untyped.return]
+phpdoc_advanced_vendor_prefixed_return_mago.php:34: argument 1 (from returnsInt(), defined at line 18) to takesString() cannot become string $value — proven TypeError (strict mode) [type.argument-mismatch]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [18]
+false_positive_lines = []
+over_rejected_lines = []

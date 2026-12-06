@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_type_mago.php:23: Undefined class 'UserRow' [PhpUndefinedClassInspection]
+phpdoc_advanced_vendor_prefixed_type_mago.php:33: Parameter '['id' => 1, 'name' => 'Ada']' type is not compatible with declaration [PhpParamsInspection]
+phpdoc_advanced_vendor_prefixed_type_mago.php:36: Parameter '['id' => 1]' type is not compatible with declaration [PhpParamsInspection]"""
+errors_diff = "Line 33: Expected valid value to be accepted, got [\"Parameter '['id' => 1, 'name' => 'Ada']' type is not compatible with declaration [PhpParamsInspection]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [23]
+false_positive_lines = []
+over_rejected_lines = [33]

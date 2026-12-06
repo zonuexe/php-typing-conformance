@@ -1,0 +1,18 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 6
+output = """
+phpdoc_advanced_mago_yield.php:38: Constructor of class Conformance\\Tests\\PhpdocAdvancedMagoYield\\Success has an unused parameter $value. [reported-from-level=1]
+phpdoc_advanced_mago_yield.php:59: Function Conformance\\Tests\\PhpdocAdvancedMagoYield\\example() return type with generic class Generator does not specify its types: TKey, TValue, TSend, TReturn [reported-from-level=6]
+phpdoc_advanced_mago_yield.php:65: Parameter #1 $value of function Conformance\\Tests\\PhpdocAdvancedMagoYield\\takesString expects string, mixed given. [reported-from-level=10]
+phpdoc_advanced_mago_yield.php:70: Parameter #1 $value of function Conformance\\Tests\\PhpdocAdvancedMagoYield\\takesInt expects int, mixed given. [reported-from-level=10]"""
+errors_diff = "Line 65: Expected valid value to be accepted, got [\"Parameter #1 $value of function Conformance\\\\Tests\\\\PhpdocAdvancedMagoYield\\\\takesString expects string, mixed given. [reported-from-level=10]\"]"
+notes = ""
+ignore_errors = []
+expected_diagnostic_level = 1
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = [65]

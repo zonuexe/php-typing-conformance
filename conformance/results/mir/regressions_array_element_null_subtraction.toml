@@ -1,9 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 8
-output = """
-regressions_array_element_null_subtraction.php:35: PossiblyInvalidArgument: Argument $arr of takesStringList() expects 'array{0: string}', possibly different type 'array{0: string|null}' provided [MIR0105]
-regressions_array_element_null_subtraction.php:41: PossiblyInvalidArgument: Argument $arr of takesStringList() expects 'array{0: string}', possibly different type 'array{0: string|null}' provided [MIR0105]"""
-errors_diff = "Line 35: Unexpected errors [\"PossiblyInvalidArgument: Argument $arr of takesStringList() expects 'array{0: string}', possibly different type 'array{0: string|null}' provided [MIR0105]\"]"
+output = "regressions_array_element_null_subtraction.php:41: PossiblyInvalidArgument: Argument $arr of takesStringList() expects 'array{0: string}', possibly different type 'array{0: string|null}' provided [MIR0105]"
+errors_diff = ""
 notes = ""
 ignore_errors = []

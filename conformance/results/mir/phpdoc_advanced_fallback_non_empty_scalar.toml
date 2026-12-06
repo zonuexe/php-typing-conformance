@@ -3,6 +3,7 @@ conformance_automated = "Pass"
 expected_diagnostic_count = 5
 output = """
 phpdoc_advanced_fallback_non_empty_scalar.php:54: InvalidArgument: Argument $value of acceptsNonEmptyScalar() expects 'non-falsy-string|negative-int|positive-int|float|true', got '0' [MIR0201]
+phpdoc_advanced_fallback_non_empty_scalar.php:55: InvalidArgument: Argument $value of acceptsNonEmptyScalar() expects 'non-empty-scalar', got '0.0' [MIR0201]
 phpdoc_advanced_fallback_non_empty_scalar.php:56: InvalidArgument: Argument $value of acceptsNonEmptyScalar() expects 'non-falsy-string|negative-int|positive-int|float|true', got '""' [MIR0201]
 phpdoc_advanced_fallback_non_empty_scalar.php:57: InvalidArgument: Argument $value of acceptsNonEmptyScalar() expects 'non-falsy-string|negative-int|positive-int|float|true', got 'false' [MIR0201]
 phpdoc_advanced_fallback_non_empty_scalar.php:60: InvalidArgument: Argument $value of acceptsNonEmptyScalar() expects 'non-falsy-string|negative-int|positive-int|float|true', got '"0"' [MIR0201]"""
@@ -10,8 +11,8 @@ errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "4/5"
+enforcement = "enforced"
+enforced_lines = "5/5"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

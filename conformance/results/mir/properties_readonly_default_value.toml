@@ -1,16 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-properties_readonly_default_value.php:21: InvalidReadonlyPropertyDeclaration: Readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\Config::$timeout cannot have default value [MIR0717]
-properties_readonly_default_value.php:26: InvalidReadonlyPropertyDeclaration: Readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\SlugRule::$parser cannot have default value [MIR0717]
 properties_readonly_default_value.php:31: CompileError: Cannot use string as default value for property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit of type int [default-value-type] [MIR1401]
-properties_readonly_default_value.php:31: InvalidReadonlyPropertyDeclaration: Readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit cannot have default value [MIR0717]
-properties_readonly_default_value.php:36: InvalidReadonlyPropertyDeclaration: Readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\ReinitializedInConstructor::$timeout cannot have default value [MIR0717]"""
-errors_diff = """
-Line 40: Expected 1 error(s)
-Line 21: Expected valid value to be accepted, got ["InvalidReadonlyPropertyDeclaration: Readonly property Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\Config::$timeout cannot have default value [MIR0717]"]
-Line 26: Expected valid value to be accepted, got ["InvalidReadonlyPropertyDeclaration: Readonly property Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\SlugRule::$parser cannot have default value [MIR0717]"]
-Line 36: Unexpected errors ["InvalidReadonlyPropertyDeclaration: Readonly property Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\ReinitializedInConstructor::$timeout cannot have default value [MIR0717]"]"""
+properties_readonly_default_value.php:40: ReadonlyPropertyAlreadyInitialized: Cannot modify readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\ReinitializedInConstructor::$timeout — already initialized [MIR0601]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_import_type_mago.php:32: Parameter $point of method Conformance\\Tests\\PhpdocAdvancedVendorPrefixedImportTypeMago\\Map::pin() has invalid type Conformance\\Tests\\PhpdocAdvancedVendorPrefixedImportTypeMago\\Coordinates. [class.notFound]
+phpdoc_advanced_vendor_prefixed_import_type_mago.php:40: Parameter #1 $point of method Conformance\\Tests\\PhpdocAdvancedVendorPrefixedImportTypeMago\\Map::pin() expects Conformance\\Tests\\PhpdocAdvancedVendorPrefixedImportTypeMago\\Coordinates, array<string, float> given. [argument.type]
+phpdoc_advanced_vendor_prefixed_import_type_mago.php:43: Parameter #1 $point of method Conformance\\Tests\\PhpdocAdvancedVendorPrefixedImportTypeMago\\Map::pin() expects Conformance\\Tests\\PhpdocAdvancedVendorPrefixedImportTypeMago\\Coordinates, array<string, float> given. [argument.type]"""
+errors_diff = "Line 40: Expected valid value to be accepted, got [\"Parameter #1 $point of method Conformance\\\\Tests\\\\PhpdocAdvancedVendorPrefixedImportTypeMago\\\\Map::pin() expects Conformance\\\\Tests\\\\PhpdocAdvancedVendorPrefixedImportTypeMago\\\\Coordinates, array<string, float> given. [argument.type]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [32]
+false_positive_lines = []
+over_rejected_lines = [40]

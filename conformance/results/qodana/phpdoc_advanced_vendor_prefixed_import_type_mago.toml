@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_import_type_mago.php:30: Undefined class 'Coordinates' [PhpUndefinedClassInspection]
+phpdoc_advanced_vendor_prefixed_import_type_mago.php:40: Parameter '['lat' => 1.0, 'lng' => 2.0]' type is not compatible with declaration [PhpParamsInspection]
+phpdoc_advanced_vendor_prefixed_import_type_mago.php:43: Parameter '['lat' => 1.0]' type is not compatible with declaration [PhpParamsInspection]"""
+errors_diff = "Line 40: Expected valid value to be accepted, got [\"Parameter '['lat' => 1.0, 'lng' => 2.0]' type is not compatible with declaration [PhpParamsInspection]\"]"
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [30]
+false_positive_lines = []
+over_rejected_lines = [40]

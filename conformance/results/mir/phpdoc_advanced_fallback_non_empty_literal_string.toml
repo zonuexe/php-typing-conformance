@@ -3,7 +3,7 @@ conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
 phpdoc_advanced_fallback_non_empty_literal_string.php:46: InvalidArgument: Argument $value of acceptsNonEmptyLiteralString() expects 'non-empty-literal-string', got '""' [MIR0201]
-phpdoc_advanced_fallback_non_empty_literal_string.php:51: ArgumentTypeCoercion: Argument $value of acceptsNonEmptyLiteralString() expects 'non-empty-literal-string', got 'string' — coercion may fail at runtime [MIR0225]"""
+phpdoc_advanced_fallback_non_empty_literal_string.php:51: InvalidArgument: Argument $value of acceptsNonEmptyLiteralString() expects 'non-empty-literal-string', got 'string' [MIR0201]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

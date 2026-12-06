@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = """
+directives_mago_ignore.php:22: Argument 1 ($value) is 'unsuppressed' of type string but \\Conformance\\Tests\\DirectivesMagoIgnore\\takesInt() takes int defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/directives_mago_ignore.php:18 [PhanTypeMismatchArgumentReal]
+directives_mago_ignore.php:25: Argument 1 ($value) is 'suppressed' of type string but \\Conformance\\Tests\\DirectivesMagoIgnore\\takesInt() takes int defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/directives_mago_ignore.php:18 [PhanTypeMismatchArgumentReal]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

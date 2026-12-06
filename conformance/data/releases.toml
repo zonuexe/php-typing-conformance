@@ -30,8 +30,8 @@ version = "6.0.11"
 date = "2026-10-15"
 
 [psalm]
-version = "7.27.0"
-date = "2026-12-04"
+version = "7.29.0"
+date = "2026-12-06"
 
 [phpstan]
 version = "2.4.0"
@@ -54,8 +54,8 @@ version = "263.8311.189"
 date = "2026-12-04"
 
 [mago]
-version = "1.63.2"
-date = "2026-12-04"
+version = "1.65.0"
+date = "2026-12-05"
 
 [phpy]
 version = "1.0.19595"
@@ -66,8 +66,8 @@ version = "1.1.0"
 date = "2026-11-24"
 
 [mir]
-version = "0.101.0"
-date = "2026-11-14"
+version = "0.102.0"
+date = "2026-12-04"
 
 [pzoom]
 version = "unversioned"

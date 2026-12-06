@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = "directives_mago_expect.php:23: Argument '1' passed to Conformance\\Tests\\DirectivesMagoExpect\\takesInt() is expected to be of type int, string given"
+errors_diff = ""
+notes = ""
+ignore_errors = []

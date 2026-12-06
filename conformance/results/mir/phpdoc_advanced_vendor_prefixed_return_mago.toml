@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 1
+output = """
+phpdoc_advanced_vendor_prefixed_return_mago.php:18: MissingReturnType: Function returnsInt() has no return type annotation [MIR1100]
+phpdoc_advanced_vendor_prefixed_return_mago.php:34: InvalidArgument: Argument $value of takesString() expects 'string', got '1' [MIR0201]"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "unrecognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = [18]
+false_positive_lines = []
+over_rejected_lines = []

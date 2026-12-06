@@ -1,9 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 5
-output = ""
-errors_diff = """
-Lines 33, 34: Expected error (tag missing)
-Lines 45, 46: Expected error (tag enum_missing)"""
+output = """
+constants_override_attribute.php:34: InvalidOverride: Conformance\\Tests\\ConstantsOverrideAttribute\\MissingParentConstant::OTHER has #[\\Override] attribute, but no matching parent constant exists [MIR0708]
+constants_override_attribute.php:46: InvalidOverride: Conformance\\Tests\\ConstantsOverrideAttribute\\MissingEnumCaseOverride::UNKNOWN has #[\\Override] attribute, but no matching parent constant exists [MIR0708]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

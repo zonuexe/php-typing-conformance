@@ -2,20 +2,15 @@ status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 6
 output = """
-phpdoc_advanced_mago_yield.php:26: Template parameter `TValue` is never used in interface `Conformance\\Tests\\PhpdocAdvancedMagoYield\\Promise`. [unused-template-parameter]
-phpdoc_advanced_mago_yield.php:62: Assigning `mixed` type to a variable may lead to unexpected behavior. [mixed-assignment]
-phpdoc_advanced_mago_yield.php:66: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedMagoYield\\takesString`: expected `string`, but found `mixed`. [mixed-argument]
-phpdoc_advanced_mago_yield.php:71: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedMagoYield\\takesInt`: expected `int`, but found `mixed`. [mixed-argument]"""
-errors_diff = """
-Line 26: Unexpected errors ["Template parameter `TValue` is never used in interface `Conformance\\\\Tests\\\\PhpdocAdvancedMagoYield\\\\Promise`. [unused-template-parameter]"]
-Line 62: Unexpected errors ["Assigning `mixed` type to a variable may lead to unexpected behavior. [mixed-assignment]"]
-Line 66: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedMagoYield\\\\takesString`: expected `string`, but found `mixed`. [mixed-argument]"]
-Line 71: Unexpected errors ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedMagoYield\\\\takesInt`: expected `int`, but found `mixed`. [mixed-argument]"]"""
+phpdoc_advanced_mago_yield.php:70: Impossible type assertion: `$data` of type `string` can never be `int`. [impossible-type-comparison]
+phpdoc_advanced_mago_yield.php:70: Redundant ternary operator: condition is always falsy. [impossible-condition]
+phpdoc_advanced_mago_yield.php:71: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedMagoYield\\takesInt`: expected `int`, but found `string`. [invalid-argument]"""
+errors_diff = "Line 71: Unexpected errors [\"Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedMagoYield\\\\takesInt`: expected `int`, but found `string`. [invalid-argument]\"]"
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "none"
-enforced_lines = "0/2"
+enforcement = "partial"
+enforced_lines = "1/2"
 unrecognized_lines = []
-false_positive_lines = [26, 62, 66, 71]
-over_rejected_lines = [66, 71]
+false_positive_lines = [71]
+over_rejected_lines = [71]

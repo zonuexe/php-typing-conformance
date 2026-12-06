@@ -1,7 +1,9 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 5
-output = "properties_override_attribute.php:51: InvalidOverride: Conformance\\Tests\\PropertiesOverrideAttribute\\MissingParentProperty::$other has #[\\Override] attribute, but no matching parent property exists [MIR0708]"
+output = """
+properties_override_attribute.php:51: InvalidOverride: Conformance\\Tests\\PropertiesOverrideAttribute\\MissingParentProperty::$other has #[\\Override] attribute, but no matching parent property exists [MIR0708]
+properties_override_attribute.php:57: InvalidOverride: Conformance\\Tests\\PropertiesOverrideAttribute\\OverrideOnConstant::FLAG has #[\\Override] attribute, but no matching parent constant exists [MIR0708]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

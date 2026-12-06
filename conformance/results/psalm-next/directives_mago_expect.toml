@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = "directives_mago_expect.php:23: Argument 1 of Conformance\\Tests\\DirectivesMagoExpect\\takesInt expects int, but 'suppressed' provided [InvalidArgument]"
+errors_diff = ""
+notes = ""
+ignore_errors = []

@@ -1,13 +1,13 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 4
-output = "assertions_templated_assert.php:8: Undefined class 'T' [PhpUndefinedClassInspection]"
-errors_diff = "Line 8: Unexpected errors [\"Undefined class 'T' [PhpUndefinedClassInspection]\"]"
+output = ""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
 enforcement = "partial"
 enforced_lines = "2/4"
 unrecognized_lines = []
-false_positive_lines = [8]
+false_positive_lines = []
 over_rejected_lines = []

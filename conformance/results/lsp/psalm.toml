@@ -1,8 +1,8 @@
 tool = "psalm"
-version = "Psalm 6.21.4@72023213487628df0bc5b2e02d68cbac614b7ef5"
-server_info = "Psalm Language Server 6.21.4@72023213487628df0bc5b2e02d68cbac614b7ef5"
+version = "Psalm 7.30.0@a674b6340e8dc91bd0a9d0a29d09c82345c7ea98"
+server_info = "Psalm Language Server 7.30.0@a674b6340e8dc91bd0a9d0a29d09c82345c7ea98"
 dynamic_registrations = []
-raw_capabilities = "{\"textDocumentSync\":{\"openClose\":true,\"change\":1,\"willSave\":null,\"willSaveWaitUntil\":null,\"save\":{\"includeText\":true}},\"hoverProvider\":true,\"completionProvider\":{\"resolveProvider\":false,\"triggerCharacters\":[\"$\",\">\",\":\",\"[\",\"(\",\",\",\" \"]},\"signatureHelpProvider\":{\"triggerCharacters\":[\"(\",\",\"]},\"definitionProvider\":true,\"typeDefinitionProvider\":null,\"implementationProvider\":null,\"referencesProvider\":false,\"documentHighlightProvider\":false,\"documentSymbolProvider\":false,\"workspaceSymbolProvider\":false,\"codeActionProvider\":null,\"codeLensProvider\":null,\"documentFormattingProvider\":null,\"documentRangeFormattingProvider\":null,\"documentOnTypeFormattingProvider\":null,\"renameProvider\":null,\"executeCommandProvider\":null,\"xworkspaceReferencesProvider\":null,\"xdefinitionProvider\":null,\"dependenciesProvider\":null}"
+raw_capabilities = "{\"textDocumentSync\":{\"openClose\":true,\"change\":1,\"save\":{\"includeText\":true}},\"hoverProvider\":true,\"completionProvider\":{\"resolveProvider\":false,\"triggerCharacters\":[\"$\",\">\",\":\",\"[\",\"(\",\",\",\" \"]},\"signatureHelpProvider\":{\"triggerCharacters\":[\"(\",\",\"]},\"definitionProvider\":true,\"referencesProvider\":false,\"documentHighlightProvider\":false,\"documentSymbolProvider\":true,\"workspaceSymbolProvider\":false}"
 navigation_corpus = "psy/psysh@0e8ec1af5990"
 
 [capabilities.push-diagnostics]
@@ -61,9 +61,9 @@ via = "none"
 probe = "skipped"
 
 [capabilities.document-symbol]
-advertised = false
-via = "none"
-probe = "skipped"
+advertised = true
+via = "static"
+probe = "answered"
 
 [capabilities.workspace-symbol]
 advertised = false
@@ -188,8 +188,8 @@ verdict = "precise"
 [hover.pipe-result]
 feature = "PHP 8.5 pipe operator result"
 expected = "int"
-shown = "```php\n<?php declare(strict_types=1);\nmixed\n```"
-verdict = "other"
+shown = "```php\n<?php declare(strict_types=1);\nint<1, max>\n```"
+verdict = "precise"
 
 [hover.inferred-return]
 feature = "Return type inferred from an untyped body"
@@ -212,7 +212,7 @@ verdict = "precise"
 [navigation.function]
 kind = "Function"
 name = "Psy\\info()"
-definition = "correct"
+definition = "empty"
 refs_expected = 13
 references = "skipped"
 refs_found = 0
@@ -221,7 +221,7 @@ refs_extra = 0
 [navigation.instance-method]
 kind = "Instance method"
 name = "Psy\\Context::getAll()"
-definition = "correct"
+definition = "empty"
 refs_expected = 10
 references = "skipped"
 refs_found = 0
@@ -248,7 +248,7 @@ refs_extra = 0
 [navigation.class-constant]
 kind = "Class constant"
 name = "Psy\\Shell::VERSION"
-definition = "correct"
+definition = "empty"
 refs_expected = 21
 references = "skipped"
 refs_found = 0

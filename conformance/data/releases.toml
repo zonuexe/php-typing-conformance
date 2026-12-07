@@ -30,8 +30,8 @@ version = "6.0.11"
 date = "2026-10-15"
 
 [psalm]
-version = "7.29.0"
-date = "2026-12-06"
+version = "7.30.0"
+date = "2026-12-07"
 
 [phpstan]
 version = "2.4.0"
@@ -54,8 +54,8 @@ version = "263.8311.189"
 date = "2026-12-04"
 
 [mago]
-version = "1.65.0"
-date = "2026-12-05"
+version = "1.65.1"
+date = "2026-12-06"
 
 [phpy]
 version = "1.0.19595"
@@ -78,8 +78,8 @@ version = "0.1.8"
 date = "2026-09-21"
 
 [pun]
-version = "0.4.7"
-date = "2026-12-01"
+version = "0.4.8"
+date = "2026-12-06"
 
 # Language servers.
 
@@ -88,8 +88,8 @@ version = "1.0.19595"
 date = "2026-12-01"
 
 [php-lsp]
-version = "0.33.0"
-date = "2026-11-15"
+version = "0.34.0"
+date = "2026-12-06"
 
 # Reference-only: function-specific and historical servers are listed, not
 # measured. Laravel LSP is function-specific but still launched.

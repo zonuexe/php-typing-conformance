@@ -4,21 +4,21 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "319fcc9b26a0128f75697fe62b0005f6",
+    "content-hash": "137cbdc83f777e5c726d1b95da55387c",
     "packages": [],
     "packages-dev": [
         {
             "name": "miropen/mir-php",
-            "version": "v0.101.0",
+            "version": "v0.102.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jorgsowa/mir.git",
-                "reference": "7d0fea3f82b26b1d046c9936455ab57718f24986"
+                "reference": "1b224f0f5725b0031546c90bc8f548b3348fad85"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jorgsowa/mir/zipball/7d0fea3f82b26b1d046c9936455ab57718f24986",
-                "reference": "7d0fea3f82b26b1d046c9936455ab57718f24986",
+                "url": "https://api.github.com/repos/jorgsowa/mir/zipball/1b224f0f5725b0031546c90bc8f548b3348fad85",
+                "reference": "1b224f0f5725b0031546c90bc8f548b3348fad85",
                 "shasum": ""
             },
             "require": {
@@ -57,8 +57,8 @@
                 "issues": "https://github.com/jorgsowa/mir/issues",
                 "source": "https://github.com/jorgsowa/mir"
             },
-            "time": "2026-11-14T10:04:11+00:00",
-            "published-time": "2026-11-14T18:07:22+00:00"
+            "time": "2026-12-04T15:08:31+00:00",
+            "published-time": "2026-12-04T21:05:27+00:00"
         }
     ],
     "aliases": [],

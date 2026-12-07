@@ -66,9 +66,9 @@ install-devsense-php-ls:
 # php-lsp and PHPantom ship only as per-platform binaries on GitHub releases
 # (no Packagist/npm package), so they are fetched by tag. Keep the versions in
 # step with conformance/data/releases.toml when bumping.
-PHP_LSP_VERSION := 0.33.0
+PHP_LSP_VERSION := 0.34.0
 PHPANTOM_VERSION := 1.1.0
-PUN_VERSION := 0.4.7
+PUN_VERSION := 0.4.8
 LSP_BIN_PLATFORM := aarch64-apple-darwin
 
 install-php-lsp:

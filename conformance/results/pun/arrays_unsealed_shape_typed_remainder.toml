@@ -3,6 +3,7 @@ conformance_automated = "Pass"
 expected_diagnostic_count = 6
 output = """
 arrays_unsealed_shape_typed_remainder.php:51: Parameter #1 $value of function Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\takesString expects string, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo given. [argument.type]
+arrays_unsealed_shape_typed_remainder.php:66: Parameter #1 $row of function Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{name: string, age: int, ...<Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, array{name: 'Ada', age: 36, extra: 'nope'} given. [argument.type]
 arrays_unsealed_shape_typed_remainder.php:69: Parameter #1 $row of function Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{name: string, age: int, ...<Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, array{name: 'Ada'} given. [argument.type]
 arrays_unsealed_shape_typed_remainder.php:70: Parameter #1 $row of function Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{name: string, age: int, ...<Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, array{extra: Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo} given. [argument.type]
 arrays_unsealed_shape_typed_remainder.php:71: Parameter #1 $row of function Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{name: string, age: int, ...<Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, array{name: 1, age: 36} given. [argument.type]"""
@@ -10,8 +11,8 @@ errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "5/6"
+enforcement = "enforced"
+enforced_lines = "6/6"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

@@ -6,8 +6,8 @@ constants_object_property_mutation.php:37: Cannot use temporary expression in wr
 constants_object_property_mutation.php:38: Cannot use temporary expression in write context before PHP 8.6 [ParseError]
 constants_object_property_mutation.php:39: Cannot use temporary expression in write context before PHP 8.6 [ParseError]
 constants_object_property_mutation.php:39: Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$timeout with declared type 'int' cannot be assigned type ''bad'' [InvalidPropertyAssignmentValue]
-constants_object_property_mutation.php:40: Cannot use temporary expression in write context before PHP 8.6 [ParseError]
-constants_object_property_mutation.php:40: Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$id is marked readonly [InaccessibleProperty]"""
+constants_object_property_mutation.php:40: Conformance\\Tests\\ConstantsObjectPropertyMutation\\Settings::$id is marked readonly [InaccessibleProperty]
+constants_object_property_mutation.php:40: Cannot use temporary expression in write context before PHP 8.6 [ParseError]"""
 errors_diff = """
 Line 37: Expected valid value to be accepted, got ["Cannot use temporary expression in write context before PHP 8.6 [ParseError]"]
 Line 38: Expected valid value to be accepted, got ["Cannot use temporary expression in write context before PHP 8.6 [ParseError]"]"""

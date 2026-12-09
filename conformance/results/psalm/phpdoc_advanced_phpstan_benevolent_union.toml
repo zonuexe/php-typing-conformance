@@ -2,8 +2,8 @@ status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 9
 output = """
-phpdoc_advanced_phpstan_benevolent_union.php:36: Docblock-defined class, interface or enum named Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\__benevolent does not exist [UndefinedDocblockClass]
 phpdoc_advanced_phpstan_benevolent_union.php:36: The declared return type 'Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\__benevolent<int|string>' for Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\returnsBenevolent is incorrect, got ''key'|1' [InvalidReturnType]
+phpdoc_advanced_phpstan_benevolent_union.php:36: Docblock-defined class, interface or enum named Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\__benevolent does not exist [UndefinedDocblockClass]
 phpdoc_advanced_phpstan_benevolent_union.php:40: The inferred type ''key'|1' does not match the declared return type 'Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\__benevolent<int|string>' for Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\returnsBenevolent [InvalidReturnStatement]
 phpdoc_advanced_phpstan_benevolent_union.php:52: Docblock-defined class, interface or enum named Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\__benevolent does not exist [UndefinedDocblockClass]
 phpdoc_advanced_phpstan_benevolent_union.php:59: Argument 1 of Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\acceptsBenevolent expects Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\__benevolent<int|string>, but 1 provided [InvalidArgument]

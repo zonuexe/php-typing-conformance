@@ -4,8 +4,8 @@ expected_diagnostic_count = 4
 output = """
 native_types_overloaded_number_operators.php:62: Argument 1 of Conformance\\Tests\\NativeTypesOverloadedNumberOperators\\takesInt expects int, but BcMath\\Number provided [InvalidArgument]
 native_types_overloaded_number_operators.php:67: Argument 1 of Conformance\\Tests\\NativeTypesOverloadedNumberOperators\\takesInt expects int, but GMP provided [InvalidArgument]
-native_types_overloaded_number_operators.php:72: Cannot add BcMath\\Number to 'abc' [InvalidOperand]
 native_types_overloaded_number_operators.php:72: Argument 1 of Conformance\\Tests\\NativeTypesOverloadedNumberOperators\\takesNumber expects BcMath\\Number, but float|int provided [InvalidArgument]
+native_types_overloaded_number_operators.php:72: Cannot add BcMath\\Number to 'abc' [InvalidOperand]
 native_types_overloaded_number_operators.php:77: Argument 1 of Conformance\\Tests\\NativeTypesOverloadedNumberOperators\\takesNumber cannot be mixed, expecting BcMath\\Number [MixedArgument]
 native_types_overloaded_number_operators.php:77: Right operand cannot be null [NullOperand]"""
 errors_diff = ""

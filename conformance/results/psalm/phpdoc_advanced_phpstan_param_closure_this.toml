@@ -2,8 +2,8 @@ status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 11
 output = """
-phpdoc_advanced_phpstan_param_closure_this.php:43: Instance property Conformance\\Tests\\PhpdocAdvancedPhpstanParamClosureThis\\Host::$missing is not defined [UndefinedThisPropertyFetch]
-phpdoc_advanced_phpstan_param_closure_this.php:43: Argument 1 of echo cannot be mixed, expecting string [MixedArgument]"""
+phpdoc_advanced_phpstan_param_closure_this.php:43: Argument 1 of echo cannot be mixed, expecting string [MixedArgument]
+phpdoc_advanced_phpstan_param_closure_this.php:43: Instance property Conformance\\Tests\\PhpdocAdvancedPhpstanParamClosureThis\\Host::$missing is not defined [UndefinedThisPropertyFetch]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

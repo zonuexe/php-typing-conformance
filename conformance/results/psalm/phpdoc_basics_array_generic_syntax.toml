@@ -5,7 +5,8 @@ output = """
 phpdoc_basics_array_generic_syntax.php:53: Argument 1 of Conformance\\Tests\\PhpdocBasicsArrayGenericSyntax\\takesStringArray expects array<array-key, string>, but list{1} provided [InvalidArgument]
 phpdoc_basics_array_generic_syntax.php:54: Argument 1 of Conformance\\Tests\\PhpdocBasicsArrayGenericSyntax\\takesGenericStringArray expects array<array-key, string>, but list{1} provided [InvalidArgument]
 phpdoc_basics_array_generic_syntax.php:55: Argument 1 of Conformance\\Tests\\PhpdocBasicsArrayGenericSyntax\\takesIntegerStringMap expects array<int, string>, but array{one: 'one'} provided [InvalidArgument]
-phpdoc_basics_array_generic_syntax.php:56: Argument 1 of Conformance\\Tests\\PhpdocBasicsArrayGenericSyntax\\takesStringList expects list<string>, but list{1} provided [InvalidArgument]"""
+phpdoc_basics_array_generic_syntax.php:56: Argument 1 of Conformance\\Tests\\PhpdocBasicsArrayGenericSyntax\\takesStringList expects list<string>, but list{1} provided
+  offset 0 expects string, 1 provided [InvalidArgument]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

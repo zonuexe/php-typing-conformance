@@ -1,7 +1,9 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "phpdoc_advanced_vendor_prefixed_type_phpstan.php:40: Argument 1 of Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypePhpStan\\Repository::save expects array{id: int, name: string}, but array{id: 1} provided [InvalidArgument]"
+output = """
+phpdoc_advanced_vendor_prefixed_type_phpstan.php:40: Argument 1 of Conformance\\Tests\\PhpdocAdvancedVendorPrefixedTypePhpStan\\Repository::save expects array{id: int, name: string}, but array{id: 1} provided
+  key 'name' is missing [InvalidArgument]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

@@ -3,10 +3,14 @@ conformance_automated = "Pass"
 expected_diagnostic_count = 6
 output = """
 arrays_unsealed_shape_typed_remainder.php:51: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\takesString expects string, but Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo provided [InvalidArgument]
-arrays_unsealed_shape_typed_remainder.php:66: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{age: int, name: string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, but array{age: 36, extra: 'nope', name: 'Ada'} provided [InvalidArgument]
-arrays_unsealed_shape_typed_remainder.php:69: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{age: int, name: string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, but array{name: 'Ada'} provided [InvalidArgument]
-arrays_unsealed_shape_typed_remainder.php:70: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{age: int, name: string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, but array{extra: Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo} provided [InvalidArgument]
-arrays_unsealed_shape_typed_remainder.php:71: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{age: int, name: string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, but array{age: 36, name: 1} provided [InvalidArgument]"""
+arrays_unsealed_shape_typed_remainder.php:66: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{age: int, name: string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, but array{age: 36, extra: 'nope', name: 'Ada'} provided
+  offset 'extra' expects Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo, 'nope' provided [InvalidArgument]
+arrays_unsealed_shape_typed_remainder.php:69: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{age: int, name: string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, but array{name: 'Ada'} provided
+  key 'age' is missing [InvalidArgument]
+arrays_unsealed_shape_typed_remainder.php:70: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{age: int, name: string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, but array{extra: Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo} provided
+  keys 'age', 'name' are missing [InvalidArgument]
+arrays_unsealed_shape_typed_remainder.php:71: Argument 1 of Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\acceptsRow expects array{age: int, name: string, ...<array-key, Conformance\\Tests\\ArraysUnsealedShapeTypedRemainder\\Foo>}, but array{age: 36, name: 1} provided
+  offset 'name' expects string, 1 provided [InvalidArgument]"""
 errors_diff = ""
 notes = "InvalidDocblock: \"Must have exactly two extra fields!\". Psalm documents only `...<TKey, TValue>`; the PHPStan 2.2 single-type form `...<Foo>` (value type, key implied `array-key`) is rejected and the parameter falls back to mixed."
 ignore_errors = []

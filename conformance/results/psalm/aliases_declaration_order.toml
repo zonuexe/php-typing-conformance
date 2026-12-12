@@ -2,8 +2,10 @@ status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-aliases_declaration_order.php:61: Argument 1 of Conformance\\Tests\\AliasesDeclarationOrder\\Forward::takeUsers expects list<array{id: int, name: string}>, but list{array{id: 'x', name: 'a'}} provided [InvalidArgument]
-aliases_declaration_order.php:65: Argument 1 of Conformance\\Tests\\AliasesDeclarationOrder\\Reverse::takeUsers expects list<array{id: int, name: string}>, but list{array{id: 'x', name: 'a'}} provided [InvalidArgument]"""
+aliases_declaration_order.php:61: Argument 1 of Conformance\\Tests\\AliasesDeclarationOrder\\Forward::takeUsers expects list<array{id: int, name: string}>, but list{array{id: 'x', name: 'a'}} provided
+  offset [0]['id'] expects int, 'x' provided [InvalidArgument]
+aliases_declaration_order.php:65: Argument 1 of Conformance\\Tests\\AliasesDeclarationOrder\\Reverse::takeUsers expects list<array{id: int, name: string}>, but list{array{id: 'x', name: 'a'}} provided
+  offset [0]['id'] expects int, 'x' provided [InvalidArgument]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

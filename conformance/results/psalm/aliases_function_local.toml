@@ -2,8 +2,10 @@ status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-aliases_function_local.php:28: Argument 1 of Conformance\\Tests\\AliasesFunctionLocal\\render expects array{language: string, wrapLines: bool}, but array{language: 'php'} provided [InvalidArgument]
-aliases_function_local.php:45: Argument 1 of Conformance\\Tests\\AliasesFunctionLocal\\pin expects array{lat: float, lng: float}, but array{lat: float(35)} provided [InvalidArgument]"""
+aliases_function_local.php:28: Argument 1 of Conformance\\Tests\\AliasesFunctionLocal\\render expects array{language: string, wrapLines: bool}, but array{language: 'php'} provided
+  key 'wrapLines' is missing [InvalidArgument]
+aliases_function_local.php:45: Argument 1 of Conformance\\Tests\\AliasesFunctionLocal\\pin expects array{lat: float, lng: float}, but array{lat: float(35)} provided
+  key 'lng' is missing [InvalidArgument]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

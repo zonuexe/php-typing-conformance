@@ -5,7 +5,9 @@ output = """
 arrays_list_shape_destructuring.php:48: Argument 1 of Conformance\\Tests\\ArraysListShapeDestructuring\\takesInt expects int, but bool provided [InvalidArgument]
 arrays_list_shape_destructuring.php:49: Argument 1 of Conformance\\Tests\\ArraysListShapeDestructuring\\takesString expects string, but bool provided [InvalidArgument]
 arrays_list_shape_destructuring.php:50: Argument 1 of Conformance\\Tests\\ArraysListShapeDestructuring\\takesBool expects bool, but int provided [InvalidArgument]
-arrays_list_shape_destructuring.php:54: Argument 1 of Conformance\\Tests\\ArraysListShapeDestructuring\\inspectListShape expects list{bool, float, string, int}, but list{true, float(1.5), 2, 'x'} provided [InvalidArgument]"""
+arrays_list_shape_destructuring.php:54: Argument 1 of Conformance\\Tests\\ArraysListShapeDestructuring\\inspectListShape expects list{bool, float, string, int}, but list{true, float(1.5), 2, 'x'} provided
+  offset 2 expects string, 2 provided
+  offset 3 expects int, 'x' provided [InvalidArgument]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

@@ -1,9 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = ""
-errors_diff = """
-Line 39: Expected 1 error(s)
-Line 40: Expected 1 error(s)"""
+output = """
+constants_object_property_mutation.php:39: Cannot assign "bad" to property Settings::$timeout of type int — proven TypeError (strict mode) [type.property-mismatch]
+constants_object_property_mutation.php:40: Cannot modify readonly property Settings::$id — proven Error [readonly.reassigned]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

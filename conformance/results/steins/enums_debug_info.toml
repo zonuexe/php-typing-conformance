@@ -1,7 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = ""
-errors_diff = "Lines 36, 38: Expected error (tag return)"
+output = """
+enums_debug_info.php:36: the return of BrokenDebugInfo::__debugInfo() is an iterable with no value type — write `array<T>`, `T[]`, `list<T>` or an array shape [untyped.iterable-value]
+enums_debug_info.php:38: return "invalid" cannot become array (return type of BrokenDebugInfo::__debugInfo()) — proven TypeError (strict mode) [type.return-mismatch]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

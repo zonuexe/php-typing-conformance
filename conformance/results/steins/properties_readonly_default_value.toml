@@ -1,7 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = "properties_readonly_default_value.php:40: Cannot modify readonly property ReinitializedInConstructor::$timeout — proven Error [readonly.reassigned]"
-errors_diff = "Line 31: Expected 1 error(s)"
+output = """
+properties_readonly_default_value.php:31: default value "ten" of readonly property Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault::$limit cannot be int — PHP refuses the declaration at compile time, so the file cannot load [type.property-mismatch]
+properties_readonly_default_value.php:40: Cannot modify readonly property ReinitializedInConstructor::$timeout — proven Error [readonly.reassigned]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

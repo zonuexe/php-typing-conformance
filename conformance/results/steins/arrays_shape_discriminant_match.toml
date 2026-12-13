@@ -1,7 +1,9 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 3
-output = ""
+output = """
+arrays_shape_discriminant_match.php:46: offset 'cover_url' is outside the declared shape — $work is array{image_url: non-falsy-string, type: 'Illust'}, which cannot carry the key; reads null with "Undefined array key "cover_url"" [offset.undeclared]
+arrays_shape_discriminant_match.php:47: offset 'image_url' is outside the declared shape — $work is array{cover_url: non-falsy-string, type: 'Novel'}, which cannot carry the key; reads null with "Undefined array key "image_url"" [offset.undeclared]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

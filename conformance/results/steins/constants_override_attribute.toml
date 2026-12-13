@@ -1,9 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 5
-output = ""
-errors_diff = """
-Lines 33, 34: Expected error (tag missing)
-Lines 45, 46: Expected error (tag enum_missing)"""
+output = """
+constants_override_attribute.php:34: constant Conformance\\Tests\\ConstantsOverrideAttribute\\MissingParentConstant::OTHER carries #[\\Override] but no parent class or interface declares a constant OTHER — fatal when the class is loaded [override.no-parent-member]
+constants_override_attribute.php:45: enum case Conformance\\Tests\\ConstantsOverrideAttribute\\MissingEnumCaseOverride::UNKNOWN carries #[\\Override] but no parent class or interface declares a constant UNKNOWN — fatal when the class is loaded [override.no-parent-member]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

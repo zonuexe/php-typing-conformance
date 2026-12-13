@@ -1,15 +1,13 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = """
-phpdoc_advanced_fallback_callable_array.php:28: `callable-array` is not type vocabulary — a class name cannot contain `-`, so the name denotes nothing [phpdoc.unknown-vocabulary]
-phpdoc_advanced_fallback_callable_array.php:43: `callable-array` is not type vocabulary — a class name cannot contain `-`, so the name denotes nothing [phpdoc.unknown-vocabulary]"""
+output = "phpdoc_advanced_fallback_callable_array.php:59: argument [1, 2] to acceptsCallableArray() violates declared @param callable-array $value — declared contract violation [phpdoc.param-mismatch]"
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "unrecognized"
-enforcement = "none"
-enforced_lines = "0/2"
-unrecognized_lines = [28, 43]
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

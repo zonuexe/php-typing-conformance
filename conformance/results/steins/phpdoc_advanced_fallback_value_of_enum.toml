@@ -1,13 +1,13 @@
 status = "Falls back to mixed"
 conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = ""
+output = "phpdoc_advanced_fallback_value_of_enum.php:54: argument \"clubs\" to acceptsSuitValue() violates declared @param value-of<Suit> $value — declared contract violation [phpdoc.param-mismatch]"
 errors_diff = ""
 notes = "value-of<Suit> projects over the lowered operand (project_value_of); the enum class name lowers to ContractTy::Class(\"suit\"), which the projection's catch-all can't read a value set out of, so it floors to Opaque — enum backing values are not modeled as shape facts."
 ignore_errors = []
 recognition = "recognized"
-enforcement = "none"
-enforced_lines = "0/2"
+enforcement = "partial"
+enforced_lines = "1/2"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

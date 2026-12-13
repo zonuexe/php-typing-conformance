@@ -1,7 +1,9 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 5
-output = ""
-errors_diff = "Lines 50, 51: Expected error (tag missing)"
+output = """
+properties_override_attribute.php:50: property Conformance\\Tests\\PropertiesOverrideAttribute\\MissingParentProperty::$other carries #[\\Override] but no parent class or interface declares a property $other — fatal when the class is loaded [override.no-parent-member]
+properties_override_attribute.php:57: constant Conformance\\Tests\\PropertiesOverrideAttribute\\OverrideOnConstant::FLAG carries #[\\Override] but no parent class or interface declares a constant FLAG — fatal when the class is loaded [override.no-parent-member]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

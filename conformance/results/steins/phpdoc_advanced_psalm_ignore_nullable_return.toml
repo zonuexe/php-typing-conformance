@@ -1,13 +1,13 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 4
-output = ""
+output = "phpdoc_advanced_psalm_ignore_nullable_return.php:39: argument null to takesItem() cannot become Conformance\\Tests\\PhpdocAdvancedPsalmIgnoreNullableReturn\\Item $item — proven TypeError (strict mode) [type.argument-mismatch]"
 errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "none"
-enforced_lines = "0/1"
+enforcement = "enforced"
+enforced_lines = "1/1"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

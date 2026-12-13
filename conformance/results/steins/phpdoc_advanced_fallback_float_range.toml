@@ -1,13 +1,15 @@
 status = "Falls back to float"
 conformance_automated = "Pass"
 expected_diagnostic_count = 4
-output = ""
+output = """
+phpdoc_advanced_fallback_float_range.php:50: argument -0.1 to acceptsUnitInterval() violates declared @param float<0, 1.5> $value — declared contract violation [phpdoc.param-mismatch]
+phpdoc_advanced_fallback_float_range.php:51: argument 1.6 to acceptsUnitInterval() violates declared @param float<0, 1.5> $value — declared contract violation [phpdoc.param-mismatch]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
 enforcement = "partial"
-enforced_lines = "1/4"
+enforced_lines = "3/4"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

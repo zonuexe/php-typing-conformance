@@ -1,13 +1,13 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 7
-output = ""
+output = "regressions_nested_param_conditional.php:74: argument null (returned from $collection->find()) to takesCollection() cannot become Conformance\\Tests\\RegressionsNestedParamConditional\\Collection $collection — proven TypeError (strict mode) [type.argument-mismatch]"
 errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
 enforcement = "partial"
-enforced_lines = "2/3"
+enforced_lines = "1/3"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

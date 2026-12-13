@@ -4,21 +4,21 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3e64b85611d452b7c4a97795c49cfb11",
+    "content-hash": "aa5abea544dd03c9c8dd70e090407b42",
     "packages": [],
     "packages-dev": [
         {
             "name": "typedduck/steins",
-            "version": "v0.1.8",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rigortype/steins.git",
-                "reference": "76306a96da7dbfa6b97f4bfc083992ec519daefb"
+                "reference": "b9ae1f33298d5bd8ecba2d8b853624882d78b0d6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rigortype/steins/zipball/76306a96da7dbfa6b97f4bfc083992ec519daefb",
-                "reference": "76306a96da7dbfa6b97f4bfc083992ec519daefb",
+                "url": "https://api.github.com/repos/rigortype/steins/zipball/b9ae1f33298d5bd8ecba2d8b853624882d78b0d6",
+                "reference": "b9ae1f33298d5bd8ecba2d8b853624882d78b0d6",
                 "shasum": ""
             },
             "require": {
@@ -52,7 +52,8 @@
                 "issues": "https://github.com/rigortype/steins/issues",
                 "source": "https://github.com/rigortype/steins"
             },
-            "time": "2026-09-21T07:53:33+00:00"
+            "time": "2026-12-13T03:36:57+00:00",
+            "published-time": "2026-12-13T03:37:16+00:00"
         },
         {
             "name": "typedduck/steins-attributes",
@@ -99,7 +100,8 @@
                 "issues": "https://github.com/rigortype/steins/issues",
                 "source": "https://github.com/rigortype/steins-attributes"
             },
-            "time": "2026-07-25T09:51:53+00:00"
+            "time": "2026-07-25T09:51:53+00:00",
+            "published-time": "2026-07-25T09:58:19+00:00"
         }
     ],
     "aliases": [],
@@ -109,5 +111,5 @@
     "prefer-lowest": false,
     "platform": {},
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

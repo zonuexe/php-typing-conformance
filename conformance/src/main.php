@@ -164,7 +164,6 @@ $projectRoot = dirname($rootDir);
 $phpStanConfigPath = $rootDir . '/phpstan.dist.neon';
 $phpStanNoStrictConfigPath = $rootDir . '/phpstan-no-strict.neon';
 $psalmConfigPath = $rootDir . '/psalm.xml';
-$psalmNextConfigPath = $rootDir . '/psalm-next.xml';
 $punConfigPath = $rootDir . '/pun.toml';
 
 $loader = new TestGroupLoader();
@@ -216,12 +215,6 @@ $psalmChecker = new PsalmChecker(
     binaryPath: $projectRoot . '/vendor-bin/psalm/vendor/bin/psalm',
     configPath: $psalmConfigPath,
 );
-$psalmNextChecker = new PsalmChecker(
-    projectRoot: $projectRoot,
-    binaryPath: $projectRoot . '/vendor-bin/psalm-next/vendor/bin/psalm',
-    configPath: $psalmNextConfigPath,
-    toolName: 'psalm-next',
-);
 $intelephenseChecker = new IntelephenseChecker(
     nodeBinary: 'node',
     serverPath: $projectRoot . '/vendor-bin/intelephense/node_modules/intelephense/lib/intelephense.js',
@@ -255,7 +248,7 @@ $sonarQubeChecker = new SonarQubeChecker(
         : 'http://127.0.0.1:9000',
     token: (string) (getenv('SONAR_TOKEN') ?: ''),
 );
-$checkers = [$phanChecker, $phpStanChecker, $phpStanStrictChecker, $psalmChecker, $psalmNextChecker, $pzoomChecker, $magoChecker, $phpantomChecker, $punChecker, $mirChecker, $noVerifyChecker, $intelephenseChecker, $phpyChecker, $steinsChecker, $phpactorChecker];
+$checkers = [$phanChecker, $phpStanChecker, $phpStanStrictChecker, $psalmChecker, $pzoomChecker, $magoChecker, $phpantomChecker, $punChecker, $mirChecker, $noVerifyChecker, $intelephenseChecker, $phpyChecker, $steinsChecker, $phpactorChecker];
 
 // Optional `--tool NAME` / `--tool=NAME` filter: run and persist only the
 // selected checker(s), leaving every other tool's results untouched. Accepts a

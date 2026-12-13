@@ -1,7 +1,0 @@
-status = "Unknown"
-conformance_automated = "Pass"
-expected_diagnostic_count = 1
-output = "callables_return_type_mismatch.php:28: Argument 1 of Conformance\\Tests\\CallablesReturnTypeMismatch\\takesStringCallback expects callable[impure](int):string, but Closure[pure](int):int provided [InvalidArgument]"
-errors_diff = ""
-notes = ""
-ignore_errors = []

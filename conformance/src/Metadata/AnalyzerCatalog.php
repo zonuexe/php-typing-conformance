@@ -56,18 +56,10 @@ final class AnalyzerCatalog
      * not an analyzer of their own: the same binary, so the same version
      * banner and the same releases.
      *
-     * psalm-next is a second, separately installed Psalm — the 7.x line,
-     * currently 7.27.0 — so it has its own version banner, but it is
-     * still the same project: the reference table and the release table
-     * describe Psalm once. The matrix column is 6.x; the header names 7.x
-     * on a second line, cells tag where the two diverge, and the detail
-     * pages give 7.x a row of its own.
-     *
      * @var array<string, string>
      */
     private const CONFIGURATIONS = [
         'phpstan-strict' => 'phpstan',
-        'psalm-next' => 'psalm',
     ];
 
     /** @var array<string, AnalyzerMetadata> */
@@ -136,9 +128,9 @@ final class AnalyzerCatalog
 
     /**
      * True for a result directory that is one analyzer under another
-     * configuration (phpstan-strict, psalm-next) rather than a column of its
-     * own. The index matrix does not give such a row a column; the detail
-     * pages still show it (psalm-next as "psalm 7").
+     * configuration (phpstan-strict) rather than a column of its own.
+     * The index matrix does not give such a row a column; the detail
+     * pages still show it.
      */
     public function isConfiguration(string $tool): bool
     {

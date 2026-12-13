@@ -9,8 +9,7 @@ use DOMDocument;
 use RuntimeException;
 
 /**
- * Adapter for Psalm (https://psalm.dev/), used for both the 6.x matrix column
- * and the `psalm-next` installation that tracks the 7.x line.
+ * Adapter for Psalm (https://psalm.dev/).
  *
  * The corpus is analysed in a single whole-project run rather than one
  * invocation per test file. That is not an optimisation bolted on afterwards:
@@ -24,7 +23,7 @@ use RuntimeException;
  * property is never written — so Psalm reports architecture and annotation nags
  * that per-file mode structurally could not. Those are suppressed in the config
  * rather than absorbed here; see the `<issueHandlers>` comments in
- * `psalm.xml` / `psalm-next.xml` for which ones and why. With them suppressed
+ * `psalm.xml` for which ones and why. With them suppressed
  * the batch verdict is byte-identical to the per-file verdict it replaces.
  *
  * Support files need no special handling: they live in `tests/` alongside the

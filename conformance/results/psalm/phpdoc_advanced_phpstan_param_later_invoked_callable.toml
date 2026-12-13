@@ -1,19 +1,13 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = """
-phpdoc_advanced_phpstan_param_later_invoked_callable.php:49: Detected tainted HTML [TaintedHtml]
-phpdoc_advanced_phpstan_param_later_invoked_callable.php:49: Detected tainted text with possible quotes [TaintedTextWithQuotes]
-phpdoc_advanced_phpstan_param_later_invoked_callable.php:57: Detected tainted HTML [TaintedHtml]
-phpdoc_advanced_phpstan_param_later_invoked_callable.php:57: Detected tainted text with possible quotes [TaintedTextWithQuotes]"""
-errors_diff = """
-Line 49: Unexpected errors ["Detected tainted HTML [TaintedHtml]","Detected tainted text with possible quotes [TaintedTextWithQuotes]"]
-Line 57: Unexpected errors ["Detected tainted HTML [TaintedHtml]","Detected tainted text with possible quotes [TaintedTextWithQuotes]"]"""
+output = ""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
 enforcement = "none"
 enforced_lines = "0/1"
 unrecognized_lines = []
-false_positive_lines = [49, 57]
+false_positive_lines = []
 over_rejected_lines = []

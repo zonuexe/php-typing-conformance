@@ -190,24 +190,10 @@ Current checker columns in the report, in display order:
 - `noverify`
 - `steins`
 
-`psalm-next` is a second Psalm installation running the 7.x line
-(`vendor-bin/psalm-next`, currently 7.27.0) through the same adapter
-and config. It is a configuration of `psalm` for the metadata and release
-tables, and the evaluator makes `// E<psalm>` expectations apply to it too —
-where the 7.x line diverges, that shows up as a missed or unexpected
-diagnostic rather than a marker the column never saw. It is not a column of
-the index matrix: the psalm column is 6.x, the header names 7.x on a second
-line (`6.21.4` / `7.27.0`), cells tag `(7 Pass)` / `(7≠)` where the two
-diverge, and the detail pages carry a `psalm 7` row. Only the CLI is
-measured; there is no LSP probe for the 7.x line.
 The 7.x-only purity findings (`MissingPureAnnotation`,
-`MissingAbstractPureAnnotation`) are suppressed in
-`conformance/psalm-next.xml` — a copy of `psalm.xml` with the 7.x-only
-handlers, since Psalm 6's schema rejects the elements — because the corpus
-does not test mutation-free annotations. From 7.0.0-rc2, `TaintedHtml` and
-`TaintedTextWithQuotes` are suppressed there too: exception messages are
-taint sources even without `--taint-analysis`, and the corpus does not
-measure taint.
+`MissingAbstractPureAnnotation`) and `TaintedHtml` /
+`TaintedTextWithQuotes` are suppressed in `conformance/psalm.xml` because
+the corpus does not test mutation-free annotations or taint.
 
 `qodana` is a licensed PhpStorm, measured the same way as the other columns:
 a full `php conformance/src/main.php` (and `--tool=qodana`) runs
@@ -266,8 +252,7 @@ reports parse noise instead of the type behavior under test.
 | Tool | Where |
 | --- | --- |
 | PHPStan | `phpVersion: 80600` in both `.neon` files |
-| Psalm 7 (`psalm-next`) | `phpVersion="8.6"` in `conformance/psalm-next.xml` |
-| Psalm 6, pzoom | `phpVersion="8.5"` in `conformance/psalm.xml` (Psalm 6 maxes out at 8.5) |
+| Psalm, pzoom | `phpVersion="8.6"` in `conformance/psalm.xml` |
 | Phan | `--target-php-version 8.5` (highest explicit target Phan accepts) |
 | Mago | `--php-version 8.6` (global flag, before `analyze`) |
 | mir | `--php-version 8.6` |

@@ -1,11 +1,8 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = """
-phpdoc_advanced_psalm_assert_this_method.php:46: Detected tainted HTML [TaintedHtml]
-phpdoc_advanced_psalm_assert_this_method.php:46: Detected tainted text with possible quotes [TaintedTextWithQuotes]
-phpdoc_advanced_psalm_assert_this_method.php:48: Exception does not contain null [TypeDoesNotContainNull]"""
-errors_diff = "Line 46: Expected valid value to be accepted, got [\"Detected tainted HTML [TaintedHtml]\",\"Detected tainted text with possible quotes [TaintedTextWithQuotes]\"]"
+output = "phpdoc_advanced_psalm_assert_this_method.php:48: Exception does not contain null [TypeDoesNotContainNull]"
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"

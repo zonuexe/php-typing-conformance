@@ -1,9 +1,0 @@
-status = "Unknown"
-conformance_automated = "Pass"
-expected_diagnostic_count = 1
-output = """
-callables_array_callable_invocation.php:39: Argument 1 of echo cannot be mixed, expecting string [MixedArgument]
-callables_array_callable_invocation.php:39: Method Conformance\\Tests\\CallablesArrayCallableInvocation\\User::missing does not exist [UndefinedMethod]"""
-errors_diff = ""
-notes = ""
-ignore_errors = []

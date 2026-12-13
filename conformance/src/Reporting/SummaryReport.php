@@ -111,9 +111,18 @@ final class SummaryReport
         ));
 
         $updatedAt = $this->resultsUpdate->recorded();
+        $tools = array_values(array_filter(
+            $tools,
+            fn (string $tool): bool => !$this->analyzers->isConfiguration($tool),
+        ));
+        $toolLabels = [];
+        foreach ($tools as $tool) {
+            $toolLabels[$tool] = $this->toolLabel($tool);
+        }
 
         $body = $this->render('index.phtml', [
             'updatedAt' => $updatedAt,
+            'toolLabels' => $toolLabels,
             'legend' => $this->render('legend.phtml'),
             'soundnessMatrix' => $this->renderMatrix($resultsRoot, $testGroups, $soundnessCases, $tools, false),
             'styleMatrix' => $styleCases === []
@@ -146,14 +155,7 @@ final class SummaryReport
     ): string {
         $toolColumns = [];
         foreach ($tools as $tool) {
-            // Configurations (phpstan-strict, psalm-next) are not columns of
-            // their own; their data rides in the base column's cell and on
-            // the detail pages.
-            if ($this->analyzers->isConfiguration($tool)) {
-                continue;
-            }
-
-            $toolColumns[] = [
+            $toolColumns[$tool] = [
                 'name' => $this->toolLabel($tool),
                 // psalm-next is a different binary, so the header names 7.x
                 // under the 6.x version. phpstan-strict is the same binary
@@ -222,7 +224,7 @@ final class SummaryReport
      *
      * @param list<TestCase> $cases
      * @param list<string> $tools
-     * @return list<array{id: string, href: string, titleHtml: string, cells: list<array{class: string, html: string, notes: string}>}>
+     * @return list<array{id: string, href: string, titleHtml: string, cells: array<string, array{class: string, html: string, notes: string}>}>
      */
     private function matrixRows(
         string $resultsRoot,
@@ -257,7 +259,7 @@ final class SummaryReport
                     $cell .= $this->falsePositiveSuffix($result);
                 }
 
-                $cells[] = [
+                $cells[$tool] = [
                     'class' => $class,
                     'html' => $cell,
                     'notes' => trim((string) ($result['notes'] ?? '')),
@@ -302,9 +304,8 @@ final class SummaryReport
         ?TestGroup $group,
         array $tools,
     ): string {
-        // The detail pages show the configurations too — psalm 7 sits
-        // under psalm, phpstan-strict under phpstan — even though the
-        // index matrix folds both into the base column.
+        // The detail pages show the configurations too — phpstan-strict under
+        // phpstan — even though the index matrix folds it into the base column.
         $expanded = [];
         foreach ($tools as $tool) {
             $expanded[] = $tool;
@@ -340,14 +341,11 @@ final class SummaryReport
                     ];
                 }
             } elseif ($tool === 'psalm') {
-                // The 7.x line has its own row on this page, so the 6.x cell
-                // only carries the pzoom tag.
                 [, , $suffix, $pzoomDiffers] = $this->psalmMerged(
                     $resultsRoot,
                     $testCase->name,
                     $result,
                     false,
-                    includeSeven: false,
                 );
                 $status = htmlspecialchars($display) . $suffix;
                 if ($pzoomDiffers) {
@@ -408,7 +406,7 @@ final class SummaryReport
             // Detail pages sit one directory deeper than the index.
             'stylesheet' => ($isDetail ? '../' : '') . self::STYLESHEET_FILE,
             'body' => $body,
-            'script' => $isDetail ? $this->render('highlight.phtml') : '',
+            'script' => $this->render($isDetail ? 'highlight.phtml' : 'column-filter.phtml'),
         ]);
     }
 
@@ -904,12 +902,11 @@ final class SummaryReport
     }
 
     /**
-     * Fold psalm-next and pzoom into the psalm cell. 6.x drives the status.
-     * The 7.x line is tagged where it answers differently; pzoom is tagged
-     * where it flags a different set of lines. Neither tag changes the cell
-     * colour.
+     * Fold pzoom into the psalm cell. Psalm drives the status; pzoom is
+     * tagged where it flags a different set of lines. Neither tag changes
+     * the cell colour.
      *
-     * @param array<string, mixed> $result psalm (6.x) result
+     * @param array<string, mixed> $result psalm result
      * @return array{0: string, 1: string, 2: string, 3: bool} [display, cssClass, suffix, pzoomDiffers]
      */
     private function psalmMerged(
@@ -917,13 +914,11 @@ final class SummaryReport
         string $testName,
         array $result,
         bool $style,
-        bool $includeSeven = true,
     ): array {
         $pzoom = $this->loadResult($resultsRoot, 'pzoom', $testName);
-        $seven = $this->loadResult($resultsRoot, 'psalm-next', $testName);
         [$display, $class] = $style ? $this->styleStatusOf($result) : $this->statusOf($result);
 
-        $suffix = $includeSeven ? $this->psalmSevenTag($result, $seven, $style) : '';
+        $suffix = '';
 
         $pzoomDiffers = $pzoom !== []
             && $this->diagnosticLineSet($result) !== $this->diagnosticLineSet($pzoom);
@@ -935,69 +930,12 @@ final class SummaryReport
     }
 
     /**
-     * Tag for a 6.x cell when 7.x answers differently.
-     *
-     * A short 7.x label (`Pass`, `Enforced`, …) is spelled out as `(7 Pass)`.
-     * Longer labels and same-verdict line-set diffs are `(7≠)`, with the 7.x
-     * wording in the title.
-     *
-     * @param array<string, mixed> $six
-     * @param array<string, mixed> $seven
-     */
-    private function psalmSevenTag(array $six, array $seven, bool $style): string
-    {
-        if ($seven === []) {
-            return '';
-        }
-
-        [$sixDisplay] = $style ? $this->styleStatusOf($six) : $this->statusOf($six);
-        [$sevenDisplay] = $style ? $this->styleStatusOf($seven) : $this->statusOf($seven);
-
-        if ($sixDisplay !== $sevenDisplay) {
-            $title = htmlspecialchars('7.x: ' . $sevenDisplay);
-            if ($this->isShortPsalmSevenLabel($sevenDisplay)) {
-                return sprintf(
-                    ' <small title="%s">(7 %s)</small>',
-                    $title,
-                    htmlspecialchars($sevenDisplay),
-                );
-            }
-
-            return sprintf(' <small title="%s">(7&ne;)</small>', $title);
-        }
-
-        if ($this->diagnosticLineSet($six) !== $this->diagnosticLineSet($seven)) {
-            return ' <small title="7.x flags a different set of lines">(7&ne;)</small>';
-        }
-
-        return '';
-    }
-
-    /**
-     * Labels short enough to sit in a `(7 …)` tag without wrapping the cell.
-     */
-    private function isShortPsalmSevenLabel(string $display): bool
-    {
-        return in_array($display, [
-            'Pass',
-            'Fail',
-            'Enforced',
-            'Unrecognized',
-            'Incidental',
-            'Reported',
-            '—',
-        ], true);
-    }
-
-    /**
-     * What the report prints for a tool name. Runner directories stay
-     * `psalm-next`; the screen says `Psalm 7`.
+     * What the report prints for a tool name.
      */
     private function toolLabel(string $tool): string
     {
         return match ($tool) {
             'phpstan-strict' => 'PHPStan (strict)',
-            'psalm-next' => 'Psalm 7',
             default => $this->analyzers->find($tool)?->name() ?? $tool,
         };
     }

@@ -1,17 +1,11 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 4
 output = """
-callables_partial_function_application.php:32: Partial function application requires PHP 8.6 [ParseError]
 callables_partial_function_application.php:34: Argument 1 expects int, but 'bad' provided [InvalidArgument]
 callables_partial_function_application.php:35: Argument 1 of Conformance\\Tests\\CallablesPartialFunctionApplication\\takesInt expects int, but string provided [InvalidArgument]
-callables_partial_function_application.php:37: Partial function application requires PHP 8.6 [ParseError]
 callables_partial_function_application.php:39: Argument 1 expects int, but 'bad' provided [InvalidArgument]
-callables_partial_function_application.php:41: Partial function application requires PHP 8.6 [ParseError]
 callables_partial_function_application.php:43: Argument 1 expects string, but 123 provided [InvalidArgument]"""
-errors_diff = """
-Line 32: Unexpected errors ["Partial function application requires PHP 8.6 [ParseError]"]
-Line 37: Unexpected errors ["Partial function application requires PHP 8.6 [ParseError]"]
-Line 41: Unexpected errors ["Partial function application requires PHP 8.6 [ParseError]"]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

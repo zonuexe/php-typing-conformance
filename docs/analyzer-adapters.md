@@ -99,8 +99,7 @@ see [the README](../README.md) for the policy and
 | Tool | Knob | Where it is set |
 | --- | --- | --- |
 | PHPStan | `phpVersion: 80600` | `conformance/phpstan.dist.neon`, `conformance/phpstan-no-strict.neon` |
-| Psalm 7 (`psalm-next`) | `phpVersion="8.6"` | `conformance/psalm-next.xml` |
-| Psalm 6 | `phpVersion="8.5"` | `conformance/psalm.xml` (Psalm 6 maxes out at 8.5) |
+| Psalm | `phpVersion="8.6"` | `conformance/psalm.xml` |
 | pzoom | same attribute | reads Psalm's config |
 | Phan | `--target-php-version 8.5` | `PhanChecker` (highest explicit target Phan accepts) |
 | Mago | `--php-version 8.6` | `MagoChecker` (global flag, before `analyze`) |
@@ -151,23 +150,6 @@ CI produces, and the diff reads as a version change that never happened.
 `--output-format=json` with `--config`; issues are matched on `file_path` and
 keyed by `line_from`, formatted as `message [IssueType]`. Exit code 2 means
 issues were found and is treated as success.
-
-### psalm-next — the 7.x line, folded into the psalm column
-
-A second Psalm installation (`vendor-bin/psalm-next`, currently
-`7.27.0`) run through the same adapter with a config of its own
-(`conformance/psalm-next.xml` — a copy of `psalm.xml` plus the 7.x-only
-purity and taint suppresses, which Psalm 6's schema rejects). It is a configuration
-of the psalm column's metadata: the reference and release tables describe
-Psalm once. The index matrix does not give 7.x a column of its own: the
-column is 6.x, the header names 7.x on a second line (`6.21.4` /
-`7.27.0`), cells tag `(7 Pass)` / `(7≠)` where the two diverge, and the
-detail pages show a `psalm 7` row. Only the CLI is measured — no LSP probe
-for the 7.x line. The 7.x-only purity findings
-(`MissingPureAnnotation`, `MissingAbstractPureAnnotation`) are suppressed
-in `psalm-next.xml`; and the version banner reads `Psalm 7.27.0@…`,
-which the version pattern still parses with a prerelease suffix so a
-future `7.0.0-rcN` would link to the tag that exists.
 
 ### pzoom — a Psalm port folded into Psalm's column
 

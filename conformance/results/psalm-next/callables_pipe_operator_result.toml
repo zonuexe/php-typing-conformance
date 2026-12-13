@@ -1,9 +1,0 @@
-status = "Unknown"
-conformance_automated = "Pass"
-expected_diagnostic_count = 1
-output = """
-callables_pipe_operator_result.php:40: Argument 1 of echo cannot be mixed, expecting string [MixedArgument]
-callables_pipe_operator_result.php:40: Method Conformance\\Tests\\CallablesPipeOperatorResult\\Slug::missing does not exist [UndefinedMethod]"""
-errors_diff = ""
-notes = ""
-ignore_errors = []

@@ -1,14 +1,10 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 5
 output = """
 constants_override_attribute.php:22: Class constant "Conformance\\Tests\\ConstantsOverrideAttribute\\HasCode::FLAG" should have a declared type. [MissingClassConstType]
-constants_override_attribute.php:27: Attribute Override cannot be used on a class constant [InvalidAttribute]
-constants_override_attribute.php:33: Attribute Override cannot be used on a class constant [InvalidAttribute]
-constants_override_attribute.php:39: Attribute Override cannot be used on a class constant [InvalidAttribute]
-constants_override_attribute.php:45: Attribute Override cannot be used on a class constant [InvalidAttribute]"""
-errors_diff = """
-Line 27: Unexpected errors ["Attribute Override cannot be used on a class constant [InvalidAttribute]"]
-Line 39: Unexpected errors ["Attribute Override cannot be used on a class constant [InvalidAttribute]"]"""
+constants_override_attribute.php:33: Class constant Conformance\\Tests\\ConstantsOverrideAttribute\\MissingParentConstant::OTHER does not match any parent constant [InvalidOverride]
+constants_override_attribute.php:45: Enum case Conformance\\Tests\\ConstantsOverrideAttribute\\MissingEnumCaseOverride::UNKNOWN does not match any parent constant [InvalidOverride]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []

@@ -1,6 +1,6 @@
 tool = "psalm"
-version = "Psalm 7.38.0@92c88e6430b351e5e249fffc79402327257016ec"
-server_info = "Psalm Language Server 7.38.0@92c88e6430b351e5e249fffc79402327257016ec"
+version = "Psalm 7.42.0@deecc8e86e48a33d1e9f6ac199041085344def1d"
+server_info = "Psalm Language Server 7.42.0@deecc8e86e48a33d1e9f6ac199041085344def1d"
 dynamic_registrations = []
 raw_capabilities = "{\"textDocumentSync\":{\"openClose\":true,\"change\":1,\"save\":{\"includeText\":true}},\"hoverProvider\":true,\"completionProvider\":{\"resolveProvider\":false,\"triggerCharacters\":[\"$\",\">\",\":\",\"[\",\"(\",\",\",\" \"]},\"signatureHelpProvider\":{\"triggerCharacters\":[\"(\",\",\"]},\"definitionProvider\":true,\"referencesProvider\":false,\"documentHighlightProvider\":false,\"documentSymbolProvider\":true,\"workspaceSymbolProvider\":false}"
 navigation_corpus = "psy/psysh@0e8ec1af5990"
@@ -128,7 +128,7 @@ probe = "skipped"
 [hover.native-return]
 feature = "Native return type"
 expected = "int"
-shown = "```php\n<?php declare(strict_types=1);\nint<1, max>\n```"
+shown = "```php\n<?php declare(strict_types=1);\n7\n```"
 verdict = "precise"
 
 [hover.narrowed-union]
@@ -188,8 +188,8 @@ verdict = "precise"
 [hover.pipe-result]
 feature = "PHP 8.5 pipe operator result"
 expected = "int"
-shown = "```php\n<?php declare(strict_types=1);\nint<1, max>\n```"
-verdict = "precise"
+shown = "```php\n<?php declare(strict_types=1);\n5\n```"
+verdict = "other"
 
 [hover.inferred-return]
 feature = "Return type inferred from an untyped body"

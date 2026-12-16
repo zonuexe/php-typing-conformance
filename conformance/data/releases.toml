@@ -30,8 +30,8 @@ version = "6.0.11"
 date = "2026-10-15"
 
 [psalm]
-version = "7.38.0"
-date = "2026-12-13"
+version = "7.42.0"
+date = "2026-12-16"
 
 [phpstan]
 version = "2.4.0"
@@ -54,8 +54,8 @@ version = "263.8311.189"
 date = "2026-12-04"
 
 [mago]
-version = "1.66.2"
-date = "2026-12-13"
+version = "1.66.3"
+date = "2026-12-14"
 
 [phpy]
 version = "1.0.19629"
@@ -78,8 +78,8 @@ version = "0.2.0"
 date = "2026-12-13"
 
 [pun]
-version = "0.4.11"
-date = "2026-12-12"
+version = "0.4.12"
+date = "2026-12-14"
 
 [typephp]
 version = "0.15.3"
@@ -88,8 +88,8 @@ date = "2026-12-12"
 # Language servers.
 
 [devsense-php-ls]
-version = "1.0.19629"
-date = "2026-12-10"
+version = "1.0.19651"
+date = "2026-12-14"
 
 [php-lsp]
 version = "0.34.0"

@@ -1,7 +1,9 @@
 status = "Unknown"
-conformance_automated = "Pass"
+conformance_automated = "Fail"
 expected_diagnostic_count = 10
-output = "regressions_trait_property_type_conflict.php:22: Conformance\\Tests\\RegressionsTraitPropertyTypeConflict\\Composed has an uninitialized property Conformance\\Tests\\RegressionsTraitPropertyTypeConflict\\LeftTrait::$prop, but no constructor [MissingConstructor]"
-errors_diff = ""
+output = """
+regressions_trait_property_type_conflict.php:22: Conformance\\Tests\\RegressionsTraitPropertyTypeConflict\\Composed has an uninitialized property Conformance\\Tests\\RegressionsTraitPropertyTypeConflict\\LeftTrait::$prop, but no constructor [MissingConstructor]
+regressions_trait_property_type_conflict.php:30: Conformance\\Tests\\RegressionsTraitPropertyTypeConflict\\LeftTrait and Conformance\\Tests\\RegressionsTraitPropertyTypeConflict\\RightTrait define the same property ($prop) in the composition of Conformance\\Tests\\RegressionsTraitPropertyTypeConflict\\Composed, with a different type [DuplicateProperty]"""
+errors_diff = "Lines 22, 27, 30, 32, 33: Expected exactly one error (tag conflict)"
 notes = ""
 ignore_errors = []

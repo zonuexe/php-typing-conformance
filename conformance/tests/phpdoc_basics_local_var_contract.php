@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocBasicsLocalVarContract;
 
 /**
- * Local `@var` annotations as assignment contracts (non-recommended pattern).
+ * `@var` type contracts on local variables
  *
  * Inline `@var T $x` annotations are widely discouraged as type
  * contracts: in static analysis they often act as unchecked overrides rather

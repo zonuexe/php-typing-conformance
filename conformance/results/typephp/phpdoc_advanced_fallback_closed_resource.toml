@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_advanced_fallback_closed_resource.php:35: Conformance\\Tests\\PhpdocAdvancedFallbackClosedResource\\acceptsClosedResource(): Argument $value must be of type closed-resource, string 'not a resource' given
+phpdoc_advanced_fallback_closed_resource.php:41: Conformance\\Tests\\PhpdocAdvancedFallbackClosedResource\\acceptsClosedResource(): Argument $value must be of type closed-resource, resource (stream) given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

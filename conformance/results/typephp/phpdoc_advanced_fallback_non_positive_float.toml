@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 1
+output = "phpdoc_advanced_fallback_non_positive_float.php:49: Conformance\\Tests\\PhpdocAdvancedFallbackNonPositiveFloat\\acceptsNonPositiveFloat(): Argument $value must be of type non-positive-float, float (0.1) given"
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

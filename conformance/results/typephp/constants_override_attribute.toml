@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 5
+output = ""
+errors_diff = """
+Lines 33, 34: Expected error (tag missing)
+Lines 45, 46: Expected error (tag enum_missing)"""
+notes = ""
+ignore_errors = []

@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 3
+output = """
+phpdoc_advanced_phpstan_call_site_contravariant.php:141: Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\takesContravariant(): Argument $collection expects Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Collection<contravariant Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Dog>, but Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Collection<null> was given
+phpdoc_advanced_phpstan_call_site_contravariant.php:142: Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\takesContravariant(): Argument $collection expects Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Collection<contravariant Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Dog>, but Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Collection<Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Cat> was given
+phpdoc_advanced_phpstan_call_site_contravariant.php:148: Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\takesInvariant(): Argument $collection expects Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Collection<invariant Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Dog>, but Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Collection<Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteContravariant\\Animal> was given"""
+errors_diff = "Line 141: Expected valid value to be accepted, got [\"Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteContravariant\\\\takesContravariant(): Argument $collection expects Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteContravariant\\\\Collection<contravariant Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteContravariant\\\\Dog>, but Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteContravariant\\\\Collection<null> was given\"]"
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = [141]

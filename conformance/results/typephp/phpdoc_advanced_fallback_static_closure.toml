@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = "phpdoc_advanced_fallback_static_closure.php:48: Conformance\\Tests\\PhpdocAdvancedFallbackStaticClosure\\acceptsStaticClosure(): Argument $value must be of type static-closure, string 'strlen' given"
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

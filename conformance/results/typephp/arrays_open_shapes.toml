@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 5
+output = """
+arrays_open_shapes.php:33: Conformance\\Tests\\ArraysOpenShapes\\inspectOpenArrayShape(): Argument $options is missing required key 'name'
+arrays_open_shapes.php:51: Conformance\\Tests\\ArraysOpenShapes\\inspectOpenListShape(): Argument $values['0'] must be of type string, int (1) given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "2/5"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

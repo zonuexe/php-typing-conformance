@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 5
+output = """
+phpdoc_advanced_fallback_array_key.php:58: Conformance\\Tests\\PhpdocAdvancedFallbackArrayKey\\acceptsArrayKey(): Argument $value must be of type array-key, float (1.5) given
+phpdoc_advanced_fallback_array_key.php:59: Conformance\\Tests\\PhpdocAdvancedFallbackArrayKey\\acceptsArrayKey(): Argument $value must be of type array-key, bool (true) given
+phpdoc_advanced_fallback_array_key.php:60: Conformance\\Tests\\PhpdocAdvancedFallbackArrayKey\\acceptsArrayKey(): Argument $value must be of type array-key, null given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "3/5"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

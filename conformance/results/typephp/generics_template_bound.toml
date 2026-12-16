@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 1
+output = "generics_template_bound.php:56: Conformance\\Tests\\GenericsTemplateBound\\NamedBox::__construct(): Argument $value (template T) must be of type Conformance\\Tests\\GenericsTemplateBound\\HasName, Conformance\\Tests\\GenericsTemplateBound\\AnonymousUser given"
+errors_diff = ""
+notes = ""
+ignore_errors = []

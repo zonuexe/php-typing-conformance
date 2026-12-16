@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_advanced_fallback_key_of.php:47: Conformance\\Tests\\PhpdocAdvancedFallbackKeyOf\\acceptsShapeKey(): Argument $key must be a key of the specified array shape, string 'missing' given
+phpdoc_advanced_fallback_key_of.php:51: Conformance\\Tests\\PhpdocAdvancedFallbackKeyOf\\acceptsShapeKey(): Argument $key must be a key of the specified array shape, zero int (0) given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

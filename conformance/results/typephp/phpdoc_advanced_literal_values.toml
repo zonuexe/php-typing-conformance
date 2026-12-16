@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = """
+phpdoc_advanced_literal_values.php:48: Conformance\\Tests\\PhpdocAdvancedLiteralValues\\takesLiteralFloat(): Argument $value must be literal 1.5, float (2.5) given
+phpdoc_advanced_literal_values.php:49: Conformance\\Tests\\PhpdocAdvancedLiteralValues\\takesActiveStatus(): Argument $value must be literal Conformance\\Tests\\PhpdocAdvancedLiteralValues\\Status::ACTIVE, string 'inactive' given
+phpdoc_advanced_literal_values.php:50: Conformance\\Tests\\PhpdocAdvancedLiteralValues\\takesAnyStatus(): Argument $value must be a valid constant matching Conformance\\Tests\\PhpdocAdvancedLiteralValues\\Status::*, string 'unknown' given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "3/3"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

@@ -1,0 +1,17 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 3
+output = """
+phpdoc_advanced_phpstan_call_site_covariant.php:122: Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\takesCovariant(): Argument $animals expects Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Collection<covariant Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Animal>, but Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Collection<null> was given
+phpdoc_advanced_phpstan_call_site_covariant.php:123: Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Collection::add(): Argument $item (template T = Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Cat) must be of type Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Cat, Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Dog given
+phpdoc_advanced_phpstan_call_site_covariant.php:123: Property Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Collection::$item must be of type Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Cat, Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Dog given
+phpdoc_advanced_phpstan_call_site_covariant.php:127: Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\takesInvariant(): Argument $animals expects Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Collection<invariant Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Animal>, but Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Collection<Conformance\\Tests\\PhpdocAdvancedPhpstanCallSiteCovariant\\Cat> was given"""
+errors_diff = "Line 123: Expected valid value to be accepted, got [\"Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteCovariant\\\\Collection::add(): Argument $item (template T = Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteCovariant\\\\Cat) must be of type Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteCovariant\\\\Cat, Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteCovariant\\\\Dog given\",\"Property Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteCovariant\\\\Collection::$item must be of type Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteCovariant\\\\Cat, Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanCallSiteCovariant\\\\Dog given\"]"
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

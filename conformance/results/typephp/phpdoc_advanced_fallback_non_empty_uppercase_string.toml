@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_advanced_fallback_non_empty_uppercase_string.php:47: Conformance\\Tests\\PhpdocAdvancedFallbackNonEmptyUppercaseString\\acceptsNonEmptyUppercaseString(): Argument $value must be of type non-empty-uppercase-string, empty string ('') given
+phpdoc_advanced_fallback_non_empty_uppercase_string.php:50: Conformance\\Tests\\PhpdocAdvancedFallbackNonEmptyUppercaseString\\acceptsNonEmptyUppercaseString(): Argument $value must be of type non-empty-uppercase-string, string 'abc' given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

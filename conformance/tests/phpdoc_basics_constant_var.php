@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Conformance\Tests\PhpdocBasicsConstantVar;
 
 /**
- * `@var` type contracts on class constants and namespaced constants.
+ * `@var` type contracts on constants
  *
  * When a constant declaration carries a `@var` PHPDoc annotation, analyzers
  * (and runtime enforcers that instrument constant declarations) can check

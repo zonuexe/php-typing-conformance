@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_advanced_fallback_value_of_enum.php:54: Conformance\\Tests\\PhpdocAdvancedFallbackValueOfEnum\\acceptsSuitValue(): Argument $value must be a value of enum Conformance\\Tests\\PhpdocAdvancedFallbackValueOfEnum\\Suit, string 'clubs' given
+phpdoc_advanced_fallback_value_of_enum.php:58: Conformance\\Tests\\PhpdocAdvancedFallbackValueOfEnum\\acceptsSuitValue(): Argument $value must be a value of enum Conformance\\Tests\\PhpdocAdvancedFallbackValueOfEnum\\Suit, Conformance\\Tests\\PhpdocAdvancedFallbackValueOfEnum\\Suit given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

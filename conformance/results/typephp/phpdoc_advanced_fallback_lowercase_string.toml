@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_advanced_fallback_lowercase_string.php:49: Conformance\\Tests\\PhpdocAdvancedFallbackLowercaseString\\acceptsLowercaseString(): Argument $value must be of type lowercase-string, string 'ABC' given
+phpdoc_advanced_fallback_lowercase_string.php:52: Conformance\\Tests\\PhpdocAdvancedFallbackLowercaseString\\acceptsLowercaseString(): Argument $value must be of type lowercase-string, string 'abC' given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

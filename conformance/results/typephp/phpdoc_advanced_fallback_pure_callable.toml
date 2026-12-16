@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = "phpdoc_advanced_fallback_pure_callable.php:61: Conformance\\Tests\\PhpdocAdvancedFallbackPureCallable\\acceptsPureCallable(): Argument $value must be of type pure-callable, int (1) given"
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/3"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

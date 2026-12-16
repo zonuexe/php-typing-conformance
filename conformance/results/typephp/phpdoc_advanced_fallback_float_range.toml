@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 4
+output = """
+phpdoc_advanced_fallback_float_range.php:50: Conformance\\Tests\\PhpdocAdvancedFallbackFloatRange\\acceptsUnitInterval(): Argument $value must be >= 0, -0.1 given
+phpdoc_advanced_fallback_float_range.php:51: Conformance\\Tests\\PhpdocAdvancedFallbackFloatRange\\acceptsUnitInterval(): Argument $value must be <= 1.5, 1.6 given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "3/4"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

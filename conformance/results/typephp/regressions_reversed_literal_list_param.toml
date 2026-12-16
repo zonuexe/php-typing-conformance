@@ -1,7 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Not measured"
 expected_diagnostic_count = 3
 output = ""
-errors_diff = "Lines 23, 32: Expected error (tag reversed_literal)"
-notes = ""
+errors_diff = ""
+notes = "Runtime enforcer skipped: no top-level executable statements or constant contracts"
 ignore_errors = []

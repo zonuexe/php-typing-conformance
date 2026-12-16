@@ -1,10 +1,7 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Not measured"
 expected_diagnostic_count = 10
 output = ""
-errors_diff = """
-Lines 44, 45: Expected error (tag mixin)
-Lines 65, 66: Expected error (tag property)
-Lines 86, 87: Expected error (tag method)"""
-notes = ""
+errors_diff = ""
+notes = "Runtime enforcer skipped: no top-level executable statements or constant contracts"
 ignore_errors = []

@@ -122,6 +122,7 @@ final class SummaryReport
 
         $body = $this->render('index.phtml', [
             'updatedAt' => $updatedAt,
+            'toolGroups' => $this->toolGroups($tools),
             'toolLabels' => $toolLabels,
             'legend' => $this->render('legend.phtml'),
             'soundnessMatrix' => $this->renderMatrix($resultsRoot, $testGroups, $soundnessCases, $tools, false),
@@ -214,9 +215,43 @@ final class SummaryReport
         }
 
         return $this->render('matrix.phtml', [
+            'toolGroups' => $this->toolGroups($tools),
             'tools' => $toolColumns,
             'groups' => $groups,
         ]);
+    }
+
+    /**
+     * Group contiguous matrix columns according to [[Report::DISPLAY_GROUPS]].
+     *
+     * @param list<string> $tools
+     * @return list<array{key: string, label: string, tools: list<string>}>
+     */
+    private function toolGroups(array $tools): array
+    {
+        $groupByTool = [];
+        foreach (Report::DISPLAY_GROUPS as $group) {
+            foreach ($group['tools'] as $member) {
+                $groupByTool[$member] = $group;
+            }
+        }
+
+        $grouped = [];
+        foreach ($tools as $tool) {
+            $group = $groupByTool[$tool] ?? ['key' => 'other', 'label' => 'Other'];
+            $lastIndex = count($grouped) - 1;
+            if ($lastIndex >= 0 && $grouped[$lastIndex]['key'] === $group['key']) {
+                $grouped[$lastIndex]['tools'][] = $tool;
+            } else {
+                $grouped[] = [
+                    'key' => $group['key'],
+                    'label' => $group['label'],
+                    'tools' => [$tool],
+                ];
+            }
+        }
+
+        return $grouped;
     }
 
     /**

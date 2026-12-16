@@ -9,6 +9,7 @@ declare(strict_types=1);
  * vocabulary applies depends on the test and on merged columns; this template
  * only lays them out.
  *
+ * @var list<array{key: string, label: string, tools: list<string>}> $toolGroups
  * @var array<string, array{name: string, versionHtml: string}> $tools
  * @var list<array{name: string, rows: list<array{id: string, href: string, titleHtml: string, cells: array<string, array{class: string, html: string, notes: string}>}>}> $groups
  */
@@ -16,11 +17,18 @@ declare(strict_types=1);
 ?>
 <div class="results-matrix-scroll">
 <table class="results-matrix">
-<thead><tr><th scope="col">Test</th>
+<thead>
+<tr><th scope="col" rowspan="2">Test</th>
+<?php foreach ($toolGroups as $toolGroup): ?>
+<th scope="colgroup" class="col-group" colspan="<?= count($toolGroup['tools']) ?>" data-analyzer-group="<?= h($toolGroup['key']) ?>" data-analyzers="<?= h(implode(',', $toolGroup['tools'])) ?>"><?= h($toolGroup['label']) ?></th>
+<?php endforeach; ?>
+</tr>
+<tr>
 <?php foreach ($tools as $id => $tool): ?>
 <th scope="col" data-analyzer="<?= h($id) ?>"><?= h($tool['name']) ?><br><small><?= $tool['versionHtml'] ?></small></th>
 <?php endforeach; ?>
-</tr></thead><tbody>
+</tr>
+</thead><tbody>
 <?php foreach ($groups as $group): ?>
 <tr class="group"><td colspan="<?= count($tools) + 1 ?>"><?= h($group['name']) ?></td></tr>
 <?php foreach ($group['rows'] as $row): ?>

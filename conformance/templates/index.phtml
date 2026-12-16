@@ -38,9 +38,16 @@ declare(strict_types=1);
   <summary>Analyzer columns <span class="column-count" role="status"></span></summary>
   <fieldset>
     <legend>Show analyzers in the results tables</legend>
-    <div class="column-options">
-<?php foreach ($toolLabels as $tool => $label): ?>
-      <label><input type="checkbox" value="<?= h($tool) ?>" checked> <?= h($label) ?></label>
+    <div class="column-groups">
+<?php foreach ($toolGroups as $toolGroup): ?>
+      <div class="column-group">
+        <div class="column-group__label"><?= h($toolGroup['label']) ?></div>
+        <div class="column-options">
+<?php foreach ($toolGroup['tools'] as $tool): ?>
+          <label><input type="checkbox" value="<?= h($tool) ?>" checked> <?= h($toolLabels[$tool]) ?></label>
+<?php endforeach; ?>
+        </div>
+      </div>
 <?php endforeach; ?>
     </div>
   </fieldset>

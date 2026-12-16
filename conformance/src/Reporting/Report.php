@@ -42,6 +42,20 @@ final class Report
     public const DISPLAY_TOOLS = ['phan', 'phpstan', 'psalm', 'typephp', 'mago', 'mir', 'phpantom', 'pun', 'intelephense', 'phpactor', 'phpy', 'qodana', 'noverify', 'steins'];
 
     /**
+     * Column groupings for the matrix header, matching [[DISPLAY_TOOLS]] order.
+     *
+     * @var list<array{key: string, label: string, tools: list<string>}>
+     */
+    public const DISPLAY_GROUPS = [
+        ['key' => 'php-type-checkers', 'label' => 'Type Checkers (PHP)', 'tools' => ['phan', 'phpstan', 'psalm']],
+        ['key' => 'runtime-enforcers', 'label' => 'Runtime Enforcers', 'tools' => ['typephp']],
+        ['key' => 'rust-type-checkers', 'label' => 'Type Checkers (Rust)', 'tools' => ['mago', 'mir', 'phpantom', 'pun']],
+        ['key' => 'lsp-and-ides', 'label' => 'Language Servers & IDEs', 'tools' => ['intelephense', 'phpactor', 'phpy', 'qodana']],
+        ['key' => 'unmaintained', 'label' => 'Unmaintained', 'tools' => ['noverify']],
+        ['key' => 'experimental', 'label' => 'Experimental', 'tools' => ['steins']],
+    ];
+
+    /**
      * @param array<string, \Conformance\TestGroup\TestGroup> $testGroups
      * @param list<TestCase> $testCases
      * @param list<string> $tools

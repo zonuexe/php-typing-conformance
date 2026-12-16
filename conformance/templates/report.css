@@ -219,17 +219,31 @@ td {
   vertical-align: top;
 }
 
-thead th {
+thead {
   position: sticky;
   top: 0;
-  background-color: #ffffff;
-  z-index: 1;
+  z-index: 2;
 }
 
-/* Each sticky th creates its own stacking context at z-index: 1, so a later
-   sibling th would otherwise paint over an earlier column's hover popup. */
+thead th {
+  background-color: #ffffff;
+}
+
+.results-matrix thead th.col-group {
+  font-size: var(--text-micro);
+  font-weight: 600;
+  color: var(--ink-muted);
+  background-color: var(--surface);
+  border-left: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 5px 8px;
+  vertical-align: middle;
+}
+
+/* Keep hovered/focused header cells above sibling columns for hover popups. */
 thead th:hover,
 thead th:focus-within {
+  position: relative;
   z-index: 20;
 }
 
@@ -264,6 +278,19 @@ small a { color: inherit; }
   padding: 0;
   color: var(--ink-muted);
   font-size: var(--text-ui);
+}
+
+.column-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+
+.column-group__label {
+  font-size: var(--text-micro);
+  font-weight: 600;
+  color: var(--ink-muted);
 }
 
 .column-options,

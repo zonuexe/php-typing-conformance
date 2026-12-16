@@ -6,6 +6,7 @@
   const options = [...filter.querySelectorAll('input[type="checkbox"]')];
   const count = filter.querySelector('.column-count');
   const cells = document.querySelectorAll('.results-matrix [data-analyzer]');
+  const groupColHeaders = document.querySelectorAll('.results-matrix [data-analyzer-group]');
   const groupHeaders = document.querySelectorAll('.results-matrix .group > td');
   const storageKey = 'php-typing-conformance.hidden-analyzers';
 
@@ -23,6 +24,12 @@
 
     for (const cell of cells) {
       cell.hidden = hidden.has(cell.dataset.analyzer);
+    }
+    for (const header of groupColHeaders) {
+      const members = header.dataset.analyzers ? header.dataset.analyzers.split(',') : [];
+      const shown = members.filter(id => !hidden.has(id)).length;
+      header.hidden = shown === 0;
+      header.colSpan = shown;
     }
     for (const header of groupHeaders) {
       header.colSpan = visible + 1;

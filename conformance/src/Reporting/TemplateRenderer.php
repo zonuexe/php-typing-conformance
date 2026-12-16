@@ -15,10 +15,9 @@ use function sprintf;
 /**
  * Render a plain PHP template file to a string.
  *
- * The report is static HTML with no client-side state, so a templating engine
- * would only add a dependency and a second syntax; PHP is already a template
- * language. Templates live next to the stylesheet in templates/ and see only
- * the variables handed to them.
+ * PHP renders the report to HTML without a separate templating engine.
+ * Templates live next to the stylesheet in templates/ and see only the
+ * variables handed to them.
  */
 final class TemplateRenderer
 {

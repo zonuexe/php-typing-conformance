@@ -7,6 +7,7 @@ declare(strict_types=1);
  * matrix per test kind, and the two reference tables.
  *
  * @var string|null $updatedAt ISO 8601 stamp of when the results data last changed
+ * @var array<string, string> $toolLabels
  * @var string $legend
  * @var string $soundnessMatrix
  * @var string $styleMatrix     '' when the suite has no style tests
@@ -32,6 +33,23 @@ declare(strict_types=1);
 <?= $legend ?>
 <h2 class="section" id="soundness">Soundness &mdash; potential runtime type errors</h2>
 <p class="section-note">Positives here flag code that can actually fail at runtime &mdash; type mismatches, null access, invalid arguments, uninitialized reads. <strong>Pass</strong> means the analyzer agrees with the expected diagnostic; rows whose test marks a declaration with <code>// T</code> instead report recognition and enforcement of the type spelling. See the legend above.</p>
+<?php if ($toolLabels !== []): ?>
+<details id="column-filter" class="legend column-filter" hidden>
+  <summary>Analyzer columns <span class="column-count" role="status"></span></summary>
+  <fieldset>
+    <legend>Show analyzers in the results tables</legend>
+    <div class="column-options">
+<?php foreach ($toolLabels as $tool => $label): ?>
+      <label><input type="checkbox" value="<?= h($tool) ?>" checked> <?= h($label) ?></label>
+<?php endforeach; ?>
+    </div>
+  </fieldset>
+  <div class="column-actions">
+    <button type="button" data-show-columns="all">Show all</button>
+    <button type="button" data-show-columns="none">Hide all</button>
+  </div>
+</details>
+<?php endif; ?>
 <?= $soundnessMatrix ?>
 <?php if ($styleMatrix !== ''): ?>
 <h2 class="section" id="style">Style &amp; opinionated rules &mdash; no runtime-safety impact</h2>

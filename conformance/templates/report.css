@@ -239,6 +239,63 @@ small a { color: inherit; }
 
 .table-scroll { overflow-x: auto; }
 
+.column-filter.legend {
+  margin: 0 0 1rem;
+  max-width: var(--measure);
+}
+
+.column-count { font-weight: normal; }
+
+.column-filter fieldset {
+  min-inline-size: 0;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.column-filter fieldset legend {
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-ui);
+}
+
+.column-options,
+.column-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.column-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  font-size: var(--text-ui);
+  cursor: pointer;
+}
+
+.column-options input {
+  margin: 0;
+  accent-color: var(--link);
+}
+
+.column-actions { gap: 0.5rem; }
+
+.column-actions button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--link);
+  font: inherit;
+  font-size: var(--text-ui);
+  cursor: pointer;
+}
+
+.column-actions button:hover { background: var(--surface-code); }
+
 table.analyzer-meta th a {
   text-decoration: none;
   font-weight: 600;
@@ -258,6 +315,17 @@ table.analyzer-meta th a {
    -------------------------------------------------------------------------- */
 
 .test-cell { min-width: 260px; }
+
+@media (max-width: 60rem) {
+  .results-matrix-scroll { overflow-x: auto; }
+
+  .results-matrix .test-cell {
+    min-width: min(260px, 40vw);
+    overflow-wrap: anywhere;
+  }
+
+  .results-matrix .test-cell code { white-space: normal; }
+}
 
 .test-link {
   font-weight: 600;

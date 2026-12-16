@@ -1,0 +1,60 @@
+<script>
+(() => {
+  const filter = document.getElementById('column-filter');
+  if (!filter) return;
+
+  const options = [...filter.querySelectorAll('input[type="checkbox"]')];
+  const count = filter.querySelector('.column-count');
+  const cells = document.querySelectorAll('.results-matrix [data-analyzer]');
+  const groupHeaders = document.querySelectorAll('.results-matrix .group > td');
+  const storageKey = 'php-typing-conformance.hidden-analyzers';
+
+  let saved = [];
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey));
+    if (Array.isArray(value)) saved = value;
+  } catch {
+    // The filter still works if storage is unavailable or the value is invalid.
+  }
+
+  function updateColumns() {
+    const hidden = new Set(options.filter(option => !option.checked).map(option => option.value));
+    const visible = options.length - hidden.size;
+
+    for (const cell of cells) {
+      cell.hidden = hidden.has(cell.dataset.analyzer);
+    }
+    for (const header of groupHeaders) {
+      header.colSpan = visible + 1;
+    }
+    count.textContent = `(${visible} of ${options.length} shown)`;
+
+    return hidden;
+  }
+
+  function applySelection() {
+    const hidden = updateColumns();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...hidden]));
+    } catch {
+      // The current page already has the new selection.
+    }
+  }
+
+  for (const option of options) {
+    option.checked = !saved.includes(option.value);
+    option.addEventListener('change', applySelection);
+  }
+  for (const button of filter.querySelectorAll('[data-show-columns]')) {
+    button.addEventListener('click', () => {
+      for (const option of options) {
+        option.checked = button.dataset.showColumns === 'all';
+      }
+      applySelection();
+    });
+  }
+
+  updateColumns();
+  filter.hidden = false;
+})();
+</script>

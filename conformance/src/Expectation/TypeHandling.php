@@ -24,6 +24,7 @@ final readonly class TypeHandling
 {
     public const RECOGNIZED = 'recognized';
     public const UNRECOGNIZED = 'unrecognized';
+    public const UNVERIFIED = 'unverified';
 
     public const ENFORCED = 'enforced';
     public const PARTIAL = 'partial';

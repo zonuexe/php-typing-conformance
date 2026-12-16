@@ -25,9 +25,9 @@ Line 97: Unexpected errors ["param $box miss matched with phpdoc type <<Box<int>
 Line 107: Unexpected errors ["param $box miss matched with phpdoc type <<Box<int>>> [funcParamTypeMissMatch]"]"""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
-enforcement = "enforced"
-enforced_lines = "1/1"
+recognition = "unverified"
+enforcement = "no-probes"
+enforced_lines = "0/0"
 unrecognized_lines = []
 false_positive_lines = [28, 31, 36, 51, 52, 55, 56, 84, 97, 107]
 over_rejected_lines = []

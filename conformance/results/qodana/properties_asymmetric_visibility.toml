@@ -1,5 +1,5 @@
 status = "Unknown"
-conformance_automated = "Pass"
+conformance_automated = "Silent"
 expected_diagnostic_count = 6
 output = ""
 errors_diff = ""

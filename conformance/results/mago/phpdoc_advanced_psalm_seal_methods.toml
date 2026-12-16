@@ -7,7 +7,7 @@ phpdoc_advanced_psalm_seal_methods.php:81: Ambiguous method call to `wave` on cl
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unverified"
 enforcement = "no-probes"
 enforced_lines = "0/0"
 unrecognized_lines = []

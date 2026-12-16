@@ -11,8 +11,8 @@ Line 60: Expected 1 error(s)"""
 notes = ""
 ignore_errors = []
 recognition = "unrecognized"
-enforcement = "partial"
-enforced_lines = "2/4"
+enforcement = "none"
+enforced_lines = "0/2"
 unrecognized_lines = [41, 49, 58]
 false_positive_lines = []
 over_rejected_lines = []

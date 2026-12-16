@@ -8,7 +8,7 @@ Line 55: Expected 1 error(s)
 Line 12: Unexpected errors ["Class or interface named \\\\int does not exist [undefinedClass]"]"""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unverified"
 enforcement = "none"
 enforced_lines = "0/2"
 unrecognized_lines = []

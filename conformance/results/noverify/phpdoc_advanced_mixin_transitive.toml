@@ -7,7 +7,7 @@ phpdoc_advanced_mixin_transitive.php:55: param $arguments miss matched with phpd
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unverified"
 enforcement = "no-probes"
 enforced_lines = "0/0"
 unrecognized_lines = []

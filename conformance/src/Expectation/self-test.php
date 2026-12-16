@@ -142,7 +142,8 @@ $got = $evaluator->evaluate(
 expect('dump-noise/enforcement', $got->typeHandling?->enforcement, TypeHandling::NONE);
 expect('dump-noise/verdict', $got->conformanceAutomated, 'Pass');
 
-// Optional E silence on a T-row is Pass + not enforced, not a silent "success".
+// Optional E silence on a T-row is Pass + not enforced + unverified recognition,
+// not a silent "success" or confirmed recognition.
 $got = $evaluator->evaluate(
     [$e(20)],
     [],
@@ -151,7 +152,35 @@ $got = $evaluator->evaluate(
 );
 expect('silent-T/verdict', $got->conformanceAutomated, 'Pass');
 expect('silent-T/enforcement', $got->typeHandling?->enforcement, TypeHandling::NONE);
-expect('silent-T/recognition', $got->typeHandling?->recognition, TypeHandling::RECOGNIZED);
+expect('silent-T/recognition', $got->typeHandling?->recognition, TypeHandling::UNVERIFIED);
+
+// Optional E-only Pass/Fail silence is Silent, not Pass.
+$got = $evaluator->evaluate(
+    [$e(20)],
+    [],
+    'phpactor',
+    [],
+);
+expect('silent-E-opt/verdict', $got->conformanceAutomated, 'Silent');
+
+// Pure // Q silence on a T-row without positive probes is NO_PROBES + UNVERIFIED, not ENFORCED.
+$got = $evaluator->evaluate(
+    [$e(20, required: true, quiet: true)],
+    [],
+    'phpactor',
+    [$t(5)],
+);
+expect('quiet-only/enforcement', $got->typeHandling?->enforcement, TypeHandling::NO_PROBES);
+expect('quiet-only/recognition', $got->typeHandling?->recognition, TypeHandling::UNVERIFIED);
+
+// Phpactor namespace-less dumpType is incidental, not enforcement.
+$got = $evaluator->evaluate(
+    [$e(12)],
+    [12 => ['Function "dumpType" not found [unresolved_name]']],
+    'phpactor',
+    [$t(8, 'PHPStan\\dumpType')],
+);
+expect('phpactor-dump-noise/enforcement', $got->typeHandling?->enforcement, TypeHandling::NONE);
 
 // Required E silence is Fail.
 $got = $evaluator->evaluate(

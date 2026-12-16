@@ -7,7 +7,7 @@ phpdoc_advanced_phpstan_param_closure_this.php:43: Undefined variable "$this" [u
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unverified"
 enforcement = "no-probes"
 enforced_lines = "0/0"
 unrecognized_lines = []

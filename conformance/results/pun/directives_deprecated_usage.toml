@@ -8,6 +8,6 @@ directives_deprecated_usage.php:18: Instantiation of deprecated class Conformanc
 Use ModernFormatter instead. [new.deprecatedClass]
 directives_deprecated_usage.php:19: Call to method format() of deprecated class Conformance\\Tests\\DirectivesDeprecatedUsage\\LegacyFormatter:
 Use ModernFormatter instead. [method.deprecatedClass]"""
-errors_diff = "Line 19: Unexpected errors [\"Call to method format() of deprecated class Conformance\\\\Tests\\\\DirectivesDeprecatedUsage\\\\LegacyFormatter:\\nUse ModernFormatter instead. [method.deprecatedClass]\"]"
+errors_diff = "Line 19: Unexpected errors [\"Call to method format() of deprecated class Conformance\\\\Tests\\\\DirectivesDeprecatedUsage\\\\LegacyFormatter:\"]"
 notes = ""
 ignore_errors = []

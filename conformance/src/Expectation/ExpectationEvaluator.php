@@ -195,9 +195,27 @@ final class ExpectationEvaluator
         $reportProbes = array_keys($requiredByLine + $optionalByLine);
         $quietProbes = array_keys($requiredQuietByLine + $optionalQuietByLine);
 
+        $hasRequiredProbe = $requiredByLine !== [] || $requiredQuietByLine !== [];
+        if (!$hasRequiredProbe) {
+            foreach ($groups as $group) {
+                if ($group['required']) {
+                    $hasRequiredProbe = true;
+                    break;
+                }
+            }
+        }
+
+        // An // E?-only soundness test with zero diagnostics emitted cannot
+        // distinguish "accepted because valid" from "tool did nothing".
+        $conformanceAutomated = match (true) {
+            $errorsDiff !== '' => 'Fail',
+            $typeMarkers === [] && !$hasRequiredProbe && $optionalByLine !== [] && $actualDiagnostics === [] => 'Silent',
+            default => 'Pass',
+        };
+
         return new ExpectationEvaluation(
             errorsDiff: $errorsDiff,
-            conformanceAutomated: $errorsDiff === '' ? 'Pass' : 'Fail',
+            conformanceAutomated: $conformanceAutomated,
             typeHandling: $typeMarkers === []
                 ? null
                 : $this->typeHandling(
@@ -231,18 +249,20 @@ final class ExpectationEvaluator
         array $falsePositiveLines,
     ): TypeHandling {
         $unrecognizedLines = [];
+        $hasPostParseDeclDiagnostic = false;
         foreach (array_keys($markedLines) as $line) {
             $messages = $actualDiagnostics[$line] ?? [];
             if ($this->hasRecognitionFailure($messages)) {
                 $unrecognizedLines[] = $line;
+            } elseif ($messages !== []) {
+                $hasPostParseDeclDiagnostic = true;
             }
         }
         sort($unrecognizedLines);
 
         // Report probes: a real diagnostic about the feature counts.
-        // Quiet probes (ignore/suppress tags): silence counts; a real
-        // diagnostic means the tag was not applied.
-        // Incidental "undefined function" noise never counts either way.
+        // Quiet probes (// Q) cannot prove enforcement on their own: silence on
+        // // Q only avoids a failure, while an enforcement hit on // Q fails it.
         $enforcedLineCount = 0;
         foreach ($reportProbes as $line) {
             $messages = $actualDiagnostics[$line] ?? [];
@@ -250,10 +270,11 @@ final class ExpectationEvaluator
                 $enforcedLineCount++;
             }
         }
+        $quietFailedCount = 0;
         foreach ($quietProbes as $line) {
             $messages = $actualDiagnostics[$line] ?? [];
-            if ($messages === [] || !$this->hasEnforcementSignal($messages)) {
-                $enforcedLineCount++;
+            if ($messages !== [] && $this->hasEnforcementSignal($messages)) {
+                $quietFailedCount++;
             }
         }
         foreach ($groupProbes as $group) {
@@ -274,13 +295,20 @@ final class ExpectationEvaluator
             }
         }
 
-        $expectedLineCount = count($reportProbes) + count($quietProbes) + count($groupProbes);
-        $enforcement = match (true) {
-            $expectedLineCount === 0 => TypeHandling::NO_PROBES,
-            $enforcedLineCount === 0 => TypeHandling::NONE,
-            $enforcedLineCount === $expectedLineCount => TypeHandling::ENFORCED,
-            default => TypeHandling::PARTIAL,
-        };
+        $positiveProbeCount = count($reportProbes) + count($groupProbes);
+        $expectedLineCount = $positiveProbeCount;
+        if ($positiveProbeCount > 0) {
+            $enforcement = match (true) {
+                $enforcedLineCount === 0 => TypeHandling::NONE,
+                $enforcedLineCount === $positiveProbeCount && $quietFailedCount === 0 => TypeHandling::ENFORCED,
+                default => TypeHandling::PARTIAL,
+            };
+        } elseif ($quietFailedCount > 0) {
+            $expectedLineCount = count($quietProbes);
+            $enforcement = TypeHandling::NONE;
+        } else {
+            $enforcement = TypeHandling::NO_PROBES;
+        }
 
         $overRejectedLines = [];
         foreach ($validProbes as $line) {
@@ -298,8 +326,14 @@ final class ExpectationEvaluator
         $overRejectedLines = array_values(array_unique($overRejectedLines));
         sort($overRejectedLines);
 
+        $recognition = match (true) {
+            $unrecognizedLines !== [] => TypeHandling::UNRECOGNIZED,
+            $hasPostParseDeclDiagnostic || $enforcedLineCount > 0 => TypeHandling::RECOGNIZED,
+            default => TypeHandling::UNVERIFIED,
+        };
+
         return new TypeHandling(
-            recognition: $unrecognizedLines === [] ? TypeHandling::RECOGNIZED : TypeHandling::UNRECOGNIZED,
+            recognition: $recognition,
             enforcement: $enforcement,
             unrecognizedLines: $unrecognizedLines,
             falsePositiveLines: $falsePositiveLines,
@@ -528,7 +562,8 @@ final class ExpectationEvaluator
 
         // Pseudo-API names that live in analyzer namespaces, not user code.
         // Messages may use one backslash (PHPStan\dumpType) after TOML round-trip.
-        if (preg_match('/(?:PHPStan\\\\?|Mago\\\\?inspect)/', $message) !== 1) {
+        // Phpactor omits the namespace (`Function "dumpType" not found`).
+        if (preg_match('/(?:PHPStan\\\\?|Mago\\\\?inspect|"(?:dumpType|assertType|assertVariableCertainty|inspect)")/', $message) !== 1) {
             return false;
         }
 

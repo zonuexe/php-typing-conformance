@@ -27,7 +27,7 @@ final class AppConfig
     /**
      * @var positive-int
      */
-    public const INVALID_RETRIES = 0; // E?: @var positive-int does not match constant value 0
+    public const INVALID_RETRIES = 0; // E: @var positive-int does not match constant value 0
 }
 
 /**

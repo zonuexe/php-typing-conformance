@@ -457,7 +457,7 @@ final class ExpectationEvaluator
         }
 
         return preg_match(
-            '/\b(expects .+ given|but (?:.* )?given|but found|should return|InvalidArgument|Invalid (?:argument|return) type|TypeMismatch|incompatible with|does not (?:accept|match)|got [\'"`]|Value should be one of|Missing key|Incomplete array according to shape|nothing in common)\b/i',
+            '/\b(expects .+ given|must be (?:an object )?of type .+, .+ (?:given|returned)|must be [<>]=? .+, .+ (?:given|returned)|is missing required key|but (?:.* )?given|but found|should return|InvalidArgument|Invalid (?:argument|return) type|TypeMismatch|incompatible with|does not (?:accept|match)|got [\'"`]|Value should be one of|Missing key|Incomplete array according to shape|nothing in common)\b/i',
             $message,
         ) === 1;
     }

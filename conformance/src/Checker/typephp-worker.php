@@ -53,15 +53,15 @@ if ($ast === null) {
 
 $wrappedCode = spliceTryCatchInPlace($code, $ast);
 
-$hash = md5($file);
-$tmpFile = sys_get_temp_dir() . '/tp_conf_' . $hash . '.php';
-$reportFile = sys_get_temp_dir() . '/tp_report_' . $hash . '.json';
-$cacheDir = sys_get_temp_dir() . '/tp_cache_' . $hash;
-
+$tmpFile = sys_get_temp_dir() . '/tp_conf_' . getmypid() . '_' . bin2hex(random_bytes(4)) . '.php';
 file_put_contents($tmpFile, $wrappedCode);
 $tmpFile = realpath($tmpFile) ?: $tmpFile;
+register_shutdown_function(static function () use ($tmpFile): void {
+    @unlink($tmpFile);
+});
 
-$includes = [str_replace('\\', '/', $tmpFile)];
+$normalizedTmpFile = str_replace('\\', '/', $tmpFile);
+$includes = [$normalizedTmpFile];
 foreach ($supportFiles as $sf) {
     $rsf = realpath($sf);
     if ($rsf !== false) {
@@ -72,41 +72,47 @@ foreach ($supportFiles as $sf) {
 Config::set([
     'enabled' => true,
     'on_violation' => 'report',
+    'cache' => false,
     'include' => $includes,
     'exclude' => [],
-    'cache_dir' => $cacheDir,
-    'report_path' => $reportFile,
-    'silent_report' => true,
 ]);
 
 TypePHP::clearViolations();
 TypePHP::boot();
 
-$GLOBALS['__tp_events'] = [];
-$GLOBALS['__tp_current_line'] = 0;
-$GLOBALS['__tp_drained'] = 0;
-$GLOBALS['__tp_drain'] = static function (int $stmtLine): void {
-    $all = TypePHP::getViolations();
-    $total = count($all);
-    for ($i = $GLOBALS['__tp_drained']; $i < $total; $i++) {
-        $GLOBALS['__tp_events'][] = [
-            'stmt_line' => $stmtLine,
-            'source' => 'typephp_report',
-            'message' => $all[$i]->message,
-        ];
+/** @var array<int, list<string>> $diagnostics */
+$diagnostics = [];
+
+$GLOBALS['__tp_drain_raw'] = static function () use (&$diagnostics, $normalizedTmpFile): void {
+    foreach (TypePHP::getViolations() as $v) {
+        if (str_replace('\\', '/', $v->file) !== $normalizedTmpFile) {
+            continue;
+        }
+        if ($v->line > 0) {
+            $diagnostics[$v->line][] = $v->message;
+        }
     }
-    $GLOBALS['__tp_drained'] = $total;
+    TypePHP::clearViolations();
 };
 
-set_error_handler(static function (int $errno, string $errstr): bool {
-    $GLOBALS['__tp_events'][] = [
-        'stmt_line' => $GLOBALS['__tp_current_line'] ?? 0,
-        'source' => str_starts_with($errstr, '[TypePHP Violation]') ? 'typephp_warning' : 'php_warning',
-        'message' => $errstr,
-    ];
+$GLOBALS['__tp_drain'] = static function (int $startLine, int $endLine) use (&$diagnostics, $normalizedTmpFile): void {
+    foreach (TypePHP::getViolations() as $v) {
+        $vFile = str_replace('\\', '/', $v->file);
+        if ($vFile === $normalizedTmpFile) {
+            $line = ($v->line >= $startLine && $v->line <= $endLine) ? $v->line : $startLine;
+        } elseif ($v->caller !== null && str_contains(str_replace('\\', '/', $v->caller), $normalizedTmpFile)) {
+            $line = $startLine;
+        } else {
+            continue;
+        }
+        if ($line > 0) {
+            $diagnostics[$line][] = $v->message;
+        }
+    }
+    TypePHP::clearViolations();
+};
 
-    return true;
-});
+set_error_handler(static fn (): bool => true);
 
 ob_start();
 $status = 'ok';
@@ -127,30 +133,7 @@ ob_end_clean();
 restore_error_handler();
 
 // Drain any violations emitted outside wrapped statements (e.g. class/global const declarations).
-$allViolations = TypePHP::getViolations();
-$totalViolations = count($allViolations);
-for ($i = $GLOBALS['__tp_drained']; $i < $totalViolations; $i++) {
-    $v = $allViolations[$i];
-    $GLOBALS['__tp_events'][] = [
-        'stmt_line' => $v->line,
-        'source' => 'typephp_report',
-        'message' => $v->message,
-    ];
-}
-
-/** @var array<int, list<string>> $diagnostics */
-$diagnostics = [];
-foreach ($GLOBALS['__tp_events'] as $ev) {
-    if ($ev['source'] === 'typephp_report') {
-        $line = (int) $ev['stmt_line'];
-        if ($line > 0) {
-            $diagnostics[$line][] = (string) $ev['message'];
-        }
-    }
-}
-
-@unlink($tmpFile);
-@unlink($reportFile);
+($GLOBALS['__tp_drain_raw'])();
 
 echo json_encode([
     'status' => $status,
@@ -166,7 +149,7 @@ echo json_encode([
  */
 function spliceTryCatchInPlace(string $code, array $ast): string
 {
-    /** @var list<array{start: int, end: int, line: int}> $targets */
+    /** @var list<array{start: int, end: int, startLine: int, endLine: int}> $targets */
     $targets = [];
     collectTopLevelExecutableStatements($ast, $targets);
 
@@ -174,15 +157,11 @@ function spliceTryCatchInPlace(string $code, array $ast): string
     usort($targets, static fn (array $a, array $b): int => $b['start'] <=> $a['start']);
 
     foreach ($targets as $target) {
-        $line = $target['line'];
-        $prefix = sprintf(
-            "\$GLOBALS['__tp_current_line'] = %d; (\$GLOBALS['__tp_drain'])(%d); try { ",
-            $line,
-            $line,
-        );
+        $prefix = '($GLOBALS[\'__tp_drain_raw\'])(); try { ';
         $suffix = sprintf(
-            " } catch (\\Throwable \$__tp_e) {} (\$GLOBALS['__tp_drain'])(%d);",
-            $line,
+            ' } catch (\\Throwable $__tp_e) {} ($GLOBALS[\'__tp_drain\'])(%d, %d);',
+            $target['startLine'],
+            $target['endLine'],
         );
 
         $before = substr($code, 0, $target['start']);
@@ -196,7 +175,7 @@ function spliceTryCatchInPlace(string $code, array $ast): string
 
 /**
  * @param list<Stmt> $stmts
- * @param list<array{start: int, end: int, line: int}> $targets
+ * @param list<array{start: int, end: int, startLine: int, endLine: int}> $targets
  */
 function collectTopLevelExecutableStatements(array $stmts, array &$targets): void
 {
@@ -206,9 +185,15 @@ function collectTopLevelExecutableStatements(array $stmts, array &$targets): voi
             continue;
         }
 
+        if ($stmt instanceof Stmt\Declare_) {
+            if ($stmt->stmts !== null) {
+                collectTopLevelExecutableStatements($stmt->stmts, $targets);
+            }
+            continue;
+        }
+
         if (
-            $stmt instanceof Stmt\Declare_
-            || $stmt instanceof Stmt\Use_
+            $stmt instanceof Stmt\Use_
             || $stmt instanceof Stmt\GroupUse
             || $stmt instanceof Stmt\Function_
             || $stmt instanceof Stmt\Class_
@@ -217,17 +202,24 @@ function collectTopLevelExecutableStatements(array $stmts, array &$targets): voi
             || $stmt instanceof Stmt\Enum_
             || $stmt instanceof Stmt\Const_
             || $stmt instanceof Stmt\Nop
+            || $stmt instanceof Stmt\HaltCompiler
+            || $stmt instanceof Stmt\InlineHTML
+            || $stmt instanceof Stmt\Label
         ) {
             continue;
         }
 
-        $start = $stmt->getStartFilePos();
+        // Include leading docblocks/comments inside the try block so inline @var
+        // and closure contracts remain attached to the statement node.
+        $comments = $stmt->getComments();
+        $start = $comments !== [] ? $comments[0]->getStartFilePos() : $stmt->getStartFilePos();
         $end = $stmt->getEndFilePos();
         if ($start >= 0 && $end >= $start) {
             $targets[] = [
                 'start' => $start,
                 'end' => $end,
-                'line' => $stmt->getStartLine(),
+                'startLine' => $stmt->getStartLine(),
+                'endLine' => $stmt->getEndLine(),
             ];
         }
     }

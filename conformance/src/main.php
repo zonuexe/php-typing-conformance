@@ -250,7 +250,7 @@ $sonarQubeChecker = new SonarQubeChecker(
     token: (string) (getenv('SONAR_TOKEN') ?: ''),
 );
 $typePhpChecker = new TypePhpChecker();
-$checkers = [$phanChecker, $phpStanChecker, $phpStanStrictChecker, $psalmChecker, $pzoomChecker, $magoChecker, $phpantomChecker, $punChecker, $mirChecker, $noVerifyChecker, $intelephenseChecker, $phpyChecker, $steinsChecker, $phpactorChecker];
+$checkers = [$phanChecker, $phpStanChecker, $phpStanStrictChecker, $psalmChecker, $pzoomChecker, $magoChecker, $phpantomChecker, $punChecker, $mirChecker, $noVerifyChecker, $intelephenseChecker, $phpyChecker, $steinsChecker, $phpactorChecker, $typePhpChecker];
 
 // Optional `--tool NAME` / `--tool=NAME` filter: run and persist only the
 // selected checker(s), leaving every other tool's results untouched. Accepts a
@@ -282,10 +282,6 @@ if ($toolFilter !== null) {
         }
 
         $checkers[] = $sonarQubeChecker;
-    }
-
-    if (in_array('typephp', $selected, true)) {
-        $checkers[] = $typePhpChecker;
     }
 
     $checkers = array_values(array_filter(

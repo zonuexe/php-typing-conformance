@@ -7,9 +7,9 @@ phpdoc_advanced_phpstan_param_closure_this.php:43: Undefined property '$missing'
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
-enforcement = "enforced"
-enforced_lines = "1/1"
+recognition = "unverified"
+enforcement = "no-probes"
+enforced_lines = "0/0"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

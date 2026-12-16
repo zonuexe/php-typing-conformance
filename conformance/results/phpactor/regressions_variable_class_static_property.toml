@@ -7,9 +7,9 @@ Line 52: Expected 1 error(s)
 Line 60: Expected 1 error(s)"""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "2/4"
+recognition = "unverified"
+enforcement = "none"
+enforced_lines = "0/2"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

@@ -7,7 +7,7 @@ phpdoc_advanced_psalm_seal_properties.php:84: Property $extra accessed via magic
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unverified"
 enforcement = "no-probes"
 enforced_lines = "0/0"
 unrecognized_lines = []

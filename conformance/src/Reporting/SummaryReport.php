@@ -649,7 +649,7 @@ final class SummaryReport
         $class = match ($display) {
             'Pass' => 'pass',
             'Fail' => 'fail',
-            'Not measured' => 'not-measured',
+            'Silent', 'Not measured' => 'not-measured',
             default => 'unknown',
         };
 
@@ -677,7 +677,8 @@ final class SummaryReport
             return ['Not measured', 'not-measured'];
         }
 
-        if ((string) $result['recognition'] === 'unrecognized') {
+        $recognition = (string) ($result['recognition'] ?? '');
+        if ($recognition === 'unrecognized') {
             return ['Unrecognized', 'not-supported'];
         }
 
@@ -704,6 +705,18 @@ final class SummaryReport
         // is ordinary `int|string`, not the wrapper.
         if (str_starts_with($status, 'Falls back to ')) {
             return ['Widened to ' . substr($status, strlen('Falls back to ')), 'falls-back'];
+        }
+
+        if ($recognition === 'unverified') {
+            if ($status === 'By design') {
+                return ['Not enforced (by design)', 'by-design'];
+            }
+
+            if ($enforcement === 'no-probes') {
+                return ['Unverified (no probes)', 'not-measured'];
+            }
+
+            return ['Not enforced (unverified)', 'falls-back'];
         }
 
         if ($enforcement === 'enforced') {
@@ -772,9 +785,11 @@ final class SummaryReport
         }
 
         return [
-            'recognition' => $unresolved
-                ? sprintf('spelling not resolved — reported on declaration line(s) %s', implode(', ', $unrecognized))
-                : 'spelling resolved',
+            'recognition' => match (true) {
+                $unresolved => sprintf('spelling not resolved — reported on declaration line(s) %s', implode(', ', $unrecognized)),
+                (string) $result['recognition'] === 'unverified' => 'declaration silent — no positive recognition evidence',
+                default => 'spelling resolved',
+            },
             'enforced' => (string) ($result['enforced_lines'] ?? ''),
             'incidental' => $unresolved || $rejectedValid,
             'incidentalReason' => $incidentalReason,
@@ -818,6 +833,14 @@ final class SummaryReport
      */
     private function styleStatusOf(array $result): array
     {
+        if ((string) ($result['conformance_automated'] ?? '') === 'Not measured') {
+            return ['Not measured', 'not-measured'];
+        }
+
+        if ((string) ($result['recognition'] ?? '') === 'unrecognized') {
+            return ['Unrecognized', 'not-supported'];
+        }
+
         $output = trim((string) ($result['output'] ?? ''));
 
         return $output !== '' ? ['Reported', 'reported'] : ['—', 'muted'];

@@ -7,7 +7,7 @@ phpdoc_advanced_phan_closure_scope.php:37: Variable $this is undeclared [PhanUnd
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unverified"
 enforcement = "none"
 enforced_lines = "0/1"
 unrecognized_lines = []

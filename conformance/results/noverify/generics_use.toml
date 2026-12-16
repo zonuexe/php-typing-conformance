@@ -7,7 +7,7 @@ generics_use.php:47: Expression evaluated but not used [discardExpr]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unverified"
 enforcement = "none"
 enforced_lines = "0/1"
 unrecognized_lines = []

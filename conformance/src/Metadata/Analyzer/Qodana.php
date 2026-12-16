@@ -38,7 +38,7 @@ final class Qodana extends AnalyzerMetadata
 {
     public function name(): string
     {
-        return 'Qodana';
+        return 'Qodana / PhpStorm';
     }
 
     public function homepage(): string

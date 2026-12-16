@@ -1,6 +1,6 @@
 status = "Unknown"
 conformance_automated = "Pass"
-expected_diagnostic_count = 4
+expected_diagnostic_count = 3
 output = """
 phpdoc_advanced_psalm_seal_properties.php:75: Access to an undefined property Conformance\\Tests\\PhpdocAdvancedPsalmSealProperties\\SealedBag::$extra.
 phpdoc_advanced_psalm_seal_properties.php:84: Access to an undefined property Conformance\\Tests\\PhpdocAdvancedPsalmSealProperties\\UnsealedBag::$extra."""
@@ -8,8 +8,8 @@ errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "unverified"
-enforcement = "no-probes"
-enforced_lines = "0/0"
+enforcement = "none"
+enforced_lines = "0/1"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

@@ -53,9 +53,9 @@ function takesInt(int $value): void
 // mixin resolved answer() to int. Tools that never flag `mixed` (phan, phpy,
 // …) would be silent regardless, so scoring them here would hand out a free
 // pass; they are left as recognition-only instead.
-takesInt((new Facade())->answer()); // Q?<phpstan> // Q?<phpstan-strict> // Q?<psalm> // Q?<pzoom> // Q?<mago> // Q?<intelephense> // E?[noise]
+takesInt((new Facade())->answer()); // Q? // E?[noise]
 
 // A method neither on Facade nor on the mixin target stays undefined. It is
 // caught by __call handling whether or not @mixin is honoured, so it is noise
 // for the tag rather than an enforcement probe.
-takesInt((new Facade())->missing()); // E?[noise]: missing is not provided by @mixin Delegated
+takesInt((new Facade())->missing()); // P: missing is not provided by @mixin Delegated

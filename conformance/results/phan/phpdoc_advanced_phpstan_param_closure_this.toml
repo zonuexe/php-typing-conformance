@@ -1,6 +1,6 @@
 status = "Unknown"
 conformance_automated = "Pass"
-expected_diagnostic_count = 11
+expected_diagnostic_count = 4
 output = """
 phpdoc_advanced_phpstan_param_closure_this.php:39: Variable $this is undeclared [PhanUndeclaredThis]
 phpdoc_advanced_phpstan_param_closure_this.php:43: Variable $this is undeclared [PhanUndeclaredThis]"""

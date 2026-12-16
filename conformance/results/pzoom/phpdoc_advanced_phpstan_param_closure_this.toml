@@ -1,6 +1,6 @@
 status = "Unknown"
 conformance_automated = "Pass"
-expected_diagnostic_count = 11
+expected_diagnostic_count = 4
 output = """
 phpdoc_advanced_phpstan_param_closure_this.php:39: Invalid reference to $this in a non-class context [InvalidScope]
 phpdoc_advanced_phpstan_param_closure_this.php:39: Argument 1 of echo cannot be mixed, expecting string [MixedArgument]

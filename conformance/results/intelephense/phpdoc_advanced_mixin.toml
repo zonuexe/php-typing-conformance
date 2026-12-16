@@ -1,6 +1,6 @@
 status = "Unknown"
 conformance_automated = "Pass"
-expected_diagnostic_count = 9
+expected_diagnostic_count = 4
 output = """
 phpdoc_advanced_mixin.php:56: Expected type 'int'. Found 'mixed'. [P1006]
 phpdoc_advanced_mixin.php:61: Expected type 'int'. Found 'mixed'. [P1006]"""

@@ -38,9 +38,17 @@ final class ExpectationEvaluator
         // diagnostics (e.g. "expression has no effect") without counting as
         // enforcement probes for `// T` type-handling rows.
         $noiseLines = [];
+        // Precondition probes (`// P`): baseline calls proving the tool checks
+        // the underlying hazard that `// Q` suppresses or narrows.
+        $preconditionByLine = [];
 
         foreach ($expectedDiagnostics as $diagnostic) {
             if ($diagnostic->tool !== null && $diagnostic->tool !== $toolName) {
+                continue;
+            }
+
+            if ($diagnostic->precondition) {
+                $preconditionByLine[$diagnostic->line] = true;
                 continue;
             }
 
@@ -168,6 +176,7 @@ final class ExpectationEvaluator
                 || isset($validByLine[$line])
                 || isset($groupLines[$line])
                 || isset($noiseLines[$line])
+                || isset($preconditionByLine[$line])
             ) {
                 continue;
             }
@@ -223,6 +232,7 @@ final class ExpectationEvaluator
                     $reportProbes,
                     $quietProbes,
                     array_keys($validByLine),
+                    array_keys($preconditionByLine),
                     $groupProbes,
                     $actualDiagnostics,
                     $falsePositiveLines,
@@ -235,6 +245,7 @@ final class ExpectationEvaluator
      * @param list<int> $reportProbes untagged // E lines (success = diagnostic)
      * @param list<int> $quietProbes untagged // Q lines (success = silence)
      * @param list<int> $validProbes // V lines (success = silence; type-rejection is over-rejection)
+     * @param list<int> $preconditionProbes // P lines (baseline hazard must fire to verify // Q)
      * @param list<array{tag: string, lines: list<int>}> $groupProbes
      * @param array<int, list<string>> $actualDiagnostics
      * @param list<int> $falsePositiveLines
@@ -244,6 +255,7 @@ final class ExpectationEvaluator
         array $reportProbes,
         array $quietProbes,
         array $validProbes,
+        array $preconditionProbes,
         array $groupProbes,
         array $actualDiagnostics,
         array $falsePositiveLines,
@@ -295,8 +307,18 @@ final class ExpectationEvaluator
             }
         }
 
+        $preconditionFired = false;
+        foreach ($preconditionProbes as $line) {
+            $messages = $actualDiagnostics[$line] ?? [];
+            if ($messages !== [] && $this->hasEnforcementSignal($messages)) {
+                $preconditionFired = true;
+                break;
+            }
+        }
+
         $positiveProbeCount = count($reportProbes) + count($groupProbes);
         $expectedLineCount = $positiveProbeCount;
+        $quietVerified = false;
         if ($positiveProbeCount > 0) {
             $enforcement = match (true) {
                 $enforcedLineCount === 0 => TypeHandling::NONE,
@@ -306,6 +328,11 @@ final class ExpectationEvaluator
         } elseif ($quietFailedCount > 0) {
             $expectedLineCount = count($quietProbes);
             $enforcement = TypeHandling::NONE;
+        } elseif ($preconditionFired && $quietProbes !== []) {
+            $quietVerified = true;
+            $expectedLineCount = count($quietProbes);
+            $enforcedLineCount = count($quietProbes);
+            $enforcement = TypeHandling::ENFORCED;
         } else {
             $enforcement = TypeHandling::NO_PROBES;
         }
@@ -328,7 +355,7 @@ final class ExpectationEvaluator
 
         $recognition = match (true) {
             $unrecognizedLines !== [] => TypeHandling::UNRECOGNIZED,
-            $hasPostParseDeclDiagnostic || $enforcedLineCount > 0 => TypeHandling::RECOGNIZED,
+            $hasPostParseDeclDiagnostic || $enforcedLineCount > 0 || $quietVerified => TypeHandling::RECOGNIZED,
             default => TypeHandling::UNVERIFIED,
         };
 

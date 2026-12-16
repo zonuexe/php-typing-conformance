@@ -1,6 +1,6 @@
 status = "Unknown"
 conformance_automated = "Pass"
-expected_diagnostic_count = 4
+expected_diagnostic_count = 3
 output = """
 phpdoc_advanced_psalm_seal_properties.php:75: Property $extra accessed via magic method SealedBag::__set(): void.
 phpdoc_advanced_psalm_seal_properties.php:84: Property $extra accessed via magic method UnsealedBag::__set(): void."""
@@ -8,8 +8,8 @@ errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "unverified"
-enforcement = "no-probes"
-enforced_lines = "0/0"
+enforcement = "none"
+enforced_lines = "0/1"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

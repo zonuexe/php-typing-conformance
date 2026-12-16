@@ -1,6 +1,6 @@
 status = "Unknown"
 conformance_automated = "Pass"
-expected_diagnostic_count = 6
+expected_diagnostic_count = 5
 output = """
 phpdoc_advanced_psalm_seal_methods.php:72: Call to an undefined method Conformance\\Tests\\PhpdocAdvancedPsalmSealMethods\\Sealed::wave().
 phpdoc_advanced_psalm_seal_methods.php:81: Call to an undefined method Conformance\\Tests\\PhpdocAdvancedPsalmSealMethods\\Unsealed::wave()."""
@@ -8,8 +8,8 @@ errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "unverified"
-enforcement = "no-probes"
-enforced_lines = "0/0"
+enforcement = "none"
+enforced_lines = "0/1"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

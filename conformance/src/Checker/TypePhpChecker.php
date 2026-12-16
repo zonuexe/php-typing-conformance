@@ -78,6 +78,10 @@ final class TypePhpChecker implements Checker
     {
         $cmdParts = [
             escapeshellarg($this->phpBinary),
+            '-d',
+            'display_errors=0',
+            '-d',
+            'log_errors=0',
             escapeshellarg($this->workerPath),
             '--worker-json',
             escapeshellarg($testCase->path),
@@ -107,6 +111,7 @@ final class TypePhpChecker implements Checker
         while (true) {
             $status = proc_get_status($proc);
             $stdout .= stream_get_contents($pipes[1]) ?: '';
+            stream_get_contents($pipes[2]);
             if (!$status['running']) {
                 break;
             }
@@ -119,6 +124,7 @@ final class TypePhpChecker implements Checker
         }
 
         $stdout .= stream_get_contents($pipes[1]) ?: '';
+        stream_get_contents($pipes[2]);
         fclose($pipes[1]);
         fclose($pipes[2]);
         proc_close($proc);

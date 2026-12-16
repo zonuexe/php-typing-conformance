@@ -7,7 +7,7 @@ namespace Conformance\Tests\PhpdocBasicsLocalVarContract;
 /**
  * `@var` type contracts on local variables
  *
- * Inline `@var T $x` annotations are widely discouraged as type
+ * Inline variable type annotations are widely discouraged as type
  * contracts: in static analysis they often act as unchecked overrides rather
  * than verified bindings, which can mask real type mismatches.
  *
@@ -28,5 +28,4 @@ function takesInt(int $value): void
 $valid = 1; // V
 takesInt($valid); // V
 
-/** @var int $mismatched */
-$mismatched = 'not-an-int'; // E?: inline @var conflicts with assigned value (observed behavior only; not recommended as a contract)
+/** @var int $mismatched */ $mismatched = 'not-an-int'; // E: inline @var conflicts with assigned value (observed behavior only; not recommended as a contract)

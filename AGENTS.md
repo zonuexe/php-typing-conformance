@@ -179,6 +179,7 @@ Current checker columns in the report, in display order:
 - `phan`
 - `phpstan`
 - `psalm`
+- `typephp`
 - `mago`
 - `mir`
 - `phpantom`
@@ -322,7 +323,7 @@ Both facets are now derived by `ExpectationEvaluator` and stored per result:
 
 | TOML key | Meaning |
 | --- | --- |
-| `recognition` | `recognized` / `unrecognized` |
+| `recognition` | `recognized` / `unrecognized` / `unverified` |
 | `enforcement` | `enforced` / `partial` / `none` / `no-probes` |
 | `enforced_lines` | `n/m` — expected violation lines actually reported |
 | `unrecognized_lines` | `// T` lines with a type-resolution failure (not style / documented-vs-declared noise) |
@@ -379,7 +380,7 @@ false positive.
 - Mark the declaration of any PHPDoc type spelling under test with `// T: <spelling>`, for example `function acceptsByte($value): void // T: int-range<0, 255>`. The marker turns the row into a recognition/enforcement row and stops "your dialect is unknown to me" diagnostics from counting as unexpected errors. It also covers the docblock directly above the declaration, since analyzers disagree about which of the two lines to blame.
 - Mark values the spelling *admits* with `// V` (valid control). Enforcement is genuine only when those lines stay silent and the `// E` lines fire. A type-rejection on a `// V` line is over-rejection — the matrix says Incidental, not Enforced. Do not use `// Q` for this: quiet probes *count* silence as honouring a suppress tag.
 - Do not put `// E?` on a declaration to mean "this spelling may not parse". That is recognition: use `// T`. An optional-only Pass/Fail row treats silence as Pass, which hides "the tool did nothing".
-- A tag whose honour signal is silence (narrowing, `@param-out`, `@not-deprecated`) needs `// Q` / `// Q?`, not `// E?`. `// E?` on the honour-is-silence line makes every outcome Pass.
+- A tag whose honour signal is silence (narrowing, `@param-out`, `@not-deprecated`) needs `// Q` / `// Q?`, not `// E?`. `// E?` on the honour-is-silence line makes every outcome Pass. Pair `// Q` with a `// P` precondition baseline line where the hazard is *not* suppressed so silent tools are marked `unverified` rather than `enforced`.
 - Do not add `// T` to a test that is about *reporting* behaviour rather than spelling recognition — `phpdoc_advanced_param_typehint_nullable_mismatch` uses ordinary types and stays a Pass/Fail row.
 - An annotation tag under test is marked the same way, `// T: @phpstan-assert`. The facets read the same as for a type spelling: recognition is "does the analyzer accept the tag", enforcement is "does it act on what the tag claims". A tag whose effect is a *narrowing* has to be probed by something the narrowing makes impossible, since ignoring it is otherwise silent — see `phpdoc_advanced_vendor_prefixed_assert_phpstan`, where an `is_string()` check becomes always-false once the assertion is applied.
 - Tag opinionated/advisory tests (PHPStan strict-rules, deprecations, doc conventions — anything with no runtime-safety impact) with a `@conformance-kind style` line in the leading docblock. Untagged tests default to `soundness`. The HTML report splits these into two tables: a soundness matrix (Pass/Fail) and a style matrix that only shows whether each analyzer opts into reporting the rule.

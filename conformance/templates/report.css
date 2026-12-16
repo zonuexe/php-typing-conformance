@@ -226,6 +226,13 @@ thead th {
   z-index: 1;
 }
 
+/* Each sticky th creates its own stacking context at z-index: 1, so a later
+   sibling th would otherwise paint over an earlier column's hover popup. */
+thead th:hover,
+thead th:focus-within {
+  z-index: 20;
+}
+
 /* Version numbers and release dates line up column-wise. */
 time,
 .hover-card__trigger { font-variant-numeric: tabular-nums; }

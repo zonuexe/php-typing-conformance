@@ -21,6 +21,7 @@ use Conformance\Checker\PhpyChecker;
 use Conformance\Checker\PunChecker;
 use Conformance\Checker\PzoomChecker;
 use Conformance\Checker\SteinsChecker;
+use Conformance\Checker\TypePhpChecker;
 use Conformance\Discovery\TestCaseDiscovery;
 use Conformance\Expectation\ExpectationEvaluator;
 use Conformance\Expectation\ExpectationParser;
@@ -248,6 +249,7 @@ $sonarQubeChecker = new SonarQubeChecker(
         : 'http://127.0.0.1:9000',
     token: (string) (getenv('SONAR_TOKEN') ?: ''),
 );
+$typePhpChecker = new TypePhpChecker();
 $checkers = [$phanChecker, $phpStanChecker, $phpStanStrictChecker, $psalmChecker, $pzoomChecker, $magoChecker, $phpantomChecker, $punChecker, $mirChecker, $noVerifyChecker, $intelephenseChecker, $phpyChecker, $steinsChecker, $phpactorChecker];
 
 // Optional `--tool NAME` / `--tool=NAME` filter: run and persist only the
@@ -280,6 +282,10 @@ if ($toolFilter !== null) {
         }
 
         $checkers[] = $sonarQubeChecker;
+    }
+
+    if (in_array('typephp', $selected, true)) {
+        $checkers[] = $typePhpChecker;
     }
 
     $checkers = array_values(array_filter(

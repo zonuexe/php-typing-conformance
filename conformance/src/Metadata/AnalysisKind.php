@@ -17,6 +17,12 @@ enum AnalysisKind: string
     /** Aims at type correctness. */
     case TypeChecker = 'Type checker';
 
+    /** Reports only provable runtime breakage without speculative warnings. */
+    case ProofChecker = 'Proof checker';
+
+    /** Enforces PHPDoc contracts dynamically when code executes at runtime. */
+    case RuntimeEnforcer = 'Runtime enforcer';
+
     /**
      * Aims at a rule catalogue, powered by the tool's own (usually
      * simpler) type inference.

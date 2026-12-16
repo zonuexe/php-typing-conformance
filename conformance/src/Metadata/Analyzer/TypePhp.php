@@ -28,7 +28,7 @@ final class TypePhp extends AnalyzerMetadata
 
     public function analysis(): AnalysisKind
     {
-        return AnalysisKind::TypeChecker;
+        return AnalysisKind::RuntimeEnforcer;
     }
 
     public function interfaces(): array

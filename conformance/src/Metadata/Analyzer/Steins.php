@@ -27,7 +27,7 @@ final class Steins extends AnalyzerMetadata
 
     public function analysis(): AnalysisKind
     {
-        return AnalysisKind::TypeChecker;
+        return AnalysisKind::ProofChecker;
     }
 
     public function interfaces(): array

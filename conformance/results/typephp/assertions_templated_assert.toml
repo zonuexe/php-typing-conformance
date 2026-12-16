@@ -1,13 +1,7 @@
 status = "Unknown"
-conformance_automated = "Pass"
+conformance_automated = "Not measured"
 expected_diagnostic_count = 4
 output = ""
 errors_diff = ""
-notes = ""
+notes = "Runtime enforcer skipped: no top-level executable statements or constant contracts"
 ignore_errors = []
-recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "2/4"
-unrecognized_lines = []
-false_positive_lines = []
-over_rejected_lines = []

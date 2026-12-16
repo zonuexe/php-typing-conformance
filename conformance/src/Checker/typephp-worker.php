@@ -24,8 +24,36 @@ if (($args[0] ?? '') === '--version') {
     exit(0);
 }
 
+if (($args[0] ?? '') === '--check-coverage' && isset($args[1])) {
+    $file = $args[1];
+    $code = file_get_contents($file);
+    if ($code === false) {
+        echo json_encode(['covered' => false, 'reason' => 'unreadable file']);
+        exit(0);
+    }
+    $parser = (new ParserFactory())->createForHostVersion();
+    try {
+        $ast = $parser->parse($code);
+    } catch (\Throwable) {
+        echo json_encode(['covered' => false, 'reason' => 'parse error']);
+        exit(0);
+    }
+    if ($ast === null) {
+        echo json_encode(['covered' => false, 'reason' => 'null AST']);
+        exit(0);
+    }
+    $targets = [];
+    collectTopLevelExecutableStatements($ast, $targets);
+    $hasContracts = $targets !== [] || hasConstantVarContract($ast);
+    echo json_encode([
+        'covered' => $hasContracts,
+        'reason' => $hasContracts ? '' : 'Runtime enforcer skipped: no top-level executable statements or constant contracts',
+    ]);
+    exit(0);
+}
+
 if (($args[0] ?? '') !== '--worker-json' || !isset($args[1])) {
-    fwrite(STDERR, "Usage: php typephp-worker.php --version | --worker-json <file> [support...]\n");
+    fwrite(STDERR, "Usage: php typephp-worker.php --version | --check-coverage <file> | --worker-json <file> [support...]\n");
     exit(2);
 }
 
@@ -223,4 +251,37 @@ function collectTopLevelExecutableStatements(array $stmts, array &$targets): voi
             ];
         }
     }
+}
+
+/**
+ * @param list<Stmt> $stmts
+ */
+function hasConstantVarContract(array $stmts): bool
+{
+    foreach ($stmts as $stmt) {
+        if ($stmt instanceof Stmt\Namespace_) {
+            if (hasConstantVarContract($stmt->stmts)) {
+                return true;
+            }
+            continue;
+        }
+        if ($stmt instanceof Stmt\Const_) {
+            $doc = $stmt->getDocComment();
+            if ($doc !== null && str_contains($doc->getText(), '@var')) {
+                return true;
+            }
+        }
+        if ($stmt instanceof Stmt\Class_ || $stmt instanceof Stmt\Interface_ || $stmt instanceof Stmt\Trait_ || $stmt instanceof Stmt\Enum_) {
+            foreach ($stmt->stmts as $member) {
+                if ($member instanceof Stmt\ClassConst) {
+                    $doc = $member->getDocComment();
+                    if ($doc !== null && str_contains($doc->getText(), '@var')) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+
+    return false;
 }

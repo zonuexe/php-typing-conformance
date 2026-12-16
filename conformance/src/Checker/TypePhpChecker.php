@@ -11,6 +11,7 @@ use function escapeshellarg;
 use function exec;
 use function fclose;
 use function implode;
+use function in_array;
 use function is_array;
 use function is_resource;
 use function json_decode;
@@ -38,9 +39,12 @@ use function usleep;
  *
  * Shown between `psalm` and `mago` in `Report::DISPLAY_TOOLS` (run via `--tool=typephp`).
  */
-final class TypePhpChecker implements Checker
+final class TypePhpChecker implements CoverageAware
 {
     private readonly string $workerPath;
+
+    /** @var array<string, array{covered: bool, reason: string}> */
+    private array $coverageCache = [];
 
     public function __construct(
         private readonly string $phpBinary = PHP_BINARY,
@@ -69,6 +73,62 @@ final class TypePhpChecker implements Checker
         }
 
         return trim(implode("\n", $output));
+    }
+
+    public function covers(TestCase $testCase): bool
+    {
+        return $this->checkCoverage($testCase)['covered'];
+    }
+
+    public function coverageGap(TestCase $testCase): string
+    {
+        return $this->checkCoverage($testCase)['reason'];
+    }
+
+    /**
+     * @return array{covered: bool, reason: string}
+     */
+    private function checkCoverage(TestCase $testCase): array
+    {
+        if (isset($this->coverageCache[$testCase->path])) {
+            return $this->coverageCache[$testCase->path];
+        }
+
+        if (in_array($testCase->groupKey, ['debug', 'directives', 'stubs'], true)) {
+            return $this->coverageCache[$testCase->path] = [
+                'covered' => false,
+                'reason' => sprintf('Runtime enforcer skipped: %s tests are static-only', $testCase->groupKey),
+            ];
+        }
+
+        $command = sprintf(
+            '%s -d display_errors=0 -d log_errors=0 %s --check-coverage %s',
+            escapeshellarg($this->phpBinary),
+            escapeshellarg($this->workerPath),
+            escapeshellarg($testCase->path),
+        );
+        exec($command, $output, $exitCode);
+
+        if ($exitCode !== 0) {
+            return $this->coverageCache[$testCase->path] = [
+                'covered' => false,
+                'reason' => 'Runtime enforcer coverage check failed',
+            ];
+        }
+
+        /** @var mixed $data */
+        $data = json_decode(trim(implode("\n", $output)), true);
+        if (!is_array($data)) {
+            return $this->coverageCache[$testCase->path] = [
+                'covered' => false,
+                'reason' => 'Runtime enforcer coverage check returned invalid output',
+            ];
+        }
+
+        return $this->coverageCache[$testCase->path] = [
+            'covered' => (bool) ($data['covered'] ?? false),
+            'reason' => (string) ($data['reason'] ?? ''),
+        ];
     }
 
     /**

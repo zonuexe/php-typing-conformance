@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_advanced_object_shape_variants.php:55: Conformance\\Tests\\PhpdocAdvancedObjectShapeVariants\\takesOptionalObjectShape(): Argument $shape->foo must be of type int, string 'wrong' given
+phpdoc_advanced_object_shape_variants.php:56: Conformance\\Tests\\PhpdocAdvancedObjectShapeVariants\\takesWritableObjectShape(): Argument $shape->foo must be of type int, string 'wrong' given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = "phpdoc_basics_local_var_contract.php:31: Documented type is not compatible with the inferred type. [P1131]"
+errors_diff = "Line 31: Unexpected errors [\"Documented type is not compatible with the inferred type. [P1131]\"]"
+notes = ""
+ignore_errors = []

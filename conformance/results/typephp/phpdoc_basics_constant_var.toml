@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+phpdoc_basics_constant_var.php:30: Constant Conformance\\Tests\\PhpdocBasicsConstantVar\\AppConfig::INVALID_RETRIES must be of type positive-int, zero int (0) given
+phpdoc_basics_constant_var.php:41: Constant Conformance\\Tests\\PhpdocBasicsConstantVar\\EMPTY_NAME must be of type non-empty-string, empty string ('') given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

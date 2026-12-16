@@ -18,6 +18,7 @@ use Conformance\Metadata\Analyzer\Pun;
 use Conformance\Metadata\Analyzer\Pzoom;
 use Conformance\Metadata\Analyzer\Qodana;
 use Conformance\Metadata\Analyzer\Steins;
+use Conformance\Metadata\Analyzer\TypePhp;
 use RuntimeException;
 use function sprintf;
 
@@ -49,6 +50,7 @@ final class AnalyzerCatalog
         'pzoom' => Pzoom::class,
         'steins' => Steins::class,
         'pun' => Pun::class,
+        'typephp' => TypePhp::class,
     ];
 
     /**

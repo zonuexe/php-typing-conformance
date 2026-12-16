@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = """
+native_types_signed_int_inference.php:36: Conformance\\Tests\\NativeTypesSignedIntInference\\takesPositiveInt(): Argument $value must be of type positive-int, negative int (-5) given
+native_types_signed_int_inference.php:38: Conformance\\Tests\\NativeTypesSignedIntInference\\takesNegativeInt(): Argument $value must be of type negative-int, int (15) given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

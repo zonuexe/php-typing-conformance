@@ -1,0 +1,13 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 6
+output = "phpdoc_advanced_closure_signature_return_union.php:56: Conformance\\Tests\\PhpdocAdvancedClosureSignatureReturnUnion\\takesReturnWrapped(): Argument $baz must be of type Closure, string 'hello' given"
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/6"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

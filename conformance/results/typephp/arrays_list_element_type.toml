@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 1
+output = "arrays_list_element_type.php:24: Conformance\\Tests\\ArraysListElementType\\takesIntList(): Argument $values[0] must be of type int, string 'x' given"
+errors_diff = ""
+notes = ""
+ignore_errors = []

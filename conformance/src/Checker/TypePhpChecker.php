@@ -36,8 +36,7 @@ use function usleep;
  * (`TypePHP::getViolations()`) are mapped back to the originating statement line;
  * PHP native runtime errors and uncalled function bodies are not counted.
  *
- * Kept out of `Report::DISPLAY_TOOLS` and default full runs (run explicitly via
- * `--tool=typephp`).
+ * Shown between `psalm` and `mago` in `Report::DISPLAY_TOOLS` (run via `--tool=typephp`).
  */
 final class TypePhpChecker implements Checker
 {

@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 3
+output = """
+phpdoc_advanced_fallback_scalar.php:47: Conformance\\Tests\\PhpdocAdvancedFallbackScalar\\acceptsScalar(): Argument $value must be of type scalar, list (2 items) given
+phpdoc_advanced_fallback_scalar.php:48: Conformance\\Tests\\PhpdocAdvancedFallbackScalar\\acceptsScalar(): Argument $value must be of type scalar, stdClass given
+phpdoc_advanced_fallback_scalar.php:49: Conformance\\Tests\\PhpdocAdvancedFallbackScalar\\acceptsScalar(): Argument $value must be of type scalar, null given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "3/3"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

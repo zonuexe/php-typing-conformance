@@ -1,0 +1,16 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 6
+output = """
+phpdoc_advanced_psalm_consistent_templates.php:70: Conformance\\Tests\\PhpdocAdvancedPsalmConsistentTemplates\\PinnedChild::__construct(): Argument $value (template T = string) must be of type string, stdClass given
+phpdoc_advanced_psalm_consistent_templates.php:70: Property Conformance\\Tests\\PhpdocAdvancedPsalmConsistentTemplates\\PinnedChild::$value must be of type string, stdClass given
+phpdoc_advanced_psalm_consistent_templates.php:70: Conformance\\Tests\\PhpdocAdvancedPsalmConsistentTemplates\\PinnedChild::getInstance(): Return value expects Conformance\\Tests\\PhpdocAdvancedPsalmConsistentTemplates\\PinnedChild<invariant stdClass>, but Conformance\\Tests\\PhpdocAdvancedPsalmConsistentTemplates\\PinnedChild<string> was returned"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

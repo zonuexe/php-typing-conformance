@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 4
+output = "generics_extends_implements.php:61: Conformance\\Tests\\GenericsExtendsImplements\\takesStringBox(): Argument $box expects Conformance\\Tests\\GenericsExtendsImplements\\Box<invariant string>, but Conformance\\Tests\\GenericsExtendsImplements\\Box<int> was given"
+errors_diff = ""
+notes = ""
+ignore_errors = []

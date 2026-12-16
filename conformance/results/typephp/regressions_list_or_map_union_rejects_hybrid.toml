@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 2
+output = "regressions_list_or_map_union_rejects_hybrid.php:37: Conformance\\Tests\\RegressionsListOrMapUnionRejectsHybrid\\attrs(): Argument $values key must be of type string, zero int (0) given"
+errors_diff = ""
+notes = ""
+ignore_errors = []

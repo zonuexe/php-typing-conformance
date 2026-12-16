@@ -1,0 +1,9 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 9
+output = """
+psr_phpdoc_param_return.php:44: Conformance\\Tests\\PsrPhpdocParamReturn\\encodeMessage(): Argument $message must be of type string, int (42) given
+psr_phpdoc_param_return.php:47: Conformance\\Tests\\PsrPhpdocParamReturn\\encodeMessage(): Argument $message must be of type string, int (1) given"""
+errors_diff = ""
+notes = ""
+ignore_errors = []

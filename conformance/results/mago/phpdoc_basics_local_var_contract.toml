@@ -1,0 +1,7 @@
+status = "Unknown"
+conformance_automated = "Fail"
+expected_diagnostic_count = 1
+output = "phpdoc_basics_local_var_contract.php:31: Docblock type mismatch for variable `$mismatched`. [docblock-type-mismatch]"
+errors_diff = "Line 31: Unexpected errors [\"Docblock type mismatch for variable `$mismatched`. [docblock-type-mismatch]\"]"
+notes = ""
+ignore_errors = []

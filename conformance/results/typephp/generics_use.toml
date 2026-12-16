@@ -1,0 +1,15 @@
+status = "Unknown"
+conformance_automated = "Pass"
+expected_diagnostic_count = 4
+output = """
+generics_use.php:47: Conformance\\Tests\\GenericsUse\\IntHolder::wrap(): Argument $value (template T = int) must be of type int, string 'x' given
+generics_use.php:47: Conformance\\Tests\\GenericsUse\\IntHolder::wrap(): Return value must be of type int, string 'x' returned"""
+errors_diff = ""
+notes = ""
+ignore_errors = []
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = []
+false_positive_lines = []
+over_rejected_lines = []

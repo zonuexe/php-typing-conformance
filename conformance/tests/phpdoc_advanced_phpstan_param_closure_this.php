@@ -36,9 +36,9 @@ runWithHost(function (): void {
     // `$this` as out of scope, so a diagnostic means the tag was not applied.
     // Scoped to the analyzers that model the tag so silence-by-default tools do
     // not earn a free pass.
-    echo $this->label; // Q?<phpstan> // Q?<phpstan-strict> // Q?<psalm> // Q?<pzoom> // Q?<mago> // Q?<phan> // Q?<intelephense> // Q?<phpy> // E?[noise]
+    echo $this->label; // Q? // E?[noise]
 
     // A property that Host does not declare. Tools that ignore the tag also
     // report this (via out-of-scope `$this`), so it is noise for the tag.
-    echo $this->missing; // E?[noise]: Host has no $missing under @param-closure-this
+    echo $this->missing; // P: Host has no $missing under @param-closure-this
 });

@@ -27,6 +27,13 @@ final readonly class ExpectedDiagnostic
          * honouring a suppress tag.
          */
         public bool $valid = false,
+        /**
+         * Precondition probe (`// P`): a baseline call where the hazard under
+         * test is *not* suppressed/narrowed. Used alongside `// Q` so silence on
+         * `// Q` only counts as honouring the tag when the analyzer actually
+         * reports the baseline hazard on `// P`.
+         */
+        public bool $precondition = false,
     ) {
     }
 }

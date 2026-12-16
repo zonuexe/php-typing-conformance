@@ -69,7 +69,7 @@ $sealed->greet(); // V
 // Rejected by every default-sealing tool, tag or no tag — baseline, not the
 // seal tag under test. A bare statement avoids a confounding mixed-return
 // diagnostic from the surrounding expression.
-$sealed->wave(); // E?[noise]: undeclared magic method rejected by default sealing
+$sealed->wave(); // P: undeclared magic method rejected by default sealing
 
 $unsealed = new Unsealed();
 $unsealed->greet(); // V
@@ -78,4 +78,4 @@ $unsealed->greet(); // V
 // this undeclared call is allowed (silence). A tool that ignores the tag still
 // reports it; that report is noise, not tag enforcement. Quiet is origin-only
 // (Psalm/pzoom), the only tools confirmed to model the no-seal lever.
-$unsealed->wave(); // Q?<psalm> // Q?<pzoom> // E?[noise]
+$unsealed->wave(); // Q? // E?[noise]

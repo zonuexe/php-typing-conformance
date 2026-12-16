@@ -36,7 +36,7 @@ function expect(string $label, mixed $actual, mixed $expected): void
 
 $evaluator = new ExpectationEvaluator();
 
-$e = static fn (int $line, bool $required = false, bool $valid = false, bool $quiet = false): ExpectedDiagnostic => new ExpectedDiagnostic(
+$e = static fn (int $line, bool $required = false, bool $valid = false, bool $quiet = false, bool $precondition = false): ExpectedDiagnostic => new ExpectedDiagnostic(
     line: $line,
     required: $required,
     tool: null,
@@ -45,6 +45,7 @@ $e = static fn (int $line, bool $required = false, bool $valid = false, bool $qu
     comment: '',
     quiet: $quiet,
     valid: $valid,
+    precondition: $precondition,
 );
 
 $t = static fn (int $line, string $spelling = 'number'): TypeMarker => new TypeMarker(line: $line, spelling: $spelling);
@@ -172,6 +173,27 @@ $got = $evaluator->evaluate(
 );
 expect('quiet-only/enforcement', $got->typeHandling?->enforcement, TypeHandling::NO_PROBES);
 expect('quiet-only/recognition', $got->typeHandling?->recognition, TypeHandling::UNVERIFIED);
+
+// // Q silence WITH a firing // P precondition probe proves ENFORCED + RECOGNIZED.
+$got = $evaluator->evaluate(
+    [$e(15, precondition: true), $e(20, required: true, quiet: true)],
+    [15 => ['Parameter expects string, null given. [argument.type]']],
+    'phpstan',
+    [$t(5)],
+);
+expect('quiet-with-precondition/enforcement', $got->typeHandling?->enforcement, TypeHandling::ENFORCED);
+expect('quiet-with-precondition/recognition', $got->typeHandling?->recognition, TypeHandling::RECOGNIZED);
+expect('quiet-with-precondition/verdict', $got->conformanceAutomated, 'Pass');
+
+// // Q silence when // P precondition is ALSO silent stays NO_PROBES + UNVERIFIED.
+$got = $evaluator->evaluate(
+    [$e(15, precondition: true), $e(20, required: true, quiet: true)],
+    [],
+    'phpactor',
+    [$t(5)],
+);
+expect('quiet-with-silent-precondition/enforcement', $got->typeHandling?->enforcement, TypeHandling::NO_PROBES);
+expect('quiet-with-silent-precondition/recognition', $got->typeHandling?->recognition, TypeHandling::UNVERIFIED);
 
 // Phpactor namespace-less dumpType is incidental, not enforcement.
 $got = $evaluator->evaluate(

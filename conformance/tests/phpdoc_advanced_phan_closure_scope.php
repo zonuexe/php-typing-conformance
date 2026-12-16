@@ -30,11 +30,11 @@ function makePrinter(): \Closure // T: @phan-closure-scope
         // Tools that honour the tag resolve $this as Host; others reject $this.
         // Silence is the discriminator, so this is scoped to Phan rather than
         // awarding a free pass to tools that do not model the tag.
-        echo $this->label; // Q?<phan> // E?[noise]
+        echo $this->label; // Q? // E?[noise]
 
         // A tool that ignores @phan-closure-scope also reports this line because
         // `$this` is unavailable, so the diagnostic is noise for tag enforcement.
-        echo $this->missing; // E?[noise]: Host has no $missing under @phan-closure-scope
+        echo $this->missing; // P: Host has no $missing under @phan-closure-scope
     };
 }
 

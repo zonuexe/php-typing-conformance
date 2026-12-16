@@ -1,6 +1,6 @@
 status = "Unknown"
 conformance_automated = "Pass"
-expected_diagnostic_count = 11
+expected_diagnostic_count = 4
 output = """
 phpdoc_advanced_phpstan_param_closure_this.php:39: Undefined variable "$this" [undefined_variable]
 phpdoc_advanced_phpstan_param_closure_this.php:43: Undefined variable "$this" [undefined_variable]"""
@@ -8,8 +8,8 @@ errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "unverified"
-enforcement = "no-probes"
-enforced_lines = "0/0"
+enforcement = "none"
+enforced_lines = "0/1"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

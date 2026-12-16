@@ -1,6 +1,6 @@
 status = "Unknown"
 conformance_automated = "Pass"
-expected_diagnostic_count = 9
+expected_diagnostic_count = 4
 output = "phpdoc_advanced_mixin.php:34: param $arguments miss matched with phpdoc type <<list<mixed>>> [funcParamTypeMissMatch]"
 errors_diff = ""
 notes = ""

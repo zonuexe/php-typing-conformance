@@ -23,8 +23,9 @@ final class ExpectationParser
             // `// Q` / `// Q?`: expect silence — success for suppress/ignore tags.
             // `// V`: valid control — this line must stay silent or enforcement
             // is incidental (the analyzer also rejects values the type admits).
+            // `// P`: precondition baseline — must fire for `// Q` to be verified.
             if (!preg_match_all(
-                '/\/\/\s*([EQV])(\?)?(?:<([^>]+)>)?(?:\[([^\]]+)\])?(?::\s*(.*?))?(?=(?:\s*\/\/\s*[EQV]|$))/',
+                '/\/\/\s*([EQVP])(\?)?(?:<([^>]+)>)?(?:\[([^\]]+)\])?(?::\s*(.*?))?(?=(?:\s*\/\/\s*[EQVP]|$))/',
                 $line,
                 $matches,
                 PREG_SET_ORDER,
@@ -45,13 +46,14 @@ final class ExpectationParser
 
                 $diagnostics[] = new ExpectedDiagnostic(
                     line: $lineNumber,
-                    required: $kind === 'V' ? true : ($match[2] ?? '') !== '?',
+                    required: $kind === 'V' ? true : ($kind === 'P' ? false : ($match[2] ?? '') !== '?'),
                     tool: $tool !== '' ? $tool : null,
                     tag: $tag !== '' ? $tag : null,
                     allowMultiple: $allowMultiple,
                     comment: trim((string) ($match[5] ?? '')),
                     quiet: $kind === 'Q',
                     valid: $kind === 'V',
+                    precondition: $kind === 'P',
                 );
             }
         }

@@ -72,7 +72,7 @@ $sealed->name = 'Ada'; // V
 
 // Rejected by every default-sealing tool, tag or no tag — baseline, not the
 // seal tag under test.
-$sealed->extra = 1; // E?[noise]: undeclared magic property rejected by default sealing
+$sealed->extra = 1; // P: undeclared magic property rejected by default sealing
 
 $unsealed = new UnsealedBag();
 $unsealed->name = 'Ada'; // V
@@ -81,4 +81,4 @@ $unsealed->name = 'Ada'; // V
 // this undeclared assignment is allowed (silence). A tool that ignores the tag
 // still reports it; that report is noise, not tag enforcement. Quiet is
 // origin-only (Psalm/pzoom), the only tools confirmed to model the no-seal lever.
-$unsealed->extra = 1; // Q?<psalm> // Q?<pzoom> // E?[noise]
+$unsealed->extra = 1; // Q? // E?[noise]

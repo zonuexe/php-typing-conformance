@@ -155,6 +155,30 @@ p.updated {
 
 .overview { margin-bottom: 1.5em; }
 
+.callout {
+  max-width: var(--measure);
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--link);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
+.callout__title {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+}
+
+.callout ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.callout li + li { margin-top: 0.25rem; }
+
 p.crumb {
   margin: 0 0 0.75rem;
   font-size: var(--text-ui);

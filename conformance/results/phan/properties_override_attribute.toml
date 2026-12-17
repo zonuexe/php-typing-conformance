@@ -1,7 +1,9 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 5
-output = "properties_override_attribute.php:51: Saw an @override annotation for property \\Conformance\\Tests\\PropertiesOverrideAttribute\\MissingParentProperty::other, but could not find an overridden property [PhanCommentOverrideOnNonOverrideProperty]"
+output = """
+properties_override_attribute.php:51: Saw an @override annotation for property \\Conformance\\Tests\\PropertiesOverrideAttribute\\MissingParentProperty::other, but could not find an overridden property [PhanCommentOverrideOnNonOverrideProperty]
+properties_override_attribute.php:57: Attribute #[Override] on \\Conformance\\Tests\\PropertiesOverrideAttribute\\OverrideOnConstant::FLAG is only supported in PHP 8.6+. [PhanCompatibleOverrideAttribute]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

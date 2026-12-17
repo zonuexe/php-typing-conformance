@@ -1,9 +1,13 @@
 status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 5
-output = ""
+output = """
+constants_override_attribute.php:28: Attribute #[Override] on \\Conformance\\Tests\\ConstantsOverrideAttribute\\ValidConstantOverride::CODE is only supported in PHP 8.6+. [PhanCompatibleOverrideAttribute]
+constants_override_attribute.php:34: Attribute #[Override] on \\Conformance\\Tests\\ConstantsOverrideAttribute\\MissingParentConstant::OTHER is only supported in PHP 8.6+. [PhanCompatibleOverrideAttribute]
+constants_override_attribute.php:39: Attribute #[Override] on \\Conformance\\Tests\\ConstantsOverrideAttribute\\ValidEnumCaseOverride::FLAG is only supported in PHP 8.6+. [PhanCompatibleOverrideAttribute]
+constants_override_attribute.php:45: Attribute #[Override] on \\Conformance\\Tests\\ConstantsOverrideAttribute\\MissingEnumCaseOverride::UNKNOWN is only supported in PHP 8.6+. [PhanCompatibleOverrideAttribute]"""
 errors_diff = """
-Lines 33, 34: Expected error (tag missing)
-Lines 45, 46: Expected error (tag enum_missing)"""
+Line 28: Expected valid value to be accepted, got ["Attribute #[Override] on \\\\Conformance\\\\Tests\\\\ConstantsOverrideAttribute\\\\ValidConstantOverride::CODE is only supported in PHP 8.6+. [PhanCompatibleOverrideAttribute]"]
+Line 39: Unexpected errors ["Attribute #[Override] on \\\\Conformance\\\\Tests\\\\ConstantsOverrideAttribute\\\\ValidEnumCaseOverride::FLAG is only supported in PHP 8.6+. [PhanCompatibleOverrideAttribute]"]"""
 notes = ""
 ignore_errors = []

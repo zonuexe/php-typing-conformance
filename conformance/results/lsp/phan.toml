@@ -1,5 +1,5 @@
 tool = "phan"
-version = "Phan 6.0.10"
+version = "PHP Warning:  PHP Startup: Unable to load dynamic library 'pcov' (tried: /opt/homebrew/lib/php/pecl/20261112/pcov (dlopen(/opt/homebrew/lib/php/pecl/20261112/pcov, 0x0009): tried: '/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file), '/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file)), /opt/homebrew/lib/php/pecl/20261112/pcov.so (dlopen(/opt/homebrew/lib/php/pecl/20261112/pcov.so, 0x0009): tried: '/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file), '/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file))) in Unknown on line 0"
 server_info = ""
 dynamic_registrations = []
 raw_capabilities = "{\"textDocumentSync\":{\"openClose\":true,\"change\":1,\"willSave\":null,\"willSaveWaitUntil\":null,\"save\":{\"includeText\":true}},\"completionProvider\":{\"resolveProvider\":false,\"triggerCharacters\":[\"$\",\">\"]},\"definitionProvider\":true,\"typeDefinitionProvider\":true,\"hoverProvider\":true}"
@@ -146,14 +146,14 @@ verdict = "precise"
 [hover.int-range]
 feature = "Integer range from @var"
 expected = "int<1, 100>"
-shown = "`50`"
-verdict = "other"
+shown = ""
+verdict = "none"
 
 [hover.generic-call]
 feature = "@template T resolved through a call"
 expected = "string"
-shown = "`'alpha'|'beta'`"
-verdict = "other"
+shown = "`string`"
+verdict = "precise"
 
 [hover.in-array-narrowing]
 feature = "Nullable needle narrowed by strict in_array()"

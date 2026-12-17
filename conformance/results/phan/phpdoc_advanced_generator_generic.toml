@@ -1,7 +1,7 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = "phpdoc_advanced_generator_generic.php:48: Argument 1 ($generator) is integers() of type \\Generator|\\Generator<int,int,void,bool>|\\Iterator|\\Traversable|iterable but \\Conformance\\Tests\\PhpdocAdvancedGeneratorGeneric\\takesStringGenerator() takes \\Generator<int,string,void,bool> defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/phpdoc_advanced_generator_generic.php:43 [PhanTypeMismatchArgument]"
+output = "phpdoc_advanced_generator_generic.php:48: Argument 1 ($generator) is integers() of type \\Generator<int,int,void,bool> but \\Conformance\\Tests\\PhpdocAdvancedGeneratorGeneric\\takesStringGenerator() takes \\Generator<int,string,void,bool> defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/phpdoc_advanced_generator_generic.php:43 [PhanTypeMismatchArgument]"
 errors_diff = ""
 notes = ""
 ignore_errors = []

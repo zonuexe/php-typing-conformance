@@ -1,7 +1,9 @@
 status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 8
-output = ""
-errors_diff = "Line 41: Expected 1 error(s)"
+output = """
+regressions_array_element_null_subtraction.php:35: Argument 1 ($arr) is $arr of type array{0:?string} but \\Conformance\\Tests\\RegressionsArrayElementNullSubtraction\\takesStringList() takes array{0:string} defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/regressions_array_element_null_subtraction.php:21 [PhanTypeMismatchArgument]
+regressions_array_element_null_subtraction.php:41: Argument 1 ($arr) is $arr of type array{0:?string} but \\Conformance\\Tests\\RegressionsArrayElementNullSubtraction\\takesStringList() takes array{0:string} defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/regressions_array_element_null_subtraction.php:21 [PhanTypeMismatchArgument]"""
+errors_diff = "Line 35: Unexpected errors [\"Argument 1 ($arr) is $arr of type array{0:?string} but \\\\Conformance\\\\Tests\\\\RegressionsArrayElementNullSubtraction\\\\takesStringList() takes array{0:string} defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/regressions_array_element_null_subtraction.php:21 [PhanTypeMismatchArgument]\"]"
 notes = ""
 ignore_errors = []

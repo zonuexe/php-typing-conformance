@@ -1,7 +1,7 @@
 status = "Unknown"
-conformance_automated = "Pass"
+conformance_automated = "Fail"
 expected_diagnostic_count = 3
-output = "regressions_reversed_literal_list_param.php:32: Argument 1 ($list) is [1=>'x',0=>'y'] of type array{1:'x',0:'y'} but \\Conformance\\Tests\\RegressionsReversedLiteralListParam\\takesTwoList() takes list<mixed> defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/regressions_reversed_literal_list_param.php:25 [PhanTypeMismatchArgument]"
-errors_diff = ""
+output = ""
+errors_diff = "Lines 23, 32: Expected error (tag reversed_literal)"
 notes = ""
 ignore_errors = []

@@ -299,8 +299,12 @@ final class PsalmChecker implements Checker
      */
     private function parseOutput(string $output): array
     {
+        $trimmed = $output;
+        if (preg_match('/^[\[{]/m', $output, $match, PREG_OFFSET_CAPTURE) === 1) {
+            $trimmed = substr($output, $match[0][1]);
+        }
         /** @var mixed $data */
-        $data = json_decode($output, true);
+        $data = json_decode($trimmed, true);
         if (!is_array($data)) {
             throw new RuntimeException(sprintf('Failed to parse %s output', $this->toolName));
         }

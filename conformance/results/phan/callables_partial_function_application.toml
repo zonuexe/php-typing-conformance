@@ -1,12 +1,17 @@
 status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 4
-output = "callables_partial_function_application.php:32: Fallback parser diagnostic error: ')' expected. (at column 32) [PhanSyntaxError]"
+output = """
+callables_partial_function_application.php:32: Partial function application (a call with the arguments ('id:', ?)) is only supported in PHP 8.6+. [PhanCompatiblePartialApplication]
+callables_partial_function_application.php:34: Argument 1 ($value) is 'bad' of type string but Closure(int $value):string takes int defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/callables_partial_function_application.php:19 [PhanTypeMismatchArgumentReal]
+callables_partial_function_application.php:35: Argument 1 ($value) is $withPrefix(42) of type string but \\Conformance\\Tests\\CallablesPartialFunctionApplication\\takesInt() takes int defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/callables_partial_function_application.php:28 [PhanTypeMismatchArgumentReal]
+callables_partial_function_application.php:37: Partial function application (a call with the arguments ('id:', ...)) is only supported in PHP 8.6+. [PhanCompatiblePartialApplication]
+callables_partial_function_application.php:39: Argument 1 ($value) is 'bad' of type string but Closure(int $value,string $suffix=):string takes int defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/callables_partial_function_application.php:19 [PhanTypeMismatchArgumentReal]
+callables_partial_function_application.php:41: Partial function application (a call with the arguments (value: 7, prefix: ?)) is only supported in PHP 8.6+. [PhanCompatiblePartialApplication]
+callables_partial_function_application.php:43: Argument 1 ($prefix) is 123 of type int (value: 123) but Closure(string $prefix):string takes string defined at /Users/megurine/repo/php/php-typing-conformance/conformance/tests/callables_partial_function_application.php:19 [PhanTypeMismatchArgumentReal]"""
 errors_diff = """
-Line 34: Expected 1 error(s)
-Line 35: Expected 1 error(s)
-Line 39: Expected 1 error(s)
-Line 43: Expected 1 error(s)
-Line 32: Unexpected errors ["Fallback parser diagnostic error: ')' expected. (at column 32) [PhanSyntaxError]"]"""
+Line 32: Unexpected errors ["Partial function application (a call with the arguments ('id:', ?)) is only supported in PHP 8.6+. [PhanCompatiblePartialApplication]"]
+Line 37: Unexpected errors ["Partial function application (a call with the arguments ('id:', ...)) is only supported in PHP 8.6+. [PhanCompatiblePartialApplication]"]
+Line 41: Unexpected errors ["Partial function application (a call with the arguments (value: 7, prefix: ?)) is only supported in PHP 8.6+. [PhanCompatiblePartialApplication]"]"""
 notes = ""
 ignore_errors = []

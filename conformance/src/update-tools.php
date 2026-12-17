@@ -259,7 +259,9 @@ function installableVersion(string $projectRoot, string $tool, ?string $upstream
         return null;
     }
 
-    $data = json_decode(implode("\n", $output), true);
+    $raw = implode("\n", $output);
+    $brace = strpos($raw, '{');
+    $data = $brace === false ? null : json_decode(substr($raw, $brace), true);
 
     foreach ($data['installed'] ?? [] as $installed) {
         if (($installed['name'] ?? null) === $package) {

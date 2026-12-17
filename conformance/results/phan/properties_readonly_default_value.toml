@@ -1,7 +1,16 @@
 status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 2
-output = "properties_readonly_default_value.php:31: Default value for int $limit can't be 'ten' of type string [PhanTypeMismatchPropertyDefaultReal]"
-errors_diff = "Line 40: Expected 1 error(s)"
+output = """
+properties_readonly_default_value.php:21: The readonly property \\Conformance\\Tests\\PropertiesReadonlyDefaultValue\\Config->timeout has a default value, which is only supported in PHP 8.6+. [PhanCompatibleReadonlyPropertyDefault]
+properties_readonly_default_value.php:26: The readonly property \\Conformance\\Tests\\PropertiesReadonlyDefaultValue\\SlugRule->parser has a default value, which is only supported in PHP 8.6+. [PhanCompatibleReadonlyPropertyDefault]
+properties_readonly_default_value.php:31: The readonly property \\Conformance\\Tests\\PropertiesReadonlyDefaultValue\\MismatchedDefault->limit has a default value, which is only supported in PHP 8.6+. [PhanCompatibleReadonlyPropertyDefault]
+properties_readonly_default_value.php:31: Default value for int $limit can't be 'ten' of type string [PhanTypeMismatchPropertyDefaultReal]
+properties_readonly_default_value.php:36: The readonly property \\Conformance\\Tests\\PropertiesReadonlyDefaultValue\\ReinitializedInConstructor->timeout has a default value, which is only supported in PHP 8.6+. [PhanCompatibleReadonlyPropertyDefault]
+properties_readonly_default_value.php:40: Cannot modify readonly property \\Conformance\\Tests\\PropertiesReadonlyDefaultValue\\ReinitializedInConstructor->timeout after initialization [PhanAccessReadOnlyPropertyMultipleTimes]"""
+errors_diff = """
+Line 21: Expected valid value to be accepted, got ["The readonly property \\\\Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\Config->timeout has a default value, which is only supported in PHP 8.6+. [PhanCompatibleReadonlyPropertyDefault]"]
+Line 26: Expected valid value to be accepted, got ["The readonly property \\\\Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\SlugRule->parser has a default value, which is only supported in PHP 8.6+. [PhanCompatibleReadonlyPropertyDefault]"]
+Line 36: Unexpected errors ["The readonly property \\\\Conformance\\\\Tests\\\\PropertiesReadonlyDefaultValue\\\\ReinitializedInConstructor->timeout has a default value, which is only supported in PHP 8.6+. [PhanCompatibleReadonlyPropertyDefault]"]"""
 notes = ""
 ignore_errors = []

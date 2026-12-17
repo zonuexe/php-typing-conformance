@@ -1,11 +1,11 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 4
-output = "assertions_templated_assert.php:25: Template type T not used in return value of function/method assertSame() [PhanTemplateTypeNotUsedInFunctionReturn]"
+output = ""
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unverified"
 enforcement = "none"
 enforced_lines = "0/2"
 unrecognized_lines = []

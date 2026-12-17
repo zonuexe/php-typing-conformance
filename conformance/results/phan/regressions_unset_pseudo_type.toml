@@ -2,18 +2,14 @@ status = "Unknown"
 conformance_automated = "Fail"
 expected_diagnostic_count = 5
 output = """
-regressions_unset_pseudo_type.php:44: Global variable $defined is undeclared [PhanUndeclaredGlobalVariable]
-regressions_unset_pseudo_type.php:45: Global variable $defined is undeclared [PhanUndeclaredGlobalVariable]
-regressions_unset_pseudo_type.php:48: Global variable $read is undeclared [PhanUndeclaredGlobalVariable]
-regressions_unset_pseudo_type.php:51: Global variable $passed is undeclared [PhanUndeclaredGlobalVariable]"""
-errors_diff = """
-Line 44: Expected valid value to be accepted, got ["Global variable $defined is undeclared [PhanUndeclaredGlobalVariable]"]
-Line 45: Expected valid value to be accepted, got ["Global variable $defined is undeclared [PhanUndeclaredGlobalVariable]"]"""
+regressions_unset_pseudo_type.php:48: Call to method format from undeclared class \\Conformance\\Tests\\RegressionsUnsetPseudoType\\unset [PhanUndeclaredClassMethod]
+regressions_unset_pseudo_type.php:55: Call to method format from undeclared class \\Conformance\\Tests\\RegressionsUnsetPseudoType\\unset [PhanUndeclaredClassMethod]"""
+errors_diff = "Line 55: Expected silence (quiet probe), got [\"Call to method format from undeclared class \\\\Conformance\\\\Tests\\\\RegressionsUnsetPseudoType\\\\unset [PhanUndeclaredClassMethod]\"]"
 notes = ""
 ignore_errors = []
 recognition = "unrecognized"
-enforcement = "enforced"
-enforced_lines = "2/2"
-unrecognized_lines = [48, 51]
+enforcement = "partial"
+enforced_lines = "1/2"
+unrecognized_lines = [48]
 false_positive_lines = []
 over_rejected_lines = []

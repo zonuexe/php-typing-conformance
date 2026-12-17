@@ -1,13 +1,13 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = ""
+output = "phpdoc_advanced_phpstan_require_extends.php:29: Interface \\Conformance\\Tests\\PhpdocAdvancedPhpstanRequireExtends\\NeedsParent requires implementing class \\Conformance\\Tests\\PhpdocAdvancedPhpstanRequireExtends\\BadChild to extend \\Conformance\\Tests\\PhpdocAdvancedPhpstanRequireExtends\\RequiredParent [PhanInterfaceRequireExtendsMissing]"
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "unverified"
-enforcement = "none"
-enforced_lines = "0/1"
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

@@ -9,8 +9,9 @@
   const groupColHeaders = document.querySelectorAll('.results-matrix [data-analyzer-group]');
   const groupHeaders = document.querySelectorAll('.results-matrix .group > td');
   const storageKey = 'php-typing-conformance.hidden-analyzers';
+  const defaultHidden = ['noverify', 'steins'];
 
-  let saved = [];
+  let saved = defaultHidden;
   try {
     const value = JSON.parse(localStorage.getItem(storageKey));
     if (Array.isArray(value)) saved = value;

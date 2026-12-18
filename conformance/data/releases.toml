@@ -30,7 +30,7 @@ version = "6.1.0"
 date = "2026-12-17"
 
 [psalm]
-version = "7.43.0"
+version = "7.44.0"
 date = "2026-12-17"
 
 [phpstan]
@@ -50,12 +50,12 @@ version = "0.5.5"
 date = "2025-04-22"
 
 [qodana]
-version = "263.8311.189"
-date = "2026-12-04"
+version = "263.9005.83"
+date = "2026-12-17"
 
 [mago]
-version = "1.66.3"
-date = "2026-12-14"
+version = "1.67.0"
+date = "2026-12-17"
 
 [phpy]
 version = "1.0.19629"
@@ -78,12 +78,12 @@ version = "0.2.0"
 date = "2026-12-13"
 
 [pun]
-version = "0.4.12"
-date = "2026-12-14"
+version = "0.4.13"
+date = "2026-12-18"
 
 [typephp]
-version = "0.15.3"
-date = "2026-12-12"
+version = "0.16.0"
+date = "2026-12-17"
 
 # Language servers.
 

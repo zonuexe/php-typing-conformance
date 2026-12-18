@@ -1,5 +1,5 @@
 {
     "require-dev": {
-        "typephp/typephp": "*"
+        "typephp/typephp": "^0.16.0"
     }
 }

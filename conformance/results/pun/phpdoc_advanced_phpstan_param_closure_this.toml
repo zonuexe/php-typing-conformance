@@ -1,7 +1,9 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 4
-output = "phpdoc_advanced_phpstan_param_closure_this.php:43: Access to an undefined property Conformance\\Tests\\PhpdocAdvancedPhpstanParamClosureThis\\Host::$missing. [property.notFound]"
+output = """
+phpdoc_advanced_phpstan_param_closure_this.php:43: Access to an undefined property Conformance\\Tests\\PhpdocAdvancedPhpstanParamClosureThis\\Host::$missing. [property.notFound]
+phpdoc_advanced_phpstan_param_closure_this.php:43: Parameter #1 (mixed) of echo cannot be converted to string. [echo.nonString]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

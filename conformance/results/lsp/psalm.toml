@@ -1,6 +1,6 @@
 tool = "psalm"
 version = "PHP Warning:  PHP Startup: Unable to load dynamic library 'pcov' (tried: /opt/homebrew/lib/php/pecl/20261112/pcov (dlopen(/opt/homebrew/lib/php/pecl/20261112/pcov, 0x0009): tried: '/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file), '/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file)), /opt/homebrew/lib/php/pecl/20261112/pcov.so (dlopen(/opt/homebrew/lib/php/pecl/20261112/pcov.so, 0x0009): tried: '/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file), '/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file))) in Unknown on line 0"
-server_info = "Psalm Language Server 7.43@60a235144a7beb357e7d819394f9a88128448bdd"
+server_info = "Psalm Language Server 7.44.0@810b702c46c6ea83f85d37235b687ac99ddddbec"
 dynamic_registrations = []
 raw_capabilities = "{\"textDocumentSync\":{\"openClose\":true,\"change\":1,\"save\":{\"includeText\":true}},\"hoverProvider\":true,\"completionProvider\":{\"resolveProvider\":false,\"triggerCharacters\":[\"$\",\">\",\":\",\"[\",\"(\",\",\",\" \"]},\"signatureHelpProvider\":{\"triggerCharacters\":[\"(\",\",\"]},\"definitionProvider\":true,\"referencesProvider\":false,\"documentHighlightProvider\":false,\"documentSymbolProvider\":true,\"workspaceSymbolProvider\":false}"
 navigation_corpus = "psy/psysh@0e8ec1af5990"

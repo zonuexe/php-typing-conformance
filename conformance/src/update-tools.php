@@ -67,6 +67,7 @@ const INSTALLS = [
     'phpy' => ['npm', 'phpy', 'phpy'],
     'mir' => ['composer', 'mir', 'miropen/mir-php'],
     'steins' => ['composer', 'steins', 'typedduck/steins'],
+    'typephp' => ['composer', 'typephp', 'typephp/typephp'],
     'phpactor' => ['composer', 'phpactor', 'phpactor/phpactor', 'exact'],
     'devsense-php-ls' => ['npm', 'devsense-php-ls', 'devsense-php-ls'],
     'laravel-lsp' => ['composer', 'laravel-lsp', 'laravel/lsp'],

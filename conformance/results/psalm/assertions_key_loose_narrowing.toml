@@ -1,11 +1,16 @@
 status = "Unknown"
-conformance_automated = "Pass"
+conformance_automated = "Fail"
 expected_diagnostic_count = 4
 output = """
+assertions_key_loose_narrowing.php:40: == uses loose comparison; use === for strict comparison [LooseEqualityComparison]
 assertions_key_loose_narrowing.php:42: 'bar' does not contain 'foo' [DocblockTypeContradiction]
 assertions_key_loose_narrowing.php:42: Docblock-defined type 'foo' for $key is never 'bar' [DocblockTypeContradiction]
 assertions_key_loose_narrowing.php:42: Docblock-defined type 'foo' for $key is never 'bar' [RedundantConditionGivenDocblockType]
+assertions_key_loose_narrowing.php:51: == uses loose comparison; use === for strict comparison [LooseEqualityComparison]
+assertions_key_loose_narrowing.php:51: == uses loose comparison; use === for strict comparison [LooseEqualityComparison]
 assertions_key_loose_narrowing.php:56: Argument 1 of Conformance\\Tests\\AssertionsKeyLooseNarrowing\\takesFoo expects 'foo', but int provided [InvalidArgument]"""
-errors_diff = ""
+errors_diff = """
+Line 40: Unexpected errors ["== uses loose comparison; use === for strict comparison [LooseEqualityComparison]"]
+Line 51: Unexpected errors ["== uses loose comparison; use === for strict comparison [LooseEqualityComparison]","== uses loose comparison; use === for strict comparison [LooseEqualityComparison]"]"""
 notes = ""
 ignore_errors = []

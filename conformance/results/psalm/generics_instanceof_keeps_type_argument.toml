@@ -4,6 +4,7 @@ expected_diagnostic_count = 1
 output = """
 generics_instanceof_keeps_type_argument.php:34: Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\Box has missing template params when extending Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\Container, expecting 1 [MissingTemplateParam]
 generics_instanceof_keeps_type_argument.php:47: Method Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\Box::get should have the "Override" attribute [MissingOverrideAttribute]
+generics_instanceof_keeps_type_argument.php:62: The type of $value of Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\afterInstanceofBox names Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\Box without its type arguments T: write them in the docblock, or use Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\Box<*> to leave the type arguments unspecified [MissingTypeArguments]
 generics_instanceof_keeps_type_argument.php:66: Docblock-defined type Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\Container<string>&Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\Box for $value is always Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\Box [RedundantConditionGivenDocblockType]
 generics_instanceof_keeps_type_argument.php:67: Argument 1 of Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\takesString cannot be mixed, expecting string [MixedArgument]
 generics_instanceof_keeps_type_argument.php:68: Argument 1 of Conformance\\Tests\\GenericsInstanceofKeepsTypeArgument\\takesInt expects int, but string provided [InvalidArgument]"""
@@ -14,9 +15,9 @@ Line 47: Unexpected errors ["Method Conformance\\\\Tests\\\\GenericsInstanceofKe
 Line 66: Unexpected errors ["Docblock-defined type Conformance\\\\Tests\\\\GenericsInstanceofKeepsTypeArgument\\\\Container<string>&Conformance\\\\Tests\\\\GenericsInstanceofKeepsTypeArgument\\\\Box for $value is always Conformance\\\\Tests\\\\GenericsInstanceofKeepsTypeArgument\\\\Box [RedundantConditionGivenDocblockType]"]"""
 notes = ""
 ignore_errors = []
-recognition = "recognized"
+recognition = "unrecognized"
 enforcement = "enforced"
 enforced_lines = "1/1"
-unrecognized_lines = []
+unrecognized_lines = [62]
 false_positive_lines = [34, 47, 66]
 over_rejected_lines = []

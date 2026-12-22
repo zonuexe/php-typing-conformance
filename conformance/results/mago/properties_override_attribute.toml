@@ -3,7 +3,7 @@ conformance_automated = "Pass"
 expected_diagnostic_count = 5
 output = """
 properties_override_attribute.php:50: Invalid `#[Override]` attribute on `Conformance\\Tests\\PropertiesOverrideAttribute\\MissingParentProperty::$other`. [invalid-override-attribute]
-properties_override_attribute.php:56: Attribute `Override` cannot be used on a class constant. [invalid-attribute-target]"""
+properties_override_attribute.php:56: Invalid `#[Override]` attribute on `Conformance\\Tests\\PropertiesOverrideAttribute\\OverrideOnConstant::FLAG`. [invalid-override-attribute]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

@@ -1,15 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 4
-output = ""
-errors_diff = """
-Line 52: Expected 1 error(s)
-Line 60: Expected 1 error(s)"""
+output = """
+regressions_variable_class_static_property.php:52: Static property Conformance\\Tests\\RegressionsVariableClassStaticProperty\\Holder::$count (int) does not accept string.
+regressions_variable_class_static_property.php:60: Access to private property $secret of class Conformance\\Tests\\RegressionsVariableClassStaticProperty\\Holder."""
+errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "unverified"
-enforcement = "none"
-enforced_lines = "0/2"
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "2/2"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

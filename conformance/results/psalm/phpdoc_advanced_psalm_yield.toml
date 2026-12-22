@@ -2,6 +2,7 @@ status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 6
 output = """
+phpdoc_advanced_psalm_yield.php:58: The type of what Conformance\\Tests\\PhpdocAdvancedPsalmYield\\example returns names Generator without its type arguments TKey, TValue, TSend, TReturn: write them in the docblock, or use Generator<*, *, *, *> to leave the type arguments unspecified [MissingTypeArguments]
 phpdoc_advanced_psalm_yield.php:68: Type string for $data is never int [TypeDoesNotContainType]
 phpdoc_advanced_psalm_yield.php:68: Type string for $data is never int [RedundantCondition]
 phpdoc_advanced_psalm_yield.php:69: Argument 1 of Conformance\\Tests\\PhpdocAdvancedPsalmYield\\takesInt expects int, but string provided [InvalidArgument]"""

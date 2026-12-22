@@ -1,5 +1,5 @@
 tool = "phan"
-version = "PHP Warning:  PHP Startup: Unable to load dynamic library 'pcov' (tried: /opt/homebrew/lib/php/pecl/20261112/pcov (dlopen(/opt/homebrew/lib/php/pecl/20261112/pcov, 0x0009): tried: '/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file), '/opt/homebrew/lib/php/pecl/20261112/pcov' (no such file)), /opt/homebrew/lib/php/pecl/20261112/pcov.so (dlopen(/opt/homebrew/lib/php/pecl/20261112/pcov.so, 0x0009): tried: '/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file), '/opt/homebrew/lib/php/pecl/20261112/pcov.so' (no such file))) in Unknown on line 0"
+version = "Phan 6.1.1"
 server_info = ""
 dynamic_registrations = []
 raw_capabilities = "{\"textDocumentSync\":{\"openClose\":true,\"change\":1,\"willSave\":null,\"willSaveWaitUntil\":null,\"save\":{\"includeText\":true}},\"completionProvider\":{\"resolveProvider\":false,\"triggerCharacters\":[\"$\",\">\"]},\"definitionProvider\":true,\"typeDefinitionProvider\":true,\"hoverProvider\":true}"

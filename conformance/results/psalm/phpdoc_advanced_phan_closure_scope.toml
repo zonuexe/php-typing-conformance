@@ -3,9 +3,7 @@ conformance_automated = "Pass"
 expected_diagnostic_count = 5
 output = """
 phpdoc_advanced_phan_closure_scope.php:33: Invalid reference to $this in a non-class context [InvalidScope]
-phpdoc_advanced_phan_closure_scope.php:33: Argument 1 of echo cannot be mixed, expecting string [MixedArgument]
-phpdoc_advanced_phan_closure_scope.php:37: Invalid reference to $this in a non-class context [InvalidScope]
-phpdoc_advanced_phan_closure_scope.php:37: Argument 1 of echo cannot be mixed, expecting string [MixedArgument]"""
+phpdoc_advanced_phan_closure_scope.php:37: The code from here to the end of the scope is not analyzed, as it may depend on a value that the issue reported before it leaves unknown [UnanalyzedCode]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

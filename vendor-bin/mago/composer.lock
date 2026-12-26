@@ -4,21 +4,21 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "63aebf1b28484400052476c58b7f6851",
+    "content-hash": "276979a80032a6f9649b992561e0f78f",
     "packages": [],
     "packages-dev": [
         {
             "name": "carthage-software/mago",
-            "version": "1.68.0",
+            "version": "1.71.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/carthage-software/mago.git",
-                "reference": "5b3c41f0df77fbcdfed0e852e73cf005ddb2d79c"
+                "reference": "e28d4d419d058012d806d0c7843aa6724f06588a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/carthage-software/mago/zipball/5b3c41f0df77fbcdfed0e852e73cf005ddb2d79c",
-                "reference": "5b3c41f0df77fbcdfed0e852e73cf005ddb2d79c",
+                "url": "https://api.github.com/repos/carthage-software/mago/zipball/e28d4d419d058012d806d0c7843aa6724f06588a",
+                "reference": "e28d4d419d058012d806d0c7843aa6724f06588a",
                 "shasum": ""
             },
             "require": {
@@ -61,7 +61,7 @@
             ],
             "support": {
                 "issues": "https://github.com/carthage-software/mago/issues",
-                "source": "https://github.com/carthage-software/mago/tree/1.68.0"
+                "source": "https://github.com/carthage-software/mago/tree/1.71.0"
             },
             "funding": [
                 {
@@ -69,8 +69,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-19T21:51:17+00:00",
-            "published-time": "2026-12-19T21:51:43+00:00"
+            "time": "2026-12-26T13:21:08+00:00",
+            "published-time": "2026-12-26T13:21:32+00:00"
         },
         {
             "name": "revolt/event-loop",

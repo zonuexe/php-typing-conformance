@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "920bcb1f144afe4d7b1a8845c961c70d",
+    "content-hash": "1b27117711bb2e9220bd21efc91e571a",
     "packages": [],
     "packages-dev": [
         {
@@ -1055,16 +1055,16 @@
         },
         {
             "name": "danog/advanced-json-rpc",
-            "version": "v3.2.4",
+            "version": "v3.2.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/danog/php-advanced-json-rpc.git",
-                "reference": "df7d984da5d17baccb7e685cfcc40f4c0dc86984"
+                "reference": "3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/danog/php-advanced-json-rpc/zipball/df7d984da5d17baccb7e685cfcc40f4c0dc86984",
-                "reference": "df7d984da5d17baccb7e685cfcc40f4c0dc86984",
+                "url": "https://api.github.com/repos/danog/php-advanced-json-rpc/zipball/3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751",
+                "reference": "3a0ee766a68810aa2c3d5f0c0c3886d6bf9a5751",
                 "shasum": ""
             },
             "require": {
@@ -1076,7 +1076,8 @@
                 "felixfbecker/php-advanced-json-rpc": "^3"
             },
             "require-dev": {
-                "phpunit/phpunit": "^9"
+                "phpunit/phpunit": "^9",
+                "rector/rector": "^2"
             },
             "type": "library",
             "autoload": {
@@ -1101,10 +1102,10 @@
             "description": "A more advanced JSONRPC implementation",
             "support": {
                 "issues": "https://github.com/danog/php-advanced-json-rpc/issues",
-                "source": "https://github.com/danog/php-advanced-json-rpc/tree/v3.2.4"
+                "source": "https://github.com/danog/php-advanced-json-rpc/tree/v3.2.6"
             },
-            "time": "2026-12-19T13:54:27+00:00",
-            "published-time": "2026-12-19T15:00:09+00:00"
+            "time": "2026-12-25T12:55:57+00:00",
+            "published-time": "2026-12-25T12:56:13+00:00"
         },
         {
             "name": "danog/ipc",
@@ -1878,16 +1879,16 @@
         },
         {
             "name": "phpdocumentor/type-resolver",
-            "version": "2.1.0",
+            "version": "2.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpDocumentor/TypeResolver.git",
-                "reference": "dbe2133bb23e2e33a6834f4ed417f24a1b167769"
+                "reference": "9c80abdc54a571f4d7ab5edd7a9e54115a2568f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/dbe2133bb23e2e33a6834f4ed417f24a1b167769",
-                "reference": "dbe2133bb23e2e33a6834f4ed417f24a1b167769",
+                "url": "https://api.github.com/repos/phpDocumentor/TypeResolver/zipball/9c80abdc54a571f4d7ab5edd7a9e54115a2568f6",
+                "reference": "9c80abdc54a571f4d7ab5edd7a9e54115a2568f6",
                 "shasum": ""
             },
             "require": {
@@ -1930,10 +1931,10 @@
             "description": "A PSR-5 based resolver of Class names, Types and Structural Element Names",
             "support": {
                 "issues": "https://github.com/phpDocumentor/TypeResolver/issues",
-                "source": "https://github.com/phpDocumentor/TypeResolver/tree/2.1.0"
+                "source": "https://github.com/phpDocumentor/TypeResolver/tree/2.1.1"
             },
-            "time": "2026-09-27T19:32:54+00:00",
-            "published-time": "2026-09-28T18:39:55+00:00"
+            "time": "2026-12-26T11:57:00+00:00",
+            "published-time": "2026-12-26T11:58:31+00:00"
         },
         {
             "name": "phpstan/phpdoc-parser",
@@ -1985,16 +1986,16 @@
         },
         {
             "name": "psalm/plugin-laravel",
-            "version": "v4.30.0",
+            "version": "v4.35.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-laravel.git",
-                "reference": "9aefa47247f8c7cc3d58224ac3f164cb17959c9f"
+                "reference": "c6b90977f1589ecbc2f1cab6d328c8a450387151"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-laravel/zipball/9aefa47247f8c7cc3d58224ac3f164cb17959c9f",
-                "reference": "9aefa47247f8c7cc3d58224ac3f164cb17959c9f",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-laravel/zipball/c6b90977f1589ecbc2f1cab6d328c8a450387151",
+                "reference": "c6b90977f1589ecbc2f1cab6d328c8a450387151",
                 "shasum": ""
             },
             "require": {
@@ -2006,7 +2007,7 @@
                 "psalm/psalm-plugin-api": "^0.4.5 || ^0.5",
                 "sebastian/diff": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0",
                 "symfony/console": "^6.4 || ^7.0 || ^8.0",
-                "vimeo/psalm": "^7.45.1@stable"
+                "vimeo/psalm": "^7.53.0@stable"
             },
             "conflict": {
                 "laravel/framework": "<12.27 || 13.0.0 || >=13.1 <13.20",
@@ -2073,29 +2074,29 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-21T13:48:48+00:00",
-            "published-time": "2026-12-21T13:49:21+00:00"
+            "time": "2026-12-26T10:52:21+00:00",
+            "published-time": "2026-12-26T11:39:43+00:00"
         },
         {
             "name": "psalm/plugin-mockery",
-            "version": "1.3.4",
+            "version": "1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-mockery.git",
-                "reference": "75b5bccc410e3d8a63d99d24664c4d78e7dc3e69"
+                "reference": "5ebaa3de62a68e58bbdd9717c0820b28f1fc62a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-mockery/zipball/75b5bccc410e3d8a63d99d24664c4d78e7dc3e69",
-                "reference": "75b5bccc410e3d8a63d99d24664c4d78e7dc3e69",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-mockery/zipball/5ebaa3de62a68e58bbdd9717c0820b28f1fc62a0",
+                "reference": "5ebaa3de62a68e58bbdd9717c0820b28f1fc62a0",
                 "shasum": ""
             },
             "require": {
                 "composer-runtime-api": "^2.0",
                 "composer/semver": "^1.4 || ^2.0 || ^3.0",
-                "php": ">=8.1",
-                "psalm/psalm-plugin-api": "^0.4 || ^0.5",
-                "vimeo/psalm": "^7 || dev-master"
+                "php": ">=8.2",
+                "psalm/psalm-plugin-api": "^0.5.9",
+                "vimeo/psalm": "^7.49 || dev-master"
             },
             "conflict": {
                 "mockery/mockery": "<1.0"
@@ -2111,6 +2112,9 @@
             "extra": {
                 "psalm": {
                     "pluginClass": "Psalm\\MockeryPlugin\\Plugin"
+                },
+                "branch-alias": {
+                    "dev-master": "1.x-dev"
                 }
             },
             "autoload": {
@@ -2135,28 +2139,28 @@
                 "issues": "https://github.com/psalm/psalm-plugin-mockery/issues",
                 "source": "https://github.com/psalm/psalm-plugin-mockery"
             },
-            "time": "2026-11-26T18:20:03+00:00",
-            "published-time": "2026-11-26T18:20:43+00:00"
+            "time": "2026-12-25T20:58:28+00:00",
+            "published-time": "2026-12-25T20:59:25+00:00"
         },
         {
             "name": "psalm/plugin-phpunit",
-            "version": "1.3.9",
+            "version": "1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-phpunit.git",
-                "reference": "102288ffd0681136433588828d9da3c9a6d45e3f"
+                "reference": "2f27fe2aa5d2c1b1abf024bfc0f6c45757fc6ebe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-phpunit/zipball/102288ffd0681136433588828d9da3c9a6d45e3f",
-                "reference": "102288ffd0681136433588828d9da3c9a6d45e3f",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-phpunit/zipball/2f27fe2aa5d2c1b1abf024bfc0f6c45757fc6ebe",
+                "reference": "2f27fe2aa5d2c1b1abf024bfc0f6c45757fc6ebe",
                 "shasum": ""
             },
             "require": {
                 "ext-simplexml": "*",
                 "php": ">=8.2",
-                "psalm/psalm-plugin-api": "^0.4.6 || ^0.5",
-                "vimeo/psalm": "^7.8 || dev-master"
+                "psalm/psalm-plugin-api": "^0.5.9",
+                "vimeo/psalm": "^7.49 || dev-master"
             },
             "conflict": {
                 "phpspec/prophecy": "<1.20.0",
@@ -2197,29 +2201,29 @@
                 "issues": "https://github.com/psalm/psalm-plugin-phpunit/issues",
                 "source": "https://github.com/psalm/psalm-plugin-phpunit"
             },
-            "time": "2026-12-07T17:32:04+00:00",
-            "published-time": "2026-12-07T17:32:46+00:00"
+            "time": "2026-12-25T21:00:06+00:00",
+            "published-time": "2026-12-26T11:46:23+00:00"
         },
         {
             "name": "psalm/plugin-symfony",
-            "version": "v5.18.1",
+            "version": "v5.19.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-symfony.git",
-                "reference": "abf2d15c4302c454961f94c42782c44f58890047"
+                "reference": "5465c6ab37f6d4b1798c36eb1e1759f258a20eba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-symfony/zipball/abf2d15c4302c454961f94c42782c44f58890047",
-                "reference": "abf2d15c4302c454961f94c42782c44f58890047",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-symfony/zipball/5465c6ab37f6d4b1798c36eb1e1759f258a20eba",
+                "reference": "5465c6ab37f6d4b1798c36eb1e1759f258a20eba",
                 "shasum": ""
             },
             "require": {
                 "ext-ctype": "*",
                 "ext-simplexml": "*",
                 "php": ">=8.2",
-                "psalm/psalm-plugin-api": "^0.4.2 || ^0.5",
-                "vimeo/psalm": "^7.25@stable || dev-master"
+                "psalm/psalm-plugin-api": "^0.5.10",
+                "vimeo/psalm": "^7.49@stable || dev-master"
             },
             "conflict": {
                 "fidry/cpu-core-counter": "<1.2",
@@ -2274,21 +2278,21 @@
                 "issues": "https://github.com/psalm/psalm-plugin-symfony/issues",
                 "source": "https://github.com/psalm/psalm-plugin-symfony"
             },
-            "time": "2026-12-19T22:41:11+00:00",
-            "published-time": "2026-12-19T22:42:26+00:00"
+            "time": "2026-12-23T13:47:21+00:00",
+            "published-time": "2026-12-23T14:11:32+00:00"
         },
         {
             "name": "psalm/psalm-plugin-api",
-            "version": "0.5.8",
+            "version": "0.5.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-api.git",
-                "reference": "d32ef6280a3aec63710e11e3bd19611349aff32a"
+                "reference": "f79cc6f192329d39c3bde73eafe3457f163634a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-api/zipball/d32ef6280a3aec63710e11e3bd19611349aff32a",
-                "reference": "d32ef6280a3aec63710e11e3bd19611349aff32a",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-api/zipball/f79cc6f192329d39c3bde73eafe3457f163634a6",
+                "reference": "f79cc6f192329d39c3bde73eafe3457f163634a6",
                 "shasum": ""
             },
             "conflict": {
@@ -2308,10 +2312,10 @@
             "description": "Stable, semantically versioned API for Psalm plugins",
             "support": {
                 "issues": "https://github.com/psalm/psalm-plugin-api/issues",
-                "source": "https://github.com/psalm/psalm-plugin-api/tree/0.5.8"
+                "source": "https://github.com/psalm/psalm-plugin-api/tree/0.5.10"
             },
-            "time": "2026-12-18T19:16:23+00:00",
-            "published-time": "2026-12-18T19:16:27+00:00"
+            "time": "2026-12-23T12:21:09+00:00",
+            "published-time": "2026-12-23T12:21:29+00:00"
         },
         {
             "name": "psr/container",
@@ -2679,16 +2683,16 @@
         },
         {
             "name": "spatie/array-to-xml",
-            "version": "3.4.10",
+            "version": "3.4.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/array-to-xml.git",
-                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94"
+                "reference": "8a7a958e2789d2c283879a4d49da4b479a7f82a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
-                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
+                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/8a7a958e2789d2c283879a4d49da4b479a7f82a6",
+                "reference": "8a7a958e2789d2c283879a4d49da4b479a7f82a6",
                 "shasum": ""
             },
             "require": {
@@ -2731,7 +2735,7 @@
                 "xml"
             ],
             "support": {
-                "source": "https://github.com/spatie/array-to-xml/tree/3.4.10"
+                "source": "https://github.com/spatie/array-to-xml/tree/3.4.11"
             },
             "funding": [
                 {
@@ -2743,8 +2747,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-17T09:39:01+00:00",
-            "published-time": "2026-12-17T09:43:20+00:00"
+            "time": "2026-12-23T10:10:31+00:00",
+            "published-time": "2026-12-23T10:13:05+00:00"
         },
         {
             "name": "symfony/console",
@@ -3754,16 +3758,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "7.48.1",
+            "version": "7.53.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "f98c2aec7f5b3637ab90bee2eb81b2f6c3356894"
+                "reference": "8a37f4d68a3b2cc32d908da091b6000a968485ec"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/f98c2aec7f5b3637ab90bee2eb81b2f6c3356894",
-                "reference": "f98c2aec7f5b3637ab90bee2eb81b2f6c3356894",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/8a37f4d68a3b2cc32d908da091b6000a968485ec",
+                "reference": "8a37f4d68a3b2cc32d908da091b6000a968485ec",
                 "shasum": ""
             },
             "require": {
@@ -3786,15 +3790,15 @@
                 "ext-simplexml": "*",
                 "ext-tokenizer": "*",
                 "felixfbecker/language-server-protocol": "^1.5.3",
-                "fidry/cpu-core-counter": "^1.2",
+                "fidry/cpu-core-counter": "^1.4.1",
                 "netresearch/jsonmapper": "^5.0",
                 "nikic/php-parser": "^5.9",
                 "php-64bit": "~8.2.27 || ~8.3.16 || ~8.4.3 || ~8.5.0 || ~8.6.0",
                 "psalm/plugin-laravel": "^4.22.7",
                 "psalm/plugin-mockery": "^1.3.2",
                 "psalm/plugin-phpunit": "^1.3.6",
-                "psalm/plugin-symfony": "^5.14",
-                "psalm/psalm-plugin-api": "0.5.8",
+                "psalm/plugin-symfony": "^5.19",
+                "psalm/psalm-plugin-api": "0.5.10",
                 "sebastian/diff": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0",
                 "spatie/array-to-xml": "^2.17.0 || ^3.0",
                 "symfony/console": "^6.4 || ^7.0 || ^8.0",
@@ -3886,8 +3890,8 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2026-12-22T23:15:10+00:00",
-            "published-time": "2026-12-22T23:21:52+00:00"
+            "time": "2026-12-25T21:16:44+00:00",
+            "published-time": "2026-12-26T00:41:19+00:00"
         },
         {
             "name": "webmozart/assert",
@@ -3958,16 +3962,16 @@
         },
         {
             "name": "weirdan/doctrine-psalm-plugin",
-            "version": "v2.13.1",
+            "version": "v2.13.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-doctrine.git",
-                "reference": "480b54845e990bb1c59a7c3732746b49a7696018"
+                "reference": "cecd485dcb75b84dabb90c8ee1b54d173197a1e2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-doctrine/zipball/480b54845e990bb1c59a7c3732746b49a7696018",
-                "reference": "480b54845e990bb1c59a7c3732746b49a7696018",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-doctrine/zipball/cecd485dcb75b84dabb90c8ee1b54d173197a1e2",
+                "reference": "cecd485dcb75b84dabb90c8ee1b54d173197a1e2",
                 "shasum": ""
             },
             "require": {
@@ -4035,8 +4039,8 @@
                 "issues": "https://github.com/psalm/psalm-plugin-doctrine/issues",
                 "source": "https://github.com/psalm/psalm-plugin-doctrine"
             },
-            "time": "2026-11-26T18:19:55+00:00",
-            "published-time": "2026-11-26T18:20:42+00:00"
+            "time": "2026-12-23T09:24:17+00:00",
+            "published-time": "2026-12-23T09:24:53+00:00"
         }
     ],
     "aliases": [],

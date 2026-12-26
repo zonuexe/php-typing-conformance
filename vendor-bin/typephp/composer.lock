@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "00e9fe848cbb2682725b8e3bbd02c77f",
+    "content-hash": "8418b3f46f56f1abdbd630a633914b2d",
     "packages": [],
     "packages-dev": [
         {
@@ -115,16 +115,16 @@
         },
         {
             "name": "typephp/typephp",
-            "version": "v0.16.2",
+            "version": "v0.16.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/typephp-php/typephp.git",
-                "reference": "f00f3771b2c82897c79a7d53779f92c8fb1f06db"
+                "reference": "d66e2fb3c94eac91928ba60165520d471a512e9e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/typephp-php/typephp/zipball/f00f3771b2c82897c79a7d53779f92c8fb1f06db",
-                "reference": "f00f3771b2c82897c79a7d53779f92c8fb1f06db",
+                "url": "https://api.github.com/repos/typephp-php/typephp/zipball/d66e2fb3c94eac91928ba60165520d471a512e9e",
+                "reference": "d66e2fb3c94eac91928ba60165520d471a512e9e",
                 "shasum": ""
             },
             "require": {
@@ -183,7 +183,7 @@
             ],
             "support": {
                 "issues": "https://github.com/typephp-php/typephp/issues",
-                "source": "https://github.com/typephp-php/typephp/tree/v0.16.2"
+                "source": "https://github.com/typephp-php/typephp/tree/v0.16.3"
             },
             "funding": [
                 {
@@ -191,8 +191,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-20T06:37:40+00:00",
-            "published-time": "2026-12-20T06:38:20+00:00"
+            "time": "2026-12-23T14:22:20+00:00",
+            "published-time": "2026-12-23T14:22:51+00:00"
         }
     ],
     "aliases": [],

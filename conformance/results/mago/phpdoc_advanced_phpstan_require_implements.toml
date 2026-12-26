@@ -1,7 +1,7 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = "phpdoc_advanced_phpstan_require_implements.php:29: Class `Conformance\\Tests\\PhpdocAdvancedPhpstanRequireImplements\\BadUser` must implement required interface `conformance\\tests\\phpdocadvancedphpstanrequireimplements\\requiredcontract` [missing-required-interface]"
+output = "phpdoc_advanced_phpstan_require_implements.php:29: Class `Conformance\\Tests\\PhpdocAdvancedPhpstanRequireImplements\\BadUser` must implement required interface `Conformance\\Tests\\PhpdocAdvancedPhpstanRequireImplements\\RequiredContract` [missing-required-interface]"
 errors_diff = ""
 notes = ""
 ignore_errors = []

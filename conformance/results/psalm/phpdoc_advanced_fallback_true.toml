@@ -3,7 +3,7 @@ conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
 phpdoc_advanced_fallback_true.php:45: Argument 1 of Conformance\\Tests\\PhpdocAdvancedFallbackTrue\\acceptsTrue expects true, but false provided [InvalidArgument]
-phpdoc_advanced_fallback_true.php:50: Argument 1 of Conformance\\Tests\\PhpdocAdvancedFallbackTrue\\acceptsTrue expects true, but bool provided [InvalidArgument]"""
+phpdoc_advanced_fallback_true.php:50: Argument 1 of Conformance\\Tests\\PhpdocAdvancedFallbackTrue\\acceptsTrue expects true, but parent type bool provided [ArgumentTypeCoercion]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []

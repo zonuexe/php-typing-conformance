@@ -1,6 +1,6 @@
 tool = "psalm"
-version = "Psalm 7.48.1@f98c2aec7f5b3637ab90bee2eb81b2f6c3356894"
-server_info = "Psalm Language Server 7.48.1@f98c2aec7f5b3637ab90bee2eb81b2f6c3356894"
+version = "Psalm 7.53.0@8a37f4d68a3b2cc32d908da091b6000a968485ec"
+server_info = "Psalm Language Server 7.53.0@8a37f4d68a3b2cc32d908da091b6000a968485ec"
 dynamic_registrations = []
 raw_capabilities = "{\"textDocumentSync\":{\"openClose\":true,\"change\":1,\"save\":{\"includeText\":true}},\"hoverProvider\":true,\"completionProvider\":{\"resolveProvider\":false,\"triggerCharacters\":[\"$\",\">\",\":\",\"[\",\"(\",\",\",\" \"]},\"signatureHelpProvider\":{\"triggerCharacters\":[\"(\",\",\"]},\"definitionProvider\":true,\"referencesProvider\":false,\"documentHighlightProvider\":false,\"documentSymbolProvider\":true,\"workspaceSymbolProvider\":false}"
 navigation_corpus = "psy/psysh@0e8ec1af5990"

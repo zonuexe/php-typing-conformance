@@ -5,8 +5,8 @@ output = """
 phpdoc_advanced_phpstan_benevolent_union.php:59: Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\acceptsBenevolent(): Argument $value must be an object of type __benevolent, int (1) given
 phpdoc_advanced_phpstan_benevolent_union.php:60: Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\acceptsBenevolent(): Argument $value must be an object of type __benevolent, string 'key' given
 phpdoc_advanced_phpstan_benevolent_union.php:63: Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\acceptsBenevolent(): Argument $value must be an object of type __benevolent, float (1.5) given
-phpdoc_advanced_phpstan_benevolent_union.php:66: Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\returnsBenevolent(): Return value must be an object of type __benevolent, int (1) returned
-phpdoc_advanced_phpstan_benevolent_union.php:67: Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\returnsBenevolent(): Return value must be an object of type __benevolent, int (1) returned"""
+phpdoc_advanced_phpstan_benevolent_union.php:66: Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\returnsBenevolent(): Return value must be an object of type __benevolent, string 'key' returned
+phpdoc_advanced_phpstan_benevolent_union.php:67: Conformance\\Tests\\PhpdocAdvancedPhpstanBenevolentUnion\\returnsBenevolent(): Return value must be an object of type __benevolent, string 'key' returned"""
 errors_diff = """
 Line 59: Expected valid value to be accepted, got ["Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanBenevolentUnion\\\\acceptsBenevolent(): Argument $value must be an object of type __benevolent, int (1) given"]
 Line 60: Expected valid value to be accepted, got ["Conformance\\\\Tests\\\\PhpdocAdvancedPhpstanBenevolentUnion\\\\acceptsBenevolent(): Argument $value must be an object of type __benevolent, string 'key' given"]"""

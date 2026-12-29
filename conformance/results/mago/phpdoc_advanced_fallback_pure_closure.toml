@@ -1,14 +1,10 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-phpdoc_advanced_fallback_pure_closure.php:29: Invalid return type for function `Conformance\\Tests\\PhpdocAdvancedFallbackPureClosure\\returnsPureClosure`: expected `(pure-closure(...mixed): mixed)`, but found `(closure(int): int)`. [invalid-return-statement]
-phpdoc_advanced_fallback_pure_closure.php:47: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackPureClosure\\acceptsPureClosure`: expected `(pure-closure(...mixed): mixed)`, but found `(closure(int): int)`. [invalid-argument]
 phpdoc_advanced_fallback_pure_closure.php:50: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackPureClosure\\acceptsPureClosure`: expected `(pure-closure(...mixed): mixed)`, but found `string('strlen')`. [invalid-argument]
 phpdoc_advanced_fallback_pure_closure.php:56: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackPureClosure\\acceptsPureClosure`: expected `(pure-closure(...mixed): mixed)`, but possibly received `(closure(): void)`. [possibly-invalid-argument]"""
-errors_diff = """
-Line 29: Expected valid value to be accepted, got ["Invalid return type for function `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackPureClosure\\\\returnsPureClosure`: expected `(pure-closure(...mixed): mixed)`, but found `(closure(int): int)`. [invalid-return-statement]"]
-Line 47: Expected valid value to be accepted, got ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackPureClosure\\\\acceptsPureClosure`: expected `(pure-closure(...mixed): mixed)`, but found `(closure(int): int)`. [invalid-argument]"]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
@@ -16,4 +12,4 @@ enforcement = "enforced"
 enforced_lines = "2/2"
 unrecognized_lines = []
 false_positive_lines = []
-over_rejected_lines = [29, 47]
+over_rejected_lines = []

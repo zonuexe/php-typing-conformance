@@ -1,23 +1,15 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 2
 output = """
-aliases_function_local.php:22: Cannot find class, interface, enum, or type alias `Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes`. [non-existent-class-like]
-aliases_function_local.php:24: Docblock type `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes)` for parameter `$attributes` is incompatible with native type `array<array-key, mixed>`. [docblock-type-mismatch]
-aliases_function_local.php:27: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\render`: expected `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes)`, but found `array{'language': string('php'), 'wrapLines': true}`. [invalid-argument]
-aliases_function_local.php:28: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\render`: expected `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\BlockAttributes)`, but found `array{'language': string('php')}`. [invalid-argument]
-aliases_function_local.php:39: Cannot find class, interface, enum, or type alias `Conformance\\Tests\\AliasesFunctionLocal\\Coordinates`. [non-existent-class-like]
-aliases_function_local.php:41: Docblock type `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\Coordinates)` for parameter `$point` is incompatible with native type `array<array-key, mixed>`. [docblock-type-mismatch]
-aliases_function_local.php:44: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\pin`: expected `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\Coordinates)`, but found `array{'lat': float(35.0), 'lng': float(139.0)}`. [invalid-argument]
-aliases_function_local.php:45: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\pin`: expected `unknown-ref(Conformance\\Tests\\AliasesFunctionLocal\\Coordinates)`, but found `array{'lat': float(35.0)}`. [invalid-argument]"""
-errors_diff = """
-Line 27: Expected valid value to be accepted, got ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\render`: expected `unknown-ref(Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\BlockAttributes)`, but found `array{'language': string('php'), 'wrapLines': true}`. [invalid-argument]"]
-Line 44: Expected valid value to be accepted, got ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\pin`: expected `unknown-ref(Conformance\\\\Tests\\\\AliasesFunctionLocal\\\\Coordinates)`, but found `array{'lat': float(35.0), 'lng': float(139.0)}`. [invalid-argument]"]"""
+aliases_function_local.php:28: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\render`: expected `array{'language': string, 'wrapLines': bool}`, but possibly received `array{'language': string('php')}`. [possibly-invalid-argument]
+aliases_function_local.php:45: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\AliasesFunctionLocal\\pin`: expected `array{'lat': float, 'lng': float}`, but possibly received `array{'lat': float(35.0)}`. [possibly-invalid-argument]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "unrecognized"
+recognition = "recognized"
 enforcement = "enforced"
 enforced_lines = "2/2"
-unrecognized_lines = [22, 24, 39, 41]
+unrecognized_lines = []
 false_positive_lines = []
-over_rejected_lines = [27, 44]
+over_rejected_lines = []

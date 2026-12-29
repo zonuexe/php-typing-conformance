@@ -1,15 +1,13 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = """
-phpdoc_advanced_psalm_class_string_map.php:22: Unexpected token in PHPDoc type [invalid-docblock]
-phpdoc_advanced_psalm_class_string_map.php:22: Failed to parse function-like docblock comment. [malformed-docblock-comment]"""
+output = "phpdoc_advanced_psalm_class_string_map.php:32: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedPsalmClassStringMap\\acceptsThrowableMap`: expected `class-string-map<T of Throwable, T>`, but possibly received `array{'RuntimeException': LogicException}`. [possibly-invalid-argument]"
 errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "unrecognized"
-enforcement = "none"
-enforced_lines = "0/1"
-unrecognized_lines = [22]
+recognition = "recognized"
+enforcement = "enforced"
+enforced_lines = "1/1"
+unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

@@ -1,15 +1,11 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 3
 output = """
-phpdoc_advanced_fallback_pure_callable.php:31: Invalid return type for function `Conformance\\Tests\\PhpdocAdvancedFallbackPureCallable\\returnsPureCallable`: expected `(pure-callable(...mixed): mixed)`, but found `(closure(int): int)`. [invalid-return-statement]
-phpdoc_advanced_fallback_pure_callable.php:49: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackPureCallable\\acceptsPureCallable`: expected `(pure-callable(...mixed): mixed)`, but found `(closure(int): int)`. [invalid-argument]
 phpdoc_advanced_fallback_pure_callable.php:55: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackPureCallable\\acceptsPureCallable`: expected `(pure-callable(...mixed): mixed)`, but found `(closure(): void)`. [invalid-argument]
 phpdoc_advanced_fallback_pure_callable.php:58: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackPureCallable\\acceptsPureCallable`: expected `(pure-callable(...mixed): mixed)`, but found `(closure(): int)`. [invalid-argument]
 phpdoc_advanced_fallback_pure_callable.php:61: Invalid argument type for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackPureCallable\\acceptsPureCallable`: expected `(pure-callable(...mixed): mixed)`, but found `int(1)`. [invalid-argument]"""
-errors_diff = """
-Line 31: Expected valid value to be accepted, got ["Invalid return type for function `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackPureCallable\\\\returnsPureCallable`: expected `(pure-callable(...mixed): mixed)`, but found `(closure(int): int)`. [invalid-return-statement]"]
-Line 49: Expected valid value to be accepted, got ["Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\PhpdocAdvancedFallbackPureCallable\\\\acceptsPureCallable`: expected `(pure-callable(...mixed): mixed)`, but found `(closure(int): int)`. [invalid-argument]"]"""
+errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
@@ -17,4 +13,4 @@ enforcement = "enforced"
 enforced_lines = "3/3"
 unrecognized_lines = []
 false_positive_lines = []
-over_rejected_lines = [31, 49]
+over_rejected_lines = []

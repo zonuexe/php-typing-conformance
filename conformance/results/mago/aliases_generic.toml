@@ -1,18 +1,13 @@
 status = "Unknown"
-conformance_automated = "Fail"
+conformance_automated = "Pass"
 expected_diagnostic_count = 1
-output = """
-aliases_generic.php:20: Unexpected token in PHPDoc type [invalid-docblock]
-aliases_generic.php:20: Failed to parse class-like docblock comment. [malformed-docblock-comment]
-aliases_generic.php:25: Cannot find class, interface, enum, or type alias `Conformance\\Tests\\AliasesGeneric\\Pair`. [non-existent-class-like]
-aliases_generic.php:35: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesGeneric\\Holder::take`: expected `unknown-ref(Conformance\\Tests\\AliasesGeneric\\Pair)`, but found `array{'first': string('a'), 'second': int(1)}`. [invalid-argument]
-aliases_generic.php:38: Invalid argument type for argument #1 of `Conformance\\Tests\\AliasesGeneric\\Holder::take`: expected `unknown-ref(Conformance\\Tests\\AliasesGeneric\\Pair)`, but found `array{'first': int(1), 'second': string('a')}`. [invalid-argument]"""
-errors_diff = "Line 35: Expected valid value to be accepted, got [\"Invalid argument type for argument #1 of `Conformance\\\\Tests\\\\AliasesGeneric\\\\Holder::take`: expected `unknown-ref(Conformance\\\\Tests\\\\AliasesGeneric\\\\Pair)`, but found `array{'first': string('a'), 'second': int(1)}`. [invalid-argument]\"]"
+output = "aliases_generic.php:38: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\AliasesGeneric\\Holder::take`: expected `array{'first': string, 'second': int}`, but possibly received `array{'first': int(1), 'second': string('a')}`. [possibly-invalid-argument]"
+errors_diff = ""
 notes = ""
 ignore_errors = []
-recognition = "unrecognized"
+recognition = "recognized"
 enforcement = "enforced"
 enforced_lines = "1/1"
-unrecognized_lines = [20, 25]
+unrecognized_lines = []
 false_positive_lines = []
-over_rejected_lines = [35]
+over_rejected_lines = []

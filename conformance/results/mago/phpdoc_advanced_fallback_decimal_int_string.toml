@@ -1,13 +1,16 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 3
-output = "phpdoc_advanced_fallback_decimal_int_string.php:54: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackDecimalIntString\\acceptsDecimalIntString`: expected `numeric-string`, but possibly received `string('abc')`. [possibly-invalid-argument]"
+output = """
+phpdoc_advanced_fallback_decimal_int_string.php:50: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackDecimalIntString\\acceptsDecimalIntString`: expected `decimal-int-string`, but possibly received `string('007')`. [possibly-invalid-argument]
+phpdoc_advanced_fallback_decimal_int_string.php:51: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackDecimalIntString\\acceptsDecimalIntString`: expected `decimal-int-string`, but possibly received `string('+1')`. [possibly-invalid-argument]
+phpdoc_advanced_fallback_decimal_int_string.php:54: Possible argument type mismatch for argument #1 of `Conformance\\Tests\\PhpdocAdvancedFallbackDecimalIntString\\acceptsDecimalIntString`: expected `decimal-int-string`, but possibly received `string('abc')`. [possibly-invalid-argument]"""
 errors_diff = ""
 notes = ""
 ignore_errors = []
 recognition = "recognized"
-enforcement = "partial"
-enforced_lines = "1/3"
+enforcement = "enforced"
+enforced_lines = "3/3"
 unrecognized_lines = []
 false_positive_lines = []
 over_rejected_lines = []

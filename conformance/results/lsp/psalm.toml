@@ -1,6 +1,6 @@
 tool = "psalm"
-version = "Psalm 7.53.0@8a37f4d68a3b2cc32d908da091b6000a968485ec"
-server_info = "Psalm Language Server 7.53.0@8a37f4d68a3b2cc32d908da091b6000a968485ec"
+version = "Psalm 7.58.0@efe7d3f0782eee44f492459d9762e5baec21a38b"
+server_info = "Psalm Language Server 7.58.0@efe7d3f0782eee44f492459d9762e5baec21a38b"
 dynamic_registrations = []
 raw_capabilities = "{\"textDocumentSync\":{\"openClose\":true,\"change\":1,\"save\":{\"includeText\":true}},\"hoverProvider\":true,\"completionProvider\":{\"resolveProvider\":false,\"triggerCharacters\":[\"$\",\">\",\":\",\"[\",\"(\",\",\",\" \"]},\"signatureHelpProvider\":{\"triggerCharacters\":[\"(\",\",\"]},\"definitionProvider\":true,\"referencesProvider\":false,\"documentHighlightProvider\":false,\"documentSymbolProvider\":true,\"workspaceSymbolProvider\":false}"
 navigation_corpus = "psy/psysh@0e8ec1af5990"
@@ -212,7 +212,7 @@ verdict = "precise"
 [navigation.function]
 kind = "Function"
 name = "Psy\\info()"
-definition = "empty"
+definition = "correct"
 refs_expected = 13
 references = "skipped"
 refs_found = 0
@@ -221,7 +221,7 @@ refs_extra = 0
 [navigation.instance-method]
 kind = "Instance method"
 name = "Psy\\Context::getAll()"
-definition = "empty"
+definition = "correct"
 refs_expected = 10
 references = "skipped"
 refs_found = 0
@@ -248,7 +248,7 @@ refs_extra = 0
 [navigation.class-constant]
 kind = "Class constant"
 name = "Psy\\Shell::VERSION"
-definition = "empty"
+definition = "correct"
 refs_expected = 21
 references = "skipped"
 refs_found = 0

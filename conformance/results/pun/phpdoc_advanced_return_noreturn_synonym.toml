@@ -1,7 +1,7 @@
 status = "Unknown"
 conformance_automated = "Pass"
 expected_diagnostic_count = 2
-output = "phpdoc_advanced_return_noreturn_synonym.php:37: Function Conformance\\Tests\\PhpdocAdvancedReturnNoreturnSynonym\\claimsNoreturnButReturns() should return never but returns int. [return.type]"
+output = "phpdoc_advanced_return_noreturn_synonym.php:37: Function Conformance\\Tests\\PhpdocAdvancedReturnNoreturnSynonym\\claimsNoreturnButReturns() should never return but return statement found. [return.never]"
 errors_diff = ""
 notes = ""
 ignore_errors = []
